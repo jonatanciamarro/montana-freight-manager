@@ -289,3 +289,165 @@ class DashboardRead(FrozenDTO):
     outstanding_receivables: Decimal
     services_by_status: dict[str, int]
     top_customers: list[TopCustomer]
+
+
+# ---------------------------------------------------------------------------
+# CRM / Leads
+# ---------------------------------------------------------------------------
+class LeadStage(StrEnum):
+    DISCOVERED = "DISCOVERED"
+    UNQUALIFIED = "UNQUALIFIED"
+    QUALIFIED = "QUALIFIED"
+    CONTACT_PENDING = "CONTACT_PENDING"
+    CONTACTED = "CONTACTED"
+    INTERESTED = "INTERESTED"
+    NEGOTIATING = "NEGOTIATING"
+    PROPOSAL_SENT = "PROPOSAL_SENT"
+    WON = "WON"
+    LOST = "LOST"
+    FOLLOW_UP = "FOLLOW_UP"
+
+
+class LeadBase(FrozenDTO):
+    company_name: str = Field(min_length=1, max_length=120)
+    contact_name: str | None = Field(default=None, max_length=120)
+    phone: str | None = Field(default=None, max_length=30)
+    email: EmailStr | None = None
+    city: str = Field(default="Rio Claro", min_length=1, max_length=80)
+    segment: str | None = Field(default=None, max_length=80)
+    estimated_monthly_revenue: Decimal = Field(default=Decimal("0"), ge=0)
+    service_frequency: str | None = Field(default=None, max_length=16)
+    source: str | None = Field(default=None, max_length=80)
+    notes: str | None = Field(default=None, max_length=2000)
+
+
+class LeadCreate(LeadBase):
+    pass
+
+
+class LeadUpdate(FrozenDTO):
+    company_name: str | None = Field(default=None, min_length=1, max_length=120)
+    contact_name: str | None = Field(default=None, max_length=120)
+    phone: str | None = Field(default=None, max_length=30)
+    email: EmailStr | None = None
+    city: str | None = Field(default=None, min_length=1, max_length=80)
+    segment: str | None = Field(default=None, max_length=80)
+    estimated_monthly_revenue: Decimal | None = Field(default=None, ge=0)
+    service_frequency: str | None = Field(default=None, max_length=16)
+    source: str | None = Field(default=None, max_length=80)
+    notes: str | None = Field(default=None, max_length=2000)
+    next_action_at: datetime | None = None
+
+
+class LeadRead(LeadBase):
+    id: UUID
+    stage: LeadStage
+    score: int
+    conversion_probability: Decimal
+    next_action_at: datetime | None
+    created_at: datetime
+
+
+class LeadStageUpdate(FrozenDTO):
+    stage: LeadStage
+
+
+class LeadActivityCreate(FrozenDTO):
+    kind: str = Field(min_length=1, max_length=16)
+    summary: str = Field(min_length=1, max_length=1000)
+    happened_at: datetime
+
+
+class LeadActivityRead(FrozenDTO):
+    id: UUID
+    lead_id: UUID
+    kind: str
+    summary: str
+    happened_at: datetime
+
+
+class OutreachSuggestion(FrozenDTO):
+    message: str
+    source: str
+
+
+# ---------------------------------------------------------------------------
+# Frota: combustivel e manutencao
+# ---------------------------------------------------------------------------
+class FuelRecordCreate(FrozenDTO):
+    odometer_km: Decimal = Field(ge=0, le=Decimal("10000000"))
+    liters: Decimal = Field(gt=0, le=Decimal("1000"))
+    price_per_liter: Decimal = Field(gt=0, le=Decimal("100"))
+    fueled_at: datetime
+    full_tank: bool = True
+
+
+class FuelRecordRead(FuelRecordCreate):
+    id: UUID
+    vehicle_id: UUID
+    total_amount: Decimal
+    created_at: datetime
+
+
+class ConsumptionRead(FrozenDTO):
+    vehicle_id: UUID
+    calibrated_km_per_l: Decimal | None
+    samples: int
+    baseline_min: Decimal
+    baseline_max: Decimal
+
+
+class MaintenanceKind(StrEnum):
+    OIL = "OIL"
+    FILTER = "FILTER"
+    TIRES = "TIRES"
+    BRAKES = "BRAKES"
+    BATTERY = "BATTERY"
+    INSPECTION = "INSPECTION"
+    OTHER = "OTHER"
+
+
+class MaintenanceCreate(FrozenDTO):
+    kind: MaintenanceKind
+    odometer_km: Decimal = Field(ge=0, le=Decimal("10000000"))
+    cost: Decimal = Field(ge=0, le=Decimal("1000000"))
+    performed_at: datetime
+    workshop: str | None = Field(default=None, max_length=120)
+    notes: str | None = Field(default=None, max_length=1000)
+
+
+class MaintenanceRead(MaintenanceCreate):
+    id: UUID
+    vehicle_id: UUID
+    next_due_km: Decimal | None
+    next_due_at: datetime | None
+    created_at: datetime
+
+
+class MaintenanceRuleRead(FrozenDTO):
+    kind: MaintenanceKind
+    interval_km: int
+    interval_days: int
+
+
+class MaintenanceAlert(FrozenDTO):
+    kind: MaintenanceKind
+    status: str
+    last_km: Decimal | None
+    due_km: Decimal | None
+    due_at: datetime | None
+    remaining_km: Decimal | None
+    remaining_days: int | None
+
+
+# ---------------------------------------------------------------------------
+# Assistente de IA
+# ---------------------------------------------------------------------------
+class AssistantQuestion(FrozenDTO):
+    question: str = Field(min_length=3, max_length=500)
+
+
+class AssistantAnswer(FrozenDTO):
+    answer: str
+    source: str
+    model: str | None = None

@@ -22,6 +22,7 @@ def app(tmp_path):
         admin_username="operator",
         admin_password="test-pass",
         seed_data=False,
+        openrouter_api_key="",
     )
     return create_app(settings)
 

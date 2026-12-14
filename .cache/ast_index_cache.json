@@ -1,6 +1,6 @@
 {
   "tests\\conftest.py": {
-    "sha256": "f07d61ffd9d2362517e8630bb03b7bba486938f6a1e115f834319765e10ea998",
+    "sha256": "93722934b08d8947014c0af9e3c6d9c05aeed7ce4b17714c28b3539f515e944b",
     "symbols": [
       {
         "type": "function",
@@ -39,7 +39,7 @@
       {
         "type": "function",
         "name": "client",
-        "line": 30,
+        "line": 31,
         "is_async": false,
         "decorators": [
           "pytest.fixture()"
@@ -56,7 +56,7 @@
       {
         "type": "function",
         "name": "auth_client",
-        "line": 36,
+        "line": 37,
         "is_async": false,
         "decorators": [
           "pytest.fixture()"
@@ -73,7 +73,7 @@
       {
         "type": "function",
         "name": "vehicle",
-        "line": 45,
+        "line": 46,
         "is_async": false,
         "decorators": [
           "pytest.fixture()"
@@ -91,7 +91,7 @@
       {
         "type": "function",
         "name": "motorcycle",
-        "line": 65,
+        "line": 66,
         "is_async": false,
         "decorators": [
           "pytest.fixture()"
@@ -109,7 +109,7 @@
       {
         "type": "function",
         "name": "customer",
-        "line": 84,
+        "line": 85,
         "is_async": false,
         "decorators": [
           "pytest.fixture()"
@@ -127,7 +127,7 @@
       {
         "type": "function",
         "name": "quotation",
-        "line": 100,
+        "line": 101,
         "is_async": false,
         "decorators": [
           "pytest.fixture()"
@@ -568,7 +568,7 @@
     }
   },
   "app\\contracts.py": {
-    "sha256": "e8491484a07349f99e43bebc5bb028e9a99266006df4a9a07d75192cb6e5b17c",
+    "sha256": "66f67d4efd576cd5213b6fb2eb8ef5104137ed52db3b0a151239df6d4a573c8c",
     "symbols": [
       {
         "type": "class",
@@ -931,6 +931,234 @@
         "methods": [],
         "async_methods": [],
         "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "LeadStage",
+        "line": 297,
+        "bases": [
+          "StrEnum"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "LeadBase",
+        "line": 311,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "LeadCreate",
+        "line": 324,
+        "bases": [
+          "LeadBase"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "LeadUpdate",
+        "line": 328,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "LeadRead",
+        "line": 342,
+        "bases": [
+          "LeadBase"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "LeadStageUpdate",
+        "line": 351,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "LeadActivityCreate",
+        "line": 355,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "LeadActivityRead",
+        "line": 361,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "OutreachSuggestion",
+        "line": 369,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "FuelRecordCreate",
+        "line": 377,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "FuelRecordRead",
+        "line": 385,
+        "bases": [
+          "FuelRecordCreate"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "ConsumptionRead",
+        "line": 392,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "MaintenanceKind",
+        "line": 400,
+        "bases": [
+          "StrEnum"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "MaintenanceCreate",
+        "line": 410,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "MaintenanceRead",
+        "line": 419,
+        "bases": [
+          "MaintenanceCreate"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "MaintenanceRuleRead",
+        "line": 427,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "MaintenanceAlert",
+        "line": 433,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "AssistantQuestion",
+        "line": 446,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "AssistantAnswer",
+        "line": 450,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
       }
     ],
     "imports": {
@@ -980,12 +1208,12 @@
     }
   },
   "app\\core.py": {
-    "sha256": "04dd5ed146b8756081ef4ee1b0bb689cf15dceee543a6d59fc9898fcfc4e1f61",
+    "sha256": "706453ef89d592dd8031cf0f1db0cca840db7a97d1f998e7ebc0a2927543ec47",
     "symbols": [
       {
         "type": "class",
         "name": "Settings",
-        "line": 20,
+        "line": 21,
         "bases": [
           "BaseSettings"
         ],
@@ -997,7 +1225,7 @@
       {
         "type": "function",
         "name": "money",
-        "line": 33,
+        "line": 39,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1015,7 +1243,7 @@
       {
         "type": "function",
         "name": "utcnow",
-        "line": 40,
+        "line": 46,
         "is_async": false,
         "decorators": [],
         "args": [],
@@ -1027,7 +1255,7 @@
       {
         "type": "class",
         "name": "DomainError",
-        "line": 44,
+        "line": 50,
         "bases": [
           "Exception"
         ],
@@ -1039,7 +1267,7 @@
       {
         "type": "class",
         "name": "AuthError",
-        "line": 50,
+        "line": 56,
         "bases": [
           "DomainError"
         ],
@@ -1051,7 +1279,7 @@
       {
         "type": "class",
         "name": "NotFoundError",
-        "line": 54,
+        "line": 60,
         "bases": [
           "DomainError"
         ],
@@ -1063,7 +1291,7 @@
       {
         "type": "class",
         "name": "ConflictError",
-        "line": 58,
+        "line": 64,
         "bases": [
           "DomainError"
         ],
@@ -1075,7 +1303,7 @@
       {
         "type": "function",
         "name": "hash_password",
-        "line": 65,
+        "line": 71,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1092,7 +1320,7 @@
       {
         "type": "function",
         "name": "verify_password",
-        "line": 71,
+        "line": 77,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1112,7 +1340,7 @@
       {
         "type": "function",
         "name": "create_session_token",
-        "line": 87,
+        "line": 93,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1138,7 +1366,7 @@
       {
         "type": "function",
         "name": "verify_session_token",
-        "line": 108,
+        "line": 114,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1313,7 +1541,7 @@
     }
   },
   "app\\models.py": {
-    "sha256": "08af3db0976fa621ff5258284ff524100b196590cc6caf2571dc1cf7e621d950",
+    "sha256": "7f7857ef9670e7deda64cd570fcabfafa07323169dfd5331fb8eea500c90d265",
     "symbols": [
       {
         "type": "function",
@@ -1431,6 +1659,66 @@
         "type": "class",
         "name": "AuditLog",
         "line": 148,
+        "bases": [
+          "Base"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "Lead",
+        "line": 160,
+        "bases": [
+          "Base"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "LeadActivity",
+        "line": 187,
+        "bases": [
+          "Base"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "FuelRecord",
+        "line": 198,
+        "bases": [
+          "Base"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "MaintenanceRecord",
+        "line": 212,
+        "bases": [
+          "Base"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "MaintenanceRule",
+        "line": 228,
         "bases": [
           "Base"
         ],
@@ -2559,12 +2847,12 @@
     }
   },
   "app\\api.py": {
-    "sha256": "85fa536aef2922aee51abff36d9876afb868f9ce80bef8b92fd0f5046f99f5f4",
+    "sha256": "27e713796720145d7ae4bb035eef249a3bae7cf31a68afd4ea202d7ae6d247ca",
     "symbols": [
       {
         "type": "function",
         "name": "get_session",
-        "line": 54,
+        "line": 73,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2581,7 +2869,7 @@
       {
         "type": "function",
         "name": "get_settings",
-        "line": 66,
+        "line": 85,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2593,7 +2881,7 @@
       {
         "type": "function",
         "name": "require_user",
-        "line": 70,
+        "line": 89,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2615,7 +2903,7 @@
       {
         "type": "function",
         "name": "_audit",
-        "line": 85,
+        "line": 104,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2636,7 +2924,7 @@
       {
         "type": "function",
         "name": "login",
-        "line": 108,
+        "line": 127,
         "is_async": false,
         "decorators": [
           "router.post('/auth/login', response_model=SessionUser)"
@@ -2664,7 +2952,7 @@
       {
         "type": "function",
         "name": "logout",
-        "line": 129,
+        "line": 148,
         "is_async": false,
         "decorators": [
           "router.post('/auth/logout', status_code=204)"
@@ -2683,7 +2971,7 @@
       {
         "type": "function",
         "name": "me",
-        "line": 134,
+        "line": 153,
         "is_async": false,
         "decorators": [
           "router.get('/auth/me', response_model=SessionUser)"
@@ -2701,7 +2989,7 @@
       {
         "type": "function",
         "name": "list_vehicles",
-        "line": 142,
+        "line": 161,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles', response_model=list[VehicleRead])"
@@ -2720,7 +3008,7 @@
       {
         "type": "function",
         "name": "create_vehicle",
-        "line": 147,
+        "line": 166,
         "is_async": false,
         "decorators": [
           "router.post('/vehicles', response_model=VehicleRead, status_code=201)"
@@ -2741,7 +3029,7 @@
       {
         "type": "function",
         "name": "get_vehicle",
-        "line": 158,
+        "line": 177,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}', response_model=VehicleRead)"
@@ -2761,7 +3049,7 @@
       {
         "type": "function",
         "name": "update_vehicle",
-        "line": 167,
+        "line": 186,
         "is_async": false,
         "decorators": [
           "router.patch('/vehicles/{vehicle_id}', response_model=VehicleRead)"
@@ -2784,7 +3072,7 @@
       {
         "type": "function",
         "name": "delete_vehicle",
-        "line": 179,
+        "line": 198,
         "is_async": false,
         "decorators": [
           "router.delete('/vehicles/{vehicle_id}', status_code=204)"
@@ -2805,7 +3093,7 @@
       {
         "type": "function",
         "name": "list_customers",
-        "line": 192,
+        "line": 211,
         "is_async": false,
         "decorators": [
           "router.get('/customers', response_model=list[CustomerRead])"
@@ -2824,7 +3112,7 @@
       {
         "type": "function",
         "name": "create_customer",
-        "line": 197,
+        "line": 216,
         "is_async": false,
         "decorators": [
           "router.post('/customers', response_model=CustomerRead, status_code=201)"
@@ -2845,7 +3133,7 @@
       {
         "type": "function",
         "name": "get_customer",
-        "line": 208,
+        "line": 227,
         "is_async": false,
         "decorators": [
           "router.get('/customers/{customer_id}', response_model=CustomerRead)"
@@ -2865,7 +3153,7 @@
       {
         "type": "function",
         "name": "update_customer",
-        "line": 217,
+        "line": 236,
         "is_async": false,
         "decorators": [
           "router.patch('/customers/{customer_id}', response_model=CustomerRead)"
@@ -2888,7 +3176,7 @@
       {
         "type": "function",
         "name": "delete_customer",
-        "line": 229,
+        "line": 248,
         "is_async": false,
         "decorators": [
           "router.delete('/customers/{customer_id}', status_code=204)"
@@ -2909,7 +3197,7 @@
       {
         "type": "function",
         "name": "list_quotations",
-        "line": 242,
+        "line": 261,
         "is_async": false,
         "decorators": [
           "router.get('/quotations', response_model=list[QuotationRead])"
@@ -2928,7 +3216,7 @@
       {
         "type": "function",
         "name": "create_quotation",
-        "line": 247,
+        "line": 266,
         "is_async": false,
         "decorators": [
           "router.post('/quotations', response_model=QuotationRead, status_code=201)"
@@ -2949,7 +3237,7 @@
       {
         "type": "function",
         "name": "send_quotation",
-        "line": 258,
+        "line": 277,
         "is_async": false,
         "decorators": [
           "router.post('/quotations/{quotation_id}/send', response_model=QuotationRead)"
@@ -2969,7 +3257,7 @@
       {
         "type": "function",
         "name": "reject_quotation",
-        "line": 267,
+        "line": 286,
         "is_async": false,
         "decorators": [
           "router.post('/quotations/{quotation_id}/reject', response_model=QuotationRead)"
@@ -2989,7 +3277,7 @@
       {
         "type": "function",
         "name": "accept_quotation",
-        "line": 276,
+        "line": 295,
         "is_async": false,
         "decorators": [
           "router.post('/quotations/{quotation_id}/accept', response_model=ServiceOrderRead, status_code=201)"
@@ -3010,7 +3298,7 @@
       {
         "type": "function",
         "name": "list_orders",
-        "line": 290,
+        "line": 309,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders', response_model=list[ServiceOrderRead])"
@@ -3029,7 +3317,7 @@
       {
         "type": "function",
         "name": "get_order",
-        "line": 295,
+        "line": 314,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}', response_model=ServiceOrderRead)"
@@ -3049,7 +3337,7 @@
       {
         "type": "function",
         "name": "update_execution",
-        "line": 304,
+        "line": 323,
         "is_async": false,
         "decorators": [
           "router.patch('/service-orders/{order_id}/execution', response_model=ServiceOrderRead)"
@@ -3070,7 +3358,7 @@
       {
         "type": "function",
         "name": "deliver",
-        "line": 314,
+        "line": 333,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/deliver', response_model=ServiceOrderRead)"
@@ -3092,7 +3380,7 @@
       {
         "type": "function",
         "name": "_make_transition",
-        "line": 327,
+        "line": 346,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -3110,7 +3398,7 @@
       {
         "type": "function",
         "name": "order_history",
-        "line": 353,
+        "line": 372,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/history', response_model=list[StatusHistoryRead])"
@@ -3130,7 +3418,7 @@
       {
         "type": "function",
         "name": "create_expense",
-        "line": 365,
+        "line": 384,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/expenses', response_model=ExpenseRead, status_code=201)"
@@ -3153,7 +3441,7 @@
       {
         "type": "function",
         "name": "list_expenses",
-        "line": 384,
+        "line": 403,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/expenses', response_model=list[ExpenseRead])"
@@ -3173,7 +3461,7 @@
       {
         "type": "function",
         "name": "create_payment",
-        "line": 393,
+        "line": 412,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/payments', response_model=PaymentRead, status_code=201)"
@@ -3196,7 +3484,7 @@
       {
         "type": "function",
         "name": "list_payments",
-        "line": 412,
+        "line": 431,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/payments', response_model=list[PaymentRead])"
@@ -3216,7 +3504,7 @@
       {
         "type": "function",
         "name": "order_contribution",
-        "line": 421,
+        "line": 440,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/contribution', response_model=ServiceContribution)"
@@ -3236,7 +3524,7 @@
       {
         "type": "function",
         "name": "dashboard",
-        "line": 430,
+        "line": 449,
         "is_async": false,
         "decorators": [
           "router.get('/dashboard', response_model=DashboardRead)"
@@ -3249,6 +3537,358 @@
           "get",
           "Depends",
           "build_dashboard"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "list_leads",
+        "line": 457,
+        "is_async": false,
+        "decorators": [
+          "router.get('/leads', response_model=list[LeadRead])"
+        ],
+        "args": [
+          "stage",
+          "session",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "list_leads"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "create_lead",
+        "line": 466,
+        "is_async": false,
+        "decorators": [
+          "router.post('/leads', response_model=LeadRead, status_code=201)"
+        ],
+        "args": [
+          "payload",
+          "session",
+          "user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "create_lead",
+          "_audit"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "get_lead",
+        "line": 477,
+        "is_async": false,
+        "decorators": [
+          "router.get('/leads/{lead_id}', response_model=LeadRead)"
+        ],
+        "args": [
+          "lead_id",
+          "session",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "get_lead"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "update_lead",
+        "line": 486,
+        "is_async": false,
+        "decorators": [
+          "router.patch('/leads/{lead_id}', response_model=LeadRead)"
+        ],
+        "args": [
+          "lead_id",
+          "payload",
+          "session",
+          "user"
+        ],
+        "calls": [
+          "patch",
+          "Depends",
+          "update_lead",
+          "_audit"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "change_lead_stage",
+        "line": 498,
+        "is_async": false,
+        "decorators": [
+          "router.post('/leads/{lead_id}/stage', response_model=LeadRead)"
+        ],
+        "args": [
+          "lead_id",
+          "payload",
+          "session",
+          "user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "change_stage",
+          "_audit"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "create_lead_activity",
+        "line": 510,
+        "is_async": false,
+        "decorators": [
+          "router.post('/leads/{lead_id}/activities', response_model=LeadActivityRead, status_code=201)"
+        ],
+        "args": [
+          "lead_id",
+          "payload",
+          "session",
+          "_user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "add_activity"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "list_lead_activities",
+        "line": 520,
+        "is_async": false,
+        "decorators": [
+          "router.get('/leads/{lead_id}/activities', response_model=list[LeadActivityRead])"
+        ],
+        "args": [
+          "lead_id",
+          "session",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "list_activities"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "convert_lead",
+        "line": 529,
+        "is_async": false,
+        "decorators": [
+          "router.post('/leads/{lead_id}/convert', response_model=CustomerRead, status_code=201)"
+        ],
+        "args": [
+          "lead_id",
+          "session",
+          "user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "convert_to_customer",
+          "_audit"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "lead_outreach",
+        "line": 540,
+        "is_async": false,
+        "decorators": [
+          "router.post('/leads/{lead_id}/outreach', response_model=OutreachSuggestion)"
+        ],
+        "args": [
+          "lead_id",
+          "session",
+          "settings",
+          "_user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "suggest_outreach"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "create_fuel_record",
+        "line": 553,
+        "is_async": false,
+        "decorators": [
+          "router.post('/vehicles/{vehicle_id}/fuel', response_model=FuelRecordRead, status_code=201)"
+        ],
+        "args": [
+          "vehicle_id",
+          "payload",
+          "session",
+          "user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "add_fuel_record",
+          "_audit"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "list_fuel_records",
+        "line": 565,
+        "is_async": false,
+        "decorators": [
+          "router.get('/vehicles/{vehicle_id}/fuel', response_model=list[FuelRecordRead])"
+        ],
+        "args": [
+          "vehicle_id",
+          "session",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "list_fuel_records"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "vehicle_consumption",
+        "line": 574,
+        "is_async": false,
+        "decorators": [
+          "router.get('/vehicles/{vehicle_id}/consumption', response_model=ConsumptionRead)"
+        ],
+        "args": [
+          "vehicle_id",
+          "session",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "calibrate_consumption"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "create_maintenance",
+        "line": 583,
+        "is_async": false,
+        "decorators": [
+          "router.post('/vehicles/{vehicle_id}/maintenance', response_model=MaintenanceRead, status_code=201)"
+        ],
+        "args": [
+          "vehicle_id",
+          "payload",
+          "session",
+          "user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "add_maintenance",
+          "_audit"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "list_maintenance",
+        "line": 595,
+        "is_async": false,
+        "decorators": [
+          "router.get('/vehicles/{vehicle_id}/maintenance', response_model=list[MaintenanceRead])"
+        ],
+        "args": [
+          "vehicle_id",
+          "session",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "list_maintenance"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "vehicle_alerts",
+        "line": 604,
+        "is_async": false,
+        "decorators": [
+          "router.get('/vehicles/{vehicle_id}/alerts', response_model=list[MaintenanceAlert])"
+        ],
+        "args": [
+          "vehicle_id",
+          "session",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "vehicle_alerts"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "maintenance_rules",
+        "line": 613,
+        "is_async": false,
+        "decorators": [
+          "router.get('/maintenance-rules', response_model=list[MaintenanceRuleRead])"
+        ],
+        "args": [
+          "session",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "rules_as_read"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "ask_assistant",
+        "line": 621,
+        "is_async": false,
+        "decorators": [
+          "router.post('/assistant/ask', response_model=AssistantAnswer)"
+        ],
+        "args": [
+          "payload",
+          "session",
+          "settings",
+          "_user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "ask"
         ],
         "docstring": null
       }
@@ -3471,12 +4111,12 @@
     }
   },
   "app\\seeds.py": {
-    "sha256": "029e4bdf0a4498df1cf261ffc8617df75e20fa622f3e3e10c47c32f7bf9b268c",
+    "sha256": "22676e1905197534d18282ea1bbde6e158a0ee80c1f78668292f7c286e537dd0",
     "symbols": [
       {
         "type": "function",
         "name": "bootstrap",
-        "line": 14,
+        "line": 15,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -3485,6 +4125,7 @@
         ],
         "calls": [
           "scalar",
+          "ensure_default_rules",
           "flush",
           "where",
           "add",
@@ -3677,6 +4318,1052 @@
           "drop_table",
           "f"
         ],
+        "docstring": "Downgrade schema."
+      }
+    ],
+    "imports": {
+      "modules": [
+        "sa"
+      ],
+      "from_imports": [
+        {
+          "module": "typing",
+          "names": [
+            "Sequence",
+            "Union"
+          ]
+        },
+        {
+          "module": "alembic",
+          "names": [
+            "op"
+          ]
+        }
+      ]
+    }
+  },
+  "tests\\test_assistant.py": {
+    "sha256": "9ab5737383843f23057537a3bff4d78fdf00c7258df74669cb3b365d193d08ed",
+    "symbols": [
+      {
+        "type": "class",
+        "name": "TestAssistant",
+        "line": 8,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_context_aggregates_without_pii",
+          "test_local_fallback_when_no_api_key",
+          "test_llm_path",
+          "test_question_validation"
+        ],
+        "async_methods": [],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "json",
+        "assistant"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "fastapi.testclient",
+          "names": [
+            "TestClient"
+          ]
+        },
+        {
+          "module": "app.assistant",
+          "names": [
+            "build_context"
+          ]
+        }
+      ]
+    }
+  },
+  "tests\\test_crm_leads.py": {
+    "sha256": "a9abdd4019a403b8e33f9b1af60be4ecbff6f637583f36da8274600e9d75cba8",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "lead_payload",
+        "line": 8,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "update"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "TestLeadScore",
+        "line": 25,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_score_components",
+          "test_score_is_capped"
+        ],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "TestLeadsApi",
+        "line": 62,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_create_and_get_lead",
+          "test_lead_validation",
+          "test_stage_flow_and_terminal_state",
+          "test_filter_by_stage",
+          "test_activity_registered",
+          "test_convert_lead_to_customer",
+          "test_outreach_template_fallback"
+        ],
+        "async_methods": [],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "decimal",
+          "names": [
+            "Decimal"
+          ]
+        },
+        {
+          "module": "fastapi.testclient",
+          "names": [
+            "TestClient"
+          ]
+        },
+        {
+          "module": "app.crm",
+          "names": [
+            "score_lead"
+          ]
+        },
+        {
+          "module": "app.crm",
+          "names": [
+            "score_lead"
+          ]
+        }
+      ]
+    }
+  },
+  "tests\\test_fleet_ops.py": {
+    "sha256": "a421b20153b6adb15329da2f69092113ba77719f964f126fbd5d74cb9306f219",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "add_fuel",
+        "line": 8,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "auth_client",
+          "vehicle"
+        ],
+        "calls": [
+          "post"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "TestFuel",
+        "line": 30,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_fuel_record_computes_total",
+          "test_validation_rejects_negative_liters",
+          "test_consumption_calibration_between_full_tanks",
+          "test_consumption_without_full_tank"
+        ],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "TestMaintenance",
+        "line": 59,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_default_rules_are_seeded",
+          "test_maintenance_record_and_alert_progression",
+          "test_validation_rejects_negative_cost"
+        ],
+        "async_methods": [],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "decimal",
+          "names": [
+            "Decimal"
+          ]
+        },
+        {
+          "module": "fastapi.testclient",
+          "names": [
+            "TestClient"
+          ]
+        }
+      ]
+    }
+  },
+  "app\\crm.py": {
+    "sha256": "91a2397ae0f829bd34bb2848e859afa368192dba3b436fbf86d8293ba9247926",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "score_lead",
+        "line": 28,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "get",
+          "Decimal",
+          "max",
+          "upper",
+          "min",
+          "lower",
+          "str",
+          "int",
+          "strip"
+        ],
+        "docstring": "Score 0-100 transparente: segmento + receita + frequencia + contato + recorrencia."
+      },
+      {
+        "type": "function",
+        "name": "_apply_score",
+        "line": 48,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "lead"
+        ],
+        "calls": [
+          "score_lead",
+          "quantize",
+          "bool",
+          "Decimal"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "get_lead",
+        "line": 60,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "lead_id"
+        ],
+        "calls": [
+          "get",
+          "NotFoundError"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "create_lead",
+        "line": 67,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "payload"
+        ],
+        "calls": [
+          "Lead",
+          "_apply_score",
+          "add",
+          "flush",
+          "model_dump"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "list_leads",
+        "line": 75,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "stage"
+        ],
+        "calls": [
+          "order_by",
+          "list",
+          "desc",
+          "where",
+          "scalars",
+          "select"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "update_lead",
+        "line": 82,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "lead_id",
+          "payload"
+        ],
+        "calls": [
+          "get_lead",
+          "items",
+          "_apply_score",
+          "flush",
+          "setattr",
+          "model_dump"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "change_stage",
+        "line": 91,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "lead_id",
+          "stage"
+        ],
+        "calls": [
+          "get_lead",
+          "flush",
+          "ConflictError"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "add_activity",
+        "line": 100,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "lead_id",
+          "payload"
+        ],
+        "calls": [
+          "get_lead",
+          "upper",
+          "LeadActivity",
+          "add",
+          "flush",
+          "ConflictError",
+          "strip"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "list_activities",
+        "line": 116,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "lead_id"
+        ],
+        "calls": [
+          "get_lead",
+          "order_by",
+          "list",
+          "desc",
+          "scalars",
+          "where",
+          "select"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "convert_to_customer",
+        "line": 126,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "lead_id"
+        ],
+        "calls": [
+          "get_lead",
+          "Customer",
+          "add",
+          "flush",
+          "ConflictError"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "suggest_outreach",
+        "line": 146,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "lead_id",
+          "settings"
+        ],
+        "calls": [
+          "get_lead",
+          "OutreachSuggestion",
+          "generate_text"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "decimal",
+          "names": [
+            "ROUND_HALF_UP",
+            "Decimal"
+          ]
+        },
+        {
+          "module": "sqlalchemy",
+          "names": [
+            "select"
+          ]
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "names": [
+            "Session"
+          ]
+        },
+        {
+          "module": "app.contracts",
+          "names": [
+            "LeadActivityCreate",
+            "LeadCreate",
+            "LeadStage",
+            "LeadUpdate",
+            "OutreachSuggestion"
+          ]
+        },
+        {
+          "module": "app.core",
+          "names": [
+            "ConflictError",
+            "NotFoundError",
+            "Settings"
+          ]
+        },
+        {
+          "module": "app.models",
+          "names": [
+            "Customer",
+            "Lead",
+            "LeadActivity"
+          ]
+        },
+        {
+          "module": "app.assistant",
+          "names": [
+            "generate_text"
+          ]
+        }
+      ]
+    }
+  },
+  "app\\fleet_ops.py": {
+    "sha256": "d89072d7cea8ebc0838b1ade1f240effa33c0ea7868d9ffe65e9720d1c91538b",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "_as_utc",
+        "line": 36,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "moment"
+        ],
+        "calls": [
+          "replace"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "add_fuel_record",
+        "line": 43,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "vehicle_id",
+          "payload"
+        ],
+        "calls": [
+          "get_vehicle",
+          "money",
+          "FuelRecord",
+          "add",
+          "flush"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "list_fuel_records",
+        "line": 60,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "vehicle_id"
+        ],
+        "calls": [
+          "get_vehicle",
+          "order_by",
+          "list",
+          "scalars",
+          "where",
+          "select"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "calibrate_consumption",
+        "line": 70,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "vehicle_id"
+        ],
+        "calls": [
+          "get_vehicle",
+          "list_fuel_records",
+          "Decimal",
+          "ConsumptionRead",
+          "quantize",
+          "UUID",
+          "len",
+          "append",
+          "sum"
+        ],
+        "docstring": "km/L medio entre tanques cheios: distancia / litros acumulados.\n\nAbastecimentos parciais entram nos litros, mas nunca fecham uma amostra;\no historico nunca e sobrescrito."
+      },
+      {
+        "type": "function",
+        "name": "ensure_default_rules",
+        "line": 115,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session"
+        ],
+        "calls": [
+          "items",
+          "flush",
+          "scalars",
+          "add",
+          "select",
+          "MaintenanceRule"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "list_rules",
+        "line": 125,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session"
+        ],
+        "calls": [
+          "list",
+          "scalars",
+          "order_by",
+          "select"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_rule_for",
+        "line": 129,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "kind"
+        ],
+        "calls": [
+          "scalar",
+          "where",
+          "get",
+          "MaintenanceRule",
+          "add",
+          "flush",
+          "select"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "current_odometer",
+        "line": 139,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "vehicle_id"
+        ],
+        "calls": [
+          "scalar",
+          "where",
+          "money",
+          "Decimal",
+          "max",
+          "select"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "add_maintenance",
+        "line": 152,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "vehicle_id",
+          "payload"
+        ],
+        "calls": [
+          "get_vehicle",
+          "_rule_for",
+          "MaintenanceRecord",
+          "add",
+          "flush",
+          "money",
+          "_as_utc",
+          "timedelta"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "list_maintenance",
+        "line": 173,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "vehicle_id"
+        ],
+        "calls": [
+          "get_vehicle",
+          "order_by",
+          "list",
+          "desc",
+          "scalars",
+          "where",
+          "select"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "vehicle_alerts",
+        "line": 183,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "vehicle_id"
+        ],
+        "calls": [
+          "get_vehicle",
+          "current_odometer",
+          "utcnow",
+          "list_rules",
+          "MaintenanceKind",
+          "scalar",
+          "append",
+          "limit",
+          "_as_utc",
+          "money",
+          "MaintenanceAlert",
+          "order_by",
+          "desc",
+          "where",
+          "select"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "get_vehicle_or_error",
+        "line": 244,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "vehicle_id"
+        ],
+        "calls": [
+          "get",
+          "NotFoundError"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "rules_as_read",
+        "line": 251,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session"
+        ],
+        "calls": [
+          "MaintenanceRuleRead",
+          "list_rules",
+          "MaintenanceKind"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "datetime",
+          "names": [
+            "UTC",
+            "datetime",
+            "timedelta"
+          ]
+        },
+        {
+          "module": "decimal",
+          "names": [
+            "ROUND_HALF_UP",
+            "Decimal"
+          ]
+        },
+        {
+          "module": "sqlalchemy",
+          "names": [
+            "func",
+            "select"
+          ]
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "names": [
+            "Session"
+          ]
+        },
+        {
+          "module": "app.contracts",
+          "names": [
+            "ConsumptionRead",
+            "FuelRecordCreate",
+            "MaintenanceAlert",
+            "MaintenanceCreate",
+            "MaintenanceKind",
+            "MaintenanceRuleRead"
+          ]
+        },
+        {
+          "module": "app.core",
+          "names": [
+            "NotFoundError",
+            "money",
+            "utcnow"
+          ]
+        },
+        {
+          "module": "app.fleet",
+          "names": [
+            "get_vehicle"
+          ]
+        },
+        {
+          "module": "app.models",
+          "names": [
+            "FuelRecord",
+            "MaintenanceRecord",
+            "MaintenanceRule",
+            "Vehicle"
+          ]
+        }
+      ]
+    }
+  },
+  "app\\assistant.py": {
+    "sha256": "5859f3870ef66143074f2145f115fa57cc778699b25ef9eada74964a0e374e80",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "build_context",
+        "line": 17,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session"
+        ],
+        "calls": [
+          "build_dashboard",
+          "list_vehicles",
+          "list_orders",
+          "list_leads",
+          "get",
+          "str"
+        ],
+        "docstring": "Resumo do negocio para o LLM. Nunca inclui telefone, e-mail, documento ou nome de contato."
+      },
+      {
+        "type": "function",
+        "name": "_resolve_model",
+        "line": 65,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "settings"
+        ],
+        "calls": [
+          "strip",
+          "removeprefix"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_chat",
+        "line": 70,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "system",
+          "user",
+          "settings"
+        ],
+        "calls": [
+          "_resolve_model",
+          "post",
+          "raise_for_status",
+          "json",
+          "strip",
+          "isinstance"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "generate_text",
+        "line": 96,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "prompt",
+          "settings"
+        ],
+        "calls": [
+          "_chat"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_call_llm",
+        "line": 104,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "question",
+          "context",
+          "settings"
+        ],
+        "calls": [
+          "_chat",
+          "dumps"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_local_answer",
+        "line": 117,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "question",
+          "context"
+        ],
+        "calls": [
+          "len",
+          "sum",
+          "values"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "ask",
+        "line": 132,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "question",
+          "settings"
+        ],
+        "calls": [
+          "build_context",
+          "_call_llm",
+          "AssistantAnswer",
+          "_local_answer",
+          "_resolve_model"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "json",
+        "httpx"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "names": [
+            "Session"
+          ]
+        },
+        {
+          "module": "app.contracts",
+          "names": [
+            "AssistantAnswer"
+          ]
+        },
+        {
+          "module": "app.core",
+          "names": [
+            "Settings"
+          ]
+        },
+        {
+          "module": "app.finance",
+          "names": [
+            "build_dashboard"
+          ]
+        },
+        {
+          "module": "app",
+          "names": [
+            "crm"
+          ]
+        },
+        {
+          "module": "app",
+          "names": [
+            "fleet"
+          ]
+        },
+        {
+          "module": "app",
+          "names": [
+            "orders"
+          ]
+        }
+      ]
+    }
+  },
+  "alembic\\versions\\bb7a14096b66_p1_crm_fleet_assistant.py": {
+    "sha256": "cf80725a06b1cc8191ce6f568fbf13abeef1f02ef25aeca6bcc31359db4ccb30",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "upgrade",
+        "line": 21,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [],
+        "docstring": "Upgrade schema."
+      },
+      {
+        "type": "function",
+        "name": "downgrade",
+        "line": 28,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [],
         "docstring": "Downgrade schema."
       }
     ],

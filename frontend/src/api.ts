@@ -1,4 +1,18 @@
-import type { Customer, Dashboard, Quotation, ServiceOrder, Vehicle } from "./types";
+import type {
+  AssistantAnswer,
+  Consumption,
+  Customer,
+  Dashboard,
+  FuelRecord,
+  Lead,
+  MaintenanceAlert,
+  MaintenanceRecord,
+  MaintenanceRule,
+  OutreachSuggestion,
+  Quotation,
+  ServiceOrder,
+  Vehicle,
+} from "./types";
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`/api${path}`, {
@@ -49,6 +63,37 @@ export const api = {
     request(`/service-orders/${id}/payments`, { method: "POST", body: JSON.stringify(data) }),
 
   dashboard: () => request<Dashboard>("/dashboard"),
+
+  leads: () => request<Lead[]>("/leads"),
+  createLead: (data: Record<string, unknown>) =>
+    request<Lead>("/leads", { method: "POST", body: JSON.stringify(data) }),
+  setLeadStage: (id: string, stage: string) =>
+    request<Lead>(`/leads/${id}/stage`, { method: "POST", body: JSON.stringify({ stage }) }),
+  convertLead: (id: string) =>
+    request<Customer>(`/leads/${id}/convert`, { method: "POST" }),
+  leadOutreach: (id: string) =>
+    request<OutreachSuggestion>(`/leads/${id}/outreach`, { method: "POST" }),
+
+  addFuel: (vehicleId: string, data: Record<string, unknown>) =>
+    request<FuelRecord>(`/vehicles/${vehicleId}/fuel`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  consumption: (vehicleId: string) =>
+    request<Consumption>(`/vehicles/${vehicleId}/consumption`),
+  addMaintenance: (vehicleId: string, data: Record<string, unknown>) =>
+    request<MaintenanceRecord>(`/vehicles/${vehicleId}/maintenance`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  maintenanceRules: () => request<MaintenanceRule[]>("/maintenance-rules"),
+  alerts: (vehicleId: string) => request<MaintenanceAlert[]>(`/vehicles/${vehicleId}/alerts`),
+
+  ask: (question: string) =>
+    request<AssistantAnswer>("/assistant/ask", {
+      method: "POST",
+      body: JSON.stringify({ question }),
+    }),
 };
 
 export function brl(value: string | number): string {

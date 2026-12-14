@@ -66,3 +66,83 @@ export interface Dashboard {
   services_by_status: Record<string, number>;
   top_customers: { customer_id: string; name: string; revenue: string }[];
 }
+
+export interface Lead {
+  id: string;
+  company_name: string;
+  contact_name: string | null;
+  phone: string | null;
+  email: string | null;
+  city: string;
+  segment: string | null;
+  estimated_monthly_revenue: string;
+  service_frequency: string | null;
+  source: string | null;
+  notes: string | null;
+  stage: string;
+  score: number;
+  conversion_probability: string;
+  next_action_at: string | null;
+  created_at: string;
+}
+
+export interface OutreachSuggestion {
+  message: string;
+  source: string;
+}
+
+export interface FuelRecord {
+  id: string;
+  vehicle_id: string;
+  odometer_km: string;
+  liters: string;
+  price_per_liter: string;
+  total_amount: string;
+  fueled_at: string;
+  full_tank: boolean;
+  created_at: string;
+}
+
+export interface Consumption {
+  vehicle_id: string;
+  calibrated_km_per_l: string | null;
+  samples: number;
+  baseline_min: string;
+  baseline_max: string;
+}
+
+export interface MaintenanceAlert {
+  kind: string;
+  status: string;
+  last_km: string | null;
+  due_km: string | null;
+  due_at: string | null;
+  remaining_km: string | null;
+  remaining_days: number | null;
+}
+
+export interface MaintenanceRule {
+  kind: string;
+  interval_km: number;
+  interval_days: number;
+}
+
+export interface MaintenanceRecord {
+  id: string;
+  vehicle_id: string;
+  kind: string;
+  odometer_km: string;
+  cost: string;
+  performed_at: string;
+  workshop: string | null;
+  notes: string | null;
+  next_due_km: string | null;
+  next_due_at: string | null;
+  created_at: string;
+}
+
+export interface AssistantAnswer {
+  answer: string;
+  source: string;
+  model: string | null;
+}

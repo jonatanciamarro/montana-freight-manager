@@ -9,11 +9,17 @@ from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app import assistant as assistant_service
+from app import crm as crm_service
 from app import customers as customer_service
 from app import finance as finance_service
 from app import fleet as fleet_service
+from app import fleet_ops as fleet_ops_service
 from app import orders as order_service
 from app.contracts import (
+    AssistantAnswer,
+    AssistantQuestion,
+    ConsumptionRead,
     CustomerCreate,
     CustomerRead,
     CustomerUpdate,
@@ -22,7 +28,20 @@ from app.contracts import (
     ExecutionUpdate,
     ExpenseCreate,
     ExpenseRead,
+    FuelRecordCreate,
+    FuelRecordRead,
+    LeadActivityCreate,
+    LeadActivityRead,
+    LeadCreate,
+    LeadRead,
+    LeadStageUpdate,
+    LeadUpdate,
     LoginRequest,
+    MaintenanceAlert,
+    MaintenanceCreate,
+    MaintenanceRead,
+    MaintenanceRuleRead,
+    OutreachSuggestion,
     PaymentCreate,
     PaymentRead,
     QuotationCreate,
@@ -429,3 +448,180 @@ def order_contribution(
 @router.get("/dashboard", response_model=DashboardRead)
 def dashboard(session: Session = Depends(get_session), _user: str = Depends(require_user)):
     return finance_service.build_dashboard(session)
+
+
+# ---------------------------------------------------------------------------
+# CRM / Leads
+# ---------------------------------------------------------------------------
+@router.get("/leads", response_model=list[LeadRead])
+def list_leads(
+    stage: str | None = None,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return crm_service.list_leads(session, stage)
+
+
+@router.post("/leads", response_model=LeadRead, status_code=201)
+def create_lead(
+    payload: LeadCreate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    lead = crm_service.create_lead(session, payload)
+    _audit(session, "lead", lead.id, "create", user)
+    return lead
+
+
+@router.get("/leads/{lead_id}", response_model=LeadRead)
+def get_lead(
+    lead_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return crm_service.get_lead(session, lead_id)
+
+
+@router.patch("/leads/{lead_id}", response_model=LeadRead)
+def update_lead(
+    lead_id: str,
+    payload: LeadUpdate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    lead = crm_service.update_lead(session, lead_id, payload)
+    _audit(session, "lead", lead.id, "update", user)
+    return lead
+
+
+@router.post("/leads/{lead_id}/stage", response_model=LeadRead)
+def change_lead_stage(
+    lead_id: str,
+    payload: LeadStageUpdate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    lead = crm_service.change_stage(session, lead_id, payload.stage)
+    _audit(session, "lead", lead.id, f"stage:{lead.stage}", user)
+    return lead
+
+
+@router.post("/leads/{lead_id}/activities", response_model=LeadActivityRead, status_code=201)
+def create_lead_activity(
+    lead_id: str,
+    payload: LeadActivityCreate,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return crm_service.add_activity(session, lead_id, payload)
+
+
+@router.get("/leads/{lead_id}/activities", response_model=list[LeadActivityRead])
+def list_lead_activities(
+    lead_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return crm_service.list_activities(session, lead_id)
+
+
+@router.post("/leads/{lead_id}/convert", response_model=CustomerRead, status_code=201)
+def convert_lead(
+    lead_id: str,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    customer = crm_service.convert_to_customer(session, lead_id)
+    _audit(session, "lead", lead_id, f"convert:{customer.id}", user)
+    return customer
+
+
+@router.post("/leads/{lead_id}/outreach", response_model=OutreachSuggestion)
+def lead_outreach(
+    lead_id: str,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+    _user: str = Depends(require_user),
+):
+    return crm_service.suggest_outreach(session, lead_id, settings)
+
+
+# ---------------------------------------------------------------------------
+# Frota: combustivel, manutencao e alertas
+# ---------------------------------------------------------------------------
+@router.post("/vehicles/{vehicle_id}/fuel", response_model=FuelRecordRead, status_code=201)
+def create_fuel_record(
+    vehicle_id: str,
+    payload: FuelRecordCreate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    record = fleet_ops_service.add_fuel_record(session, vehicle_id, payload)
+    _audit(session, "fuel_record", record.id, "create", user)
+    return record
+
+
+@router.get("/vehicles/{vehicle_id}/fuel", response_model=list[FuelRecordRead])
+def list_fuel_records(
+    vehicle_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return fleet_ops_service.list_fuel_records(session, vehicle_id)
+
+
+@router.get("/vehicles/{vehicle_id}/consumption", response_model=ConsumptionRead)
+def vehicle_consumption(
+    vehicle_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return fleet_ops_service.calibrate_consumption(session, vehicle_id)
+
+
+@router.post("/vehicles/{vehicle_id}/maintenance", response_model=MaintenanceRead, status_code=201)
+def create_maintenance(
+    vehicle_id: str,
+    payload: MaintenanceCreate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    record = fleet_ops_service.add_maintenance(session, vehicle_id, payload)
+    _audit(session, "maintenance", record.id, "create", user)
+    return record
+
+
+@router.get("/vehicles/{vehicle_id}/maintenance", response_model=list[MaintenanceRead])
+def list_maintenance(
+    vehicle_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return fleet_ops_service.list_maintenance(session, vehicle_id)
+
+
+@router.get("/vehicles/{vehicle_id}/alerts", response_model=list[MaintenanceAlert])
+def vehicle_alerts(
+    vehicle_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return fleet_ops_service.vehicle_alerts(session, vehicle_id)
+
+
+@router.get("/maintenance-rules", response_model=list[MaintenanceRuleRead])
+def maintenance_rules(session: Session = Depends(get_session), _user: str = Depends(require_user)):
+    return fleet_ops_service.rules_as_read(session)
+
+
+# ---------------------------------------------------------------------------
+# Assistente de IA
+# ---------------------------------------------------------------------------
+@router.post("/assistant/ask", response_model=AssistantAnswer)
+def ask_assistant(
+    payload: AssistantQuestion,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+    _user: str = Depends(require_user),
+):
+    return assistant_service.ask(session, payload.question, settings)

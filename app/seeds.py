@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core import Settings, hash_password
+from app.fleet_ops import ensure_default_rules
 from app.models import User, Vehicle
 
 
@@ -48,4 +49,5 @@ def bootstrap(session: Session, settings: Settings) -> None:
                 ),
             ]
         )
+    ensure_default_rules(session)
     session.flush()

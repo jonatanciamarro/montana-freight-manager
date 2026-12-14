@@ -1,9 +1,30 @@
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { api, brl } from "./api";
-import type { Customer, Dashboard, Quotation, ServiceOrder, Vehicle } from "./types";
+import type {
+  AssistantAnswer,
+  Consumption,
+  Customer,
+  Dashboard,
+  Lead,
+  MaintenanceAlert,
+  OutreachSuggestion,
+  Quotation,
+  ServiceOrder,
+  Vehicle,
+} from "./types";
 
-const TABS = ["dashboard", "vehicles", "customers", "quotation", "orders", "finance"] as const;
+const TABS = [
+  "dashboard",
+  "vehicles",
+  "customers",
+  "quotation",
+  "orders",
+  "finance",
+  "leads",
+  "frota",
+  "assistente",
+] as const;
 type Tab = (typeof TABS)[number];
 
 const LABELS: Record<Tab, string> = {
@@ -13,6 +34,9 @@ const LABELS: Record<Tab, string> = {
   quotation: "Cotação",
   orders: "Ordens",
   finance: "Financeiro",
+  leads: "Leads",
+  frota: "Frota",
+  assistente: "Assistente",
 };
 
 const NEXT_ACTIONS: Record<string, string[]> = {
@@ -616,6 +640,366 @@ function FinanceScreen() {
   );
 }
 
+function LeadsScreen() {
+  const { data, error, reload } = useResource<Lead[]>(() => api.leads());
+  const [form, setForm] = useState({
+    company_name: "",
+    segment: "Concessionaria",
+    city: "Rio Claro",
+    phone: "",
+    estimated_monthly_revenue: "0",
+    service_frequency: "WEEKLY",
+  });
+  const [formError, setFormError] = useState("");
+  const [outreach, setOutreach] = useState<OutreachSuggestion | null>(null);
+
+  function set(field: string, value: string) {
+    setForm((current) => ({ ...current, [field]: value }));
+  }
+
+  async function run(action: () => Promise<unknown>) {
+    try {
+      await action();
+      setFormError("");
+      reload();
+    } catch (err) {
+      setFormError((err as Error).message);
+    }
+  }
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    await run(() =>
+      api.createLead({
+        company_name: form.company_name,
+        segment: form.segment,
+        city: form.city,
+        phone: form.phone || null,
+        estimated_monthly_revenue: form.estimated_monthly_revenue,
+        service_frequency: form.service_frequency,
+      }),
+    );
+  }
+
+  return (
+    <div className="grid">
+      <div className="card">
+        <h2>Pipeline de leads</h2>
+        {error ? <p className="error">{error}</p> : null}
+        <table>
+          <thead>
+            <tr>
+              <th>Empresa</th>
+              <th>Estágio</th>
+              <th>Score</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {(data ?? []).map((lead) => (
+              <tr key={lead.id}>
+                <td>{lead.company_name}</td>
+                <td>
+                  <span className="badge">{lead.stage}</span>
+                </td>
+                <td>{lead.score}</td>
+                <td className="actions">
+                  <button
+                    className="secondary"
+                    onClick={() => run(() => api.setLeadStage(lead.id, "QUALIFIED"))}
+                  >
+                    Qualificar
+                  </button>
+                  <button className="secondary" onClick={() => run(() => api.convertLead(lead.id))}>
+                    Converter
+                  </button>
+                  <button
+                    className="secondary"
+                    onClick={() => void api.leadOutreach(lead.id).then(setOutreach)}
+                  >
+                    Abordagem
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {outreach ? (
+          <div style={{ marginTop: "0.8rem" }}>
+            <h2>Mensagem sugerida ({outreach.source})</h2>
+            <p>{outreach.message}</p>
+          </div>
+        ) : null}
+      </div>
+      <form className="card" onSubmit={submit}>
+        <h2>Novo lead</h2>
+        <div className="field">
+          <label>Empresa</label>
+          <input
+            required
+            value={form.company_name}
+            onChange={(e) => set("company_name", e.target.value)}
+          />
+        </div>
+        <div className="row">
+          <div className="field">
+            <label>Segmento</label>
+            <input value={form.segment} onChange={(e) => set("segment", e.target.value)} />
+          </div>
+          <div className="field">
+            <label>Cidade</label>
+            <input value={form.city} onChange={(e) => set("city", e.target.value)} />
+          </div>
+        </div>
+        <div className="row">
+          <div className="field">
+            <label>Receita mensal estimada</label>
+            <input
+              value={form.estimated_monthly_revenue}
+              onChange={(e) => set("estimated_monthly_revenue", e.target.value)}
+            />
+          </div>
+          <div className="field">
+            <label>Frequência</label>
+            <select
+              value={form.service_frequency}
+              onChange={(e) => set("service_frequency", e.target.value)}
+            >
+              {["DAILY", "WEEKLY", "MONTHLY", "OCCASIONAL"].map((item) => (
+                <option key={item}>{item}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        {formError ? <p className="error">{formError}</p> : null}
+        <button type="submit">Salvar lead</button>
+      </form>
+    </div>
+  );
+}
+
+function VehicleOps({ vehicleId }: { vehicleId: string }) {
+  const alerts = useResource<MaintenanceAlert[]>(() => api.alerts(vehicleId));
+  const consumption = useResource<Consumption>(() => api.consumption(vehicleId));
+  const [fuel, setFuel] = useState({
+    odometer_km: "",
+    liters: "",
+    price_per_liter: "",
+    full_tank: true,
+  });
+  const [maint, setMaint] = useState({
+    kind: "OIL",
+    odometer_km: "",
+    cost: "",
+    workshop: "",
+  });
+  const [opsError, setOpsError] = useState("");
+
+  async function run(action: () => Promise<unknown>) {
+    try {
+      await action();
+      setOpsError("");
+      alerts.reload();
+      consumption.reload();
+    } catch (err) {
+      setOpsError((err as Error).message);
+    }
+  }
+
+  function nowIso(): string {
+    return new Date().toISOString();
+  }
+
+  return (
+    <>
+      <div className="grid" style={{ marginTop: "0.8rem" }}>
+        <div className="card">
+          <h2>Consumo calibrado</h2>
+          <div className="metric">
+            {consumption.data?.calibrated_km_per_l
+              ? `${consumption.data.calibrated_km_per_l} km/L`
+              : "Sem amostras"}
+          </div>
+          <p className="muted">
+            Baseline: {consumption.data?.baseline_min ?? "?"}–{consumption.data?.baseline_max ?? "?"}{" "}
+            km/L · amostras: {consumption.data?.samples ?? 0}
+          </p>
+          <div className="row">
+            <div className="field">
+              <label>Odômetro (km)</label>
+              <input
+                value={fuel.odometer_km}
+                onChange={(e) => setFuel({ ...fuel, odometer_km: e.target.value })}
+              />
+            </div>
+            <div className="field">
+              <label>Litros</label>
+              <input value={fuel.liters} onChange={(e) => setFuel({ ...fuel, liters: e.target.value })} />
+            </div>
+            <div className="field">
+              <label>R$/L</label>
+              <input
+                value={fuel.price_per_liter}
+                onChange={(e) => setFuel({ ...fuel, price_per_liter: e.target.value })}
+              />
+            </div>
+          </div>
+          <label style={{ display: "flex", gap: "0.4rem", alignItems: "center" }}>
+            <input
+              type="checkbox"
+              checked={fuel.full_tank}
+              onChange={(e) => setFuel({ ...fuel, full_tank: e.target.checked })}
+              style={{ width: "auto" }}
+            />
+            Tanque cheio
+          </label>
+          <button
+            style={{ marginTop: "0.5rem" }}
+            onClick={() =>
+              run(() =>
+                api.addFuel(vehicleId, {
+                  odometer_km: fuel.odometer_km,
+                  liters: fuel.liters,
+                  price_per_liter: fuel.price_per_liter,
+                  fueled_at: nowIso(),
+                  full_tank: fuel.full_tank,
+                }),
+              )
+            }
+          >
+            Registrar abastecimento
+          </button>
+        </div>
+        <div className="card">
+          <h2>Manutenção</h2>
+          <div className="row">
+            <div className="field">
+              <label>Item</label>
+              <select value={maint.kind} onChange={(e) => setMaint({ ...maint, kind: e.target.value })}>
+                {["OIL", "FILTER", "TIRES", "BRAKES", "BATTERY", "INSPECTION", "OTHER"].map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label>Odômetro</label>
+              <input
+                value={maint.odometer_km}
+                onChange={(e) => setMaint({ ...maint, odometer_km: e.target.value })}
+              />
+            </div>
+            <div className="field">
+              <label>Custo</label>
+              <input value={maint.cost} onChange={(e) => setMaint({ ...maint, cost: e.target.value })} />
+            </div>
+          </div>
+          <button
+            className="secondary"
+            style={{ marginTop: "0.5rem" }}
+            onClick={() =>
+              run(() =>
+                api.addMaintenance(vehicleId, {
+                  kind: maint.kind,
+                  odometer_km: maint.odometer_km,
+                  cost: maint.cost,
+                  performed_at: nowIso(),
+                  workshop: maint.workshop || null,
+                }),
+              )
+            }
+          >
+            Registrar manutenção
+          </button>
+          <h2 style={{ marginTop: "0.8rem" }}>Alertas</h2>
+          <table>
+            <tbody>
+              {(alerts.data ?? []).map((alert) => (
+                <tr key={alert.kind}>
+                  <td>{alert.kind}</td>
+                  <td>
+                    <span className="badge">{alert.status}</span>
+                  </td>
+                  <td className="muted">
+                    {alert.remaining_km !== null ? `${alert.remaining_km} km` : "sem registro"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {opsError ? <p className="error">{opsError}</p> : null}
+    </>
+  );
+}
+
+function FleetOpsScreen() {
+  const vehicles = useResource<Vehicle[]>(() => api.vehicles());
+  const [vehicleId, setVehicleId] = useState("");
+  const selected = vehicleId || vehicles.data?.[0]?.id || "";
+
+  return (
+    <div className="card">
+      <h2>Operações de frota</h2>
+      <div className="field">
+        <label>Veículo</label>
+        <select value={selected} onChange={(e) => setVehicleId(e.target.value)}>
+          {(vehicles.data ?? []).map((vehicle) => (
+            <option key={vehicle.id} value={vehicle.id}>
+              {vehicle.make} {vehicle.model}
+            </option>
+          ))}
+        </select>
+      </div>
+      {selected ? <VehicleOps key={selected} vehicleId={selected} /> : <p className="muted">Cadastre um veículo.</p>}
+    </div>
+  );
+}
+
+function AssistantScreen() {
+  const [question, setQuestion] = useState("Quanto ganhei este mês?");
+  const [answer, setAnswer] = useState<AssistantAnswer | null>(null);
+  const [error, setError] = useState("");
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    try {
+      setAnswer(await api.ask(question));
+      setError("");
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
+  return (
+    <div className="grid">
+      <form className="card" onSubmit={submit}>
+        <h2>Assistente do negócio</h2>
+        <div className="field">
+          <label>Pergunta</label>
+          <input value={question} onChange={(e) => setQuestion(e.target.value)} />
+        </div>
+        {error ? <p className="error">{error}</p> : null}
+        <button type="submit">Perguntar</button>
+      </form>
+      <div className="card">
+        <h2>Resposta</h2>
+        {answer ? (
+          <>
+            <p>{answer.answer}</p>
+            <p className="muted">
+              fonte: {answer.source}
+              {answer.model ? ` · modelo: ${answer.model}` : ""}
+            </p>
+          </>
+        ) : (
+          <p className="muted">Pergunte sobre receita, veículos, ordens ou leads.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [user, setUser] = useState<string | null | undefined>(undefined);
   const [tab, setTab] = useState<Tab>("dashboard");
@@ -667,6 +1051,9 @@ export default function App() {
         {tab === "quotation" && <QuotationScreen />}
         {tab === "orders" && <OrdersScreen />}
         {tab === "finance" && <FinanceScreen />}
+        {tab === "leads" && <LeadsScreen />}
+        {tab === "frota" && <FleetOpsScreen />}
+        {tab === "assistente" && <AssistantScreen />}
       </main>
     </>
   );

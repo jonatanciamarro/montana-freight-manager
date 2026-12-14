@@ -6,7 +6,7 @@ from datetime import datetime
 from decimal import Decimal
 from uuid import uuid4
 
-from sqlalchemy import DateTime, ForeignKey, Numeric, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core import utcnow
@@ -155,3 +155,80 @@ class AuditLog(Base):
     actor: Mapped[str] = mapped_column(String(64))
     payload: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Lead(Base):
+    __tablename__ = "leads"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    company_name: Mapped[str] = mapped_column(String(120), index=True)
+    contact_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    phone: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    email: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    city: Mapped[str] = mapped_column(String(80), default="Rio Claro")
+    segment: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    source: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    stage: Mapped[str] = mapped_column(String(24), default="DISCOVERED", index=True)
+    score: Mapped[int] = mapped_column(Integer, default=0)
+    conversion_probability: Mapped[Decimal] = mapped_column(Numeric(5, 4), default=0)
+    estimated_monthly_revenue: Mapped[Decimal] = mapped_column(Money, default=0)
+    service_frequency: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    next_action_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    converted_customer_id: Mapped[str | None] = mapped_column(
+        ForeignKey("customers.id"), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow
+    )
+
+
+class LeadActivity(Base):
+    __tablename__ = "lead_activities"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    lead_id: Mapped[str] = mapped_column(ForeignKey("leads.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(16))
+    summary: Mapped[str] = mapped_column(Text)
+    happened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class FuelRecord(Base):
+    __tablename__ = "fuel_records"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    vehicle_id: Mapped[str] = mapped_column(ForeignKey("vehicles.id"), index=True)
+    odometer_km: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    liters: Mapped[Decimal] = mapped_column(Numeric(8, 2))
+    price_per_liter: Mapped[Decimal] = mapped_column(Money)
+    total_amount: Mapped[Decimal] = mapped_column(Money)
+    fueled_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    full_tank: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class MaintenanceRecord(Base):
+    __tablename__ = "maintenance_records"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    vehicle_id: Mapped[str] = mapped_column(ForeignKey("vehicles.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(16), index=True)
+    odometer_km: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    cost: Mapped[Decimal] = mapped_column(Money)
+    performed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    workshop: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    next_due_km: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    next_due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class MaintenanceRule(Base):
+    __tablename__ = "maintenance_rules"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    kind: Mapped[str] = mapped_column(String(16), unique=True)
+    interval_km: Mapped[int] = mapped_column(Integer)
+    interval_days: Mapped[int] = mapped_column(Integer)

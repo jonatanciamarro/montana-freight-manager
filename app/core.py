@@ -10,6 +10,7 @@ import secrets
 from datetime import UTC, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 CENT = Decimal("0.01")
@@ -20,7 +21,9 @@ SESSION_COOKIE = "mfm_session"
 class Settings(BaseSettings):
     """Configuracao por ambiente (prefixo MFM_, opcionalmente via .env)."""
 
-    model_config = SettingsConfigDict(env_prefix="MFM_", env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="MFM_", env_file=".env", extra="ignore", populate_by_name=True
+    )
 
     database_url: str = "sqlite:///./data/mfm.sqlite3"
     session_secret: str = "dev-secret-change-me"
@@ -28,6 +31,9 @@ class Settings(BaseSettings):
     admin_username: str = "operator"
     admin_password: str = "changeme"
     seed_data: bool = True
+    # Reaproveita as chaves ja existentes no .env do projeto.
+    openrouter_api_key: str = Field(default="", validation_alias="OPENROUTER_API_KEY")
+    assistant_model: str = Field(default="", validation_alias="CORP_SWARM_MODEL")
 
 
 def money(value: object) -> Decimal:
