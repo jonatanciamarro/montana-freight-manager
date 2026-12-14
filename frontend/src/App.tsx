@@ -10,6 +10,7 @@ import type {
   MaintenanceAlert,
   OutreachSuggestion,
   Quotation,
+  RouteQuote,
   ServiceOrder,
   Vehicle,
 } from "./types";
@@ -179,16 +180,47 @@ function VehiclesScreen() {
     fuel_price_per_l: "4.10",
   });
   const [formError, setFormError] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   function set(field: string, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
+  function edit(vehicle: Vehicle) {
+    setEditingId(vehicle.id);
+    setForm({
+      kind: vehicle.kind,
+      make: vehicle.make,
+      model: vehicle.model,
+      year: String(vehicle.year),
+      fuel_type: vehicle.fuel_type,
+      consumption_km_per_l_min: vehicle.consumption_km_per_l_min,
+      consumption_km_per_l_max: vehicle.consumption_km_per_l_max,
+      fuel_price_per_l: vehicle.fuel_price_per_l,
+    });
+  }
+
+  async function remove(id: string) {
+    if (!window.confirm("Desativar este veículo?")) return;
+    try {
+      await api.deleteVehicle(id);
+      reload();
+    } catch (err) {
+      setFormError((err as Error).message);
+    }
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault();
     try {
-      await api.createVehicle({ ...form, year: Number(form.year) });
+      const payload = { ...form, year: Number(form.year) };
+      if (editingId) {
+        await api.updateVehicle(editingId, payload);
+      } else {
+        await api.createVehicle(payload);
+      }
       setFormError("");
+      setEditingId(null);
       reload();
     } catch (err) {
       setFormError((err as Error).message);
@@ -206,6 +238,7 @@ function VehiclesScreen() {
               <th>Veículo</th>
               <th>Consumo</th>
               <th>Combustível</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -218,13 +251,21 @@ function VehiclesScreen() {
                   {vehicle.consumption_km_per_l_min}–{vehicle.consumption_km_per_l_max} km/L
                 </td>
                 <td>{brl(vehicle.fuel_price_per_l)}/L</td>
+                <td className="actions">
+                  <button className="secondary" onClick={() => edit(vehicle)}>
+                    Editar
+                  </button>
+                  <button className="secondary" onClick={() => void remove(vehicle.id)}>
+                    Excluir
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <form className="card" onSubmit={submit}>
-        <h2>Novo veículo</h2>
+        <h2>{editingId ? "Editar veículo" : "Novo veículo"}</h2>
         <div className="field">
           <label>Tipo</label>
           <select value={form.kind} onChange={(e) => set("kind", e.target.value)}>
@@ -245,7 +286,7 @@ function VehiclesScreen() {
         <div className="row">
           <div className="field">
             <label>Ano</label>
-            <input value={form.year} onChange={(e) => set("year", e.target.value)} />
+            <input type="number" value={form.year} onChange={(e) => set("year", e.target.value)} />
           </div>
           <div className="field">
             <label>Combustível</label>
@@ -280,7 +321,30 @@ function VehiclesScreen() {
           </div>
         </div>
         {formError ? <p className="error">{formError}</p> : null}
-        <button type="submit">Salvar veículo</button>
+        <div className="actions">
+          <button type="submit">{editingId ? "Atualizar veículo" : "Salvar veículo"}</button>
+          {editingId ? (
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => {
+                setEditingId(null);
+                setForm({
+                  kind: "CAR",
+                  make: "Chevrolet",
+                  model: "Montana",
+                  year: "2013",
+                  fuel_type: "FLEX",
+                  consumption_km_per_l_min: "6",
+                  consumption_km_per_l_max: "9",
+                  fuel_price_per_l: "4.10",
+                });
+              }}
+            >
+              Cancelar
+            </button>
+          ) : null}
+        </div>
       </form>
     </div>
   );
@@ -290,22 +354,49 @@ function CustomersScreen() {
   const { data, error, reload } = useResource<Customer[]>(() => api.customers());
   const [form, setForm] = useState({ name: "", city: "Rio Claro", phone: "", segment: "" });
   const [formError, setFormError] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   function set(field: string, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
+  function edit(customer: Customer) {
+    setEditingId(customer.id);
+    setForm({
+      name: customer.name,
+      city: customer.city,
+      phone: customer.phone ?? "",
+      segment: customer.segment ?? "",
+    });
+  }
+
+  async function remove(id: string) {
+    if (!window.confirm("Desativar este cliente?")) return;
+    try {
+      await api.deleteCustomer(id);
+      reload();
+    } catch (err) {
+      setFormError((err as Error).message);
+    }
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault();
     try {
-      await api.createCustomer({
+      const payload = {
         name: form.name,
         city: form.city,
         phone: form.phone || null,
         segment: form.segment || null,
-      });
+      };
+      if (editingId) {
+        await api.updateCustomer(editingId, payload);
+      } else {
+        await api.createCustomer(payload);
+      }
       setForm({ name: "", city: "Rio Claro", phone: "", segment: "" });
       setFormError("");
+      setEditingId(null);
       reload();
     } catch (err) {
       setFormError((err as Error).message);
@@ -323,6 +414,8 @@ function CustomersScreen() {
               <th>Nome</th>
               <th>Cidade</th>
               <th>Contato</th>
+              <th>Segmento</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -331,13 +424,22 @@ function CustomersScreen() {
                 <td>{customer.name}</td>
                 <td>{customer.city}</td>
                 <td>{customer.phone ?? "—"}</td>
+                <td>{customer.segment ?? "—"}</td>
+                <td className="actions">
+                  <button className="secondary" onClick={() => edit(customer)}>
+                    Editar
+                  </button>
+                  <button className="secondary" onClick={() => void remove(customer.id)}>
+                    Excluir
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <form className="card" onSubmit={submit}>
-        <h2>Novo cliente</h2>
+        <h2>{editingId ? "Editar cliente" : "Novo cliente"}</h2>
         <div className="field">
           <label>Nome</label>
           <input required value={form.name} onChange={(e) => set("name", e.target.value)} />
@@ -357,7 +459,21 @@ function CustomersScreen() {
           <input value={form.segment} onChange={(e) => set("segment", e.target.value)} />
         </div>
         {formError ? <p className="error">{formError}</p> : null}
-        <button type="submit">Salvar cliente</button>
+        <div className="actions">
+          <button type="submit">{editingId ? "Atualizar cliente" : "Salvar cliente"}</button>
+          {editingId ? (
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => {
+                setEditingId(null);
+                setForm({ name: "", city: "Rio Claro", phone: "", segment: "" });
+              }}
+            >
+              Cancelar
+            </button>
+          ) : null}
+        </div>
       </form>
     </div>
   );
@@ -373,12 +489,37 @@ function QuotationScreen() {
     destination: "Piracicaba",
     distance_km: "45",
     return_distance_km: "45",
+    tolls: "0",
   });
   const [result, setResult] = useState<Quotation | null>(null);
+  const [route, setRoute] = useState<RouteQuote | null>(null);
   const [formError, setFormError] = useState("");
 
   function set(field: string, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
+  }
+
+  async function calculateRoute() {
+    try {
+      const quote = await api.routeQuote({
+        origin: form.origin,
+        destination: form.destination,
+        vehicle_id: form.vehicle_id,
+        round_trip: true,
+      });
+      setRoute(quote);
+      if (quote.source === "qualp") {
+        setForm((current) => ({
+          ...current,
+          distance_km: quote.distance_km ?? current.distance_km,
+          return_distance_km: quote.return_distance_km ?? current.return_distance_km,
+          tolls: quote.tolls ?? current.tolls,
+        }));
+      }
+    } catch (err) {
+      setRoute(null);
+      setFormError((err as Error).message);
+    }
   }
 
   async function submit(event: FormEvent) {
@@ -440,7 +581,28 @@ function QuotationScreen() {
               onChange={(e) => set("return_distance_km", e.target.value)}
             />
           </div>
+          <div className="field">
+            <label>Pedágio (R$)</label>
+            <input value={form.tolls} onChange={(e) => set("tolls", e.target.value)} />
+          </div>
         </div>
+        <div className="actions" style={{ marginBottom: "0.6rem" }}>
+          <button
+            type="button"
+            className="secondary"
+            disabled={!form.vehicle_id || !form.origin || !form.destination}
+            onClick={() => void calculateRoute()}
+          >
+            Calcular rota (Qualp)
+          </button>
+        </div>
+        {route ? (
+          <p className={route.source === "qualp" ? "muted" : "error"}>
+            {route.source === "qualp"
+              ? `Rota: ${route.distance_km} km ida + ${route.return_distance_km} km volta · pedágios ${brl(route.tolls ?? 0)} · ${route.duration_min ?? "?"} min`
+              : route.message}
+          </p>
+        ) : null}
         {formError ? <p className="error">{formError}</p> : null}
         <button type="submit">Calcular cotação</button>
       </form>
@@ -451,6 +613,54 @@ function QuotationScreen() {
             <div className="metric">{brl(result.price)}</div>
             <p className="muted">Custo operacional estimado: {brl(result.cost_estimate)}</p>
             <p className="muted">Status: {result.status}</p>
+            {result.breakdown ? (
+              <table style={{ marginTop: "0.6rem" }}>
+                <tbody>
+                  <tr>
+                    <td>Combustível</td>
+                    <td>{brl(result.breakdown.fuel_cost)}</td>
+                  </tr>
+                  <tr>
+                    <td>Pedágio</td>
+                    <td>{brl(result.breakdown.toll_cost)}</td>
+                  </tr>
+                  <tr>
+                    <td>Reserva manutenção</td>
+                    <td>{brl(result.breakdown.maintenance_reserve)}</td>
+                  </tr>
+                  <tr>
+                    <td>Reserva pneus</td>
+                    <td>{brl(result.breakdown.tire_reserve)}</td>
+                  </tr>
+                  <tr>
+                    <td>Reserva depreciação</td>
+                    <td>{brl(result.breakdown.depreciation_reserve)}</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>Custo operacional</strong>
+                    </td>
+                    <td>
+                      <strong>{brl(result.breakdown.total_operational_cost)}</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Preço mínimo</td>
+                    <td>{brl(result.breakdown.minimum_price)}</td>
+                  </tr>
+                  <tr>
+                    <td>Preço premium</td>
+                    <td>{brl(result.breakdown.premium_price)}</td>
+                  </tr>
+                  <tr>
+                    <td>Margem esperada</td>
+                    <td>
+                      {(Number(result.breakdown.expected_margin) * 100).toFixed(2)}%
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            ) : null}
           </>
         ) : (
           <p className="muted">Preencha o formulário para calcular preço mínimo e recomendado.</p>

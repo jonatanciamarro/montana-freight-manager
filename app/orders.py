@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from dataclasses import asdict
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -129,6 +132,7 @@ def create_quotation(session: Session, payload: QuotationCreate) -> Quotation:
         status=QuotationStatus.DRAFT.value,
         notes=payload.notes,
         valid_until=payload.valid_until,
+        breakdown_json=json.dumps(asdict(result), default=str),
     )
     session.add(quotation)
     session.flush()

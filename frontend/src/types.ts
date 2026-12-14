@@ -25,6 +25,21 @@ export interface Customer {
   created_at: string;
 }
 
+export interface PricingBreakdown {
+  fuel_cost: string;
+  toll_cost: string;
+  maintenance_reserve: string;
+  tire_reserve: string;
+  depreciation_reserve: string;
+  extra_costs: string;
+  total_operational_cost: string;
+  minimum_price: string;
+  recommended_price: string;
+  premium_price: string;
+  expected_contribution: string;
+  expected_margin: string;
+}
+
 export interface Quotation {
   id: string;
   customer_id: string;
@@ -37,6 +52,16 @@ export interface Quotation {
   cost_estimate: string;
   status: string;
   created_at: string;
+  breakdown: PricingBreakdown | null;
+}
+
+export interface RouteQuote {
+  distance_km: string | null;
+  return_distance_km: string | null;
+  tolls: string | null;
+  duration_min: number | null;
+  source: string;
+  message: string | null;
 }
 
 export interface ServiceOrder {

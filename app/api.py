@@ -16,6 +16,7 @@ from app import finance as finance_service
 from app import fleet as fleet_service
 from app import fleet_ops as fleet_ops_service
 from app import orders as order_service
+from app import routing as routing_service
 from app.contracts import (
     AssistantAnswer,
     AssistantQuestion,
@@ -46,6 +47,8 @@ from app.contracts import (
     PaymentRead,
     QuotationCreate,
     QuotationRead,
+    RouteQuote,
+    RouteQuoteRequest,
     ServiceContribution,
     ServiceOrderRead,
     SessionUser,
@@ -612,6 +615,22 @@ def vehicle_alerts(
 @router.get("/maintenance-rules", response_model=list[MaintenanceRuleRead])
 def maintenance_rules(session: Session = Depends(get_session), _user: str = Depends(require_user)):
     return fleet_ops_service.rules_as_read(session)
+
+
+# ---------------------------------------------------------------------------
+# Rotas (Qualp)
+# ---------------------------------------------------------------------------
+@router.post("/routes/quote", response_model=RouteQuote)
+def route_quote(
+    payload: RouteQuoteRequest,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+    _user: str = Depends(require_user),
+):
+    vehicle = fleet_service.get_vehicle(session, str(payload.vehicle_id))
+    return routing_service.quote_route(
+        vehicle, payload.origin, payload.destination, payload.round_trip, settings
+    )
 
 
 # ---------------------------------------------------------------------------

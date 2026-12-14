@@ -315,7 +315,7 @@
     }
   },
   "tests\\test_api_operations.py": {
-    "sha256": "96f630c71895307e6bf90883c25e24a569e27f42f175862c70915825fa6c55ad",
+    "sha256": "f4a850b131e146d807e57540f6ec9a6b86b1e83adaf092d5ea096df73a406a0f",
     "symbols": [
       {
         "type": "function",
@@ -370,6 +370,7 @@
         "bases": [],
         "decorators": [],
         "methods": [
+          "test_quotation_exposes_pricing_breakdown",
           "test_quotation_lifecycle",
           "test_accept_draft_is_conflict",
           "test_reject_quotation",
@@ -568,7 +569,7 @@
     }
   },
   "app\\contracts.py": {
-    "sha256": "66f67d4efd576cd5213b6fb2eb8ef5104137ed52db3b0a151239df6d4a573c8c",
+    "sha256": "2956a1185fd71c0676202a8f2c0b99a5b957606b14eda180e6752e1528fa63db",
     "symbols": [
       {
         "type": "class",
@@ -803,7 +804,7 @@
       {
         "type": "class",
         "name": "ExecutionUpdate",
-        "line": 197,
+        "line": 198,
         "bases": [
           "FrozenDTO"
         ],
@@ -815,7 +816,7 @@
       {
         "type": "class",
         "name": "DeliveryInput",
-        "line": 202,
+        "line": 203,
         "bases": [
           "FrozenDTO"
         ],
@@ -827,7 +828,7 @@
       {
         "type": "class",
         "name": "ServiceOrderRead",
-        "line": 207,
+        "line": 208,
         "bases": [
           "FrozenDTO"
         ],
@@ -839,7 +840,7 @@
       {
         "type": "class",
         "name": "StatusHistoryRead",
-        "line": 223,
+        "line": 224,
         "bases": [
           "FrozenDTO"
         ],
@@ -851,7 +852,7 @@
       {
         "type": "class",
         "name": "ExpenseCreate",
-        "line": 234,
+        "line": 235,
         "bases": [
           "FrozenDTO"
         ],
@@ -863,7 +864,7 @@
       {
         "type": "class",
         "name": "ExpenseRead",
-        "line": 241,
+        "line": 242,
         "bases": [
           "FrozenDTO"
         ],
@@ -875,7 +876,7 @@
       {
         "type": "class",
         "name": "PaymentCreate",
-        "line": 251,
+        "line": 252,
         "bases": [
           "FrozenDTO"
         ],
@@ -887,7 +888,7 @@
       {
         "type": "class",
         "name": "PaymentRead",
-        "line": 258,
+        "line": 259,
         "bases": [
           "FrozenDTO"
         ],
@@ -899,7 +900,7 @@
       {
         "type": "class",
         "name": "ServiceContribution",
-        "line": 268,
+        "line": 269,
         "bases": [
           "FrozenDTO"
         ],
@@ -911,7 +912,7 @@
       {
         "type": "class",
         "name": "TopCustomer",
-        "line": 276,
+        "line": 277,
         "bases": [
           "FrozenDTO"
         ],
@@ -923,7 +924,7 @@
       {
         "type": "class",
         "name": "DashboardRead",
-        "line": 282,
+        "line": 283,
         "bases": [
           "FrozenDTO"
         ],
@@ -935,7 +936,7 @@
       {
         "type": "class",
         "name": "LeadStage",
-        "line": 297,
+        "line": 298,
         "bases": [
           "StrEnum"
         ],
@@ -947,7 +948,7 @@
       {
         "type": "class",
         "name": "LeadBase",
-        "line": 311,
+        "line": 312,
         "bases": [
           "FrozenDTO"
         ],
@@ -959,7 +960,7 @@
       {
         "type": "class",
         "name": "LeadCreate",
-        "line": 324,
+        "line": 325,
         "bases": [
           "LeadBase"
         ],
@@ -971,7 +972,7 @@
       {
         "type": "class",
         "name": "LeadUpdate",
-        "line": 328,
+        "line": 329,
         "bases": [
           "FrozenDTO"
         ],
@@ -983,7 +984,7 @@
       {
         "type": "class",
         "name": "LeadRead",
-        "line": 342,
+        "line": 343,
         "bases": [
           "LeadBase"
         ],
@@ -995,7 +996,7 @@
       {
         "type": "class",
         "name": "LeadStageUpdate",
-        "line": 351,
+        "line": 352,
         "bases": [
           "FrozenDTO"
         ],
@@ -1007,7 +1008,7 @@
       {
         "type": "class",
         "name": "LeadActivityCreate",
-        "line": 355,
+        "line": 356,
         "bases": [
           "FrozenDTO"
         ],
@@ -1019,7 +1020,7 @@
       {
         "type": "class",
         "name": "LeadActivityRead",
-        "line": 361,
+        "line": 362,
         "bases": [
           "FrozenDTO"
         ],
@@ -1031,7 +1032,7 @@
       {
         "type": "class",
         "name": "OutreachSuggestion",
-        "line": 369,
+        "line": 370,
         "bases": [
           "FrozenDTO"
         ],
@@ -1043,7 +1044,7 @@
       {
         "type": "class",
         "name": "FuelRecordCreate",
-        "line": 377,
+        "line": 378,
         "bases": [
           "FrozenDTO"
         ],
@@ -1055,7 +1056,7 @@
       {
         "type": "class",
         "name": "FuelRecordRead",
-        "line": 385,
+        "line": 386,
         "bases": [
           "FuelRecordCreate"
         ],
@@ -1067,7 +1068,7 @@
       {
         "type": "class",
         "name": "ConsumptionRead",
-        "line": 392,
+        "line": 393,
         "bases": [
           "FrozenDTO"
         ],
@@ -1079,7 +1080,7 @@
       {
         "type": "class",
         "name": "MaintenanceKind",
-        "line": 400,
+        "line": 401,
         "bases": [
           "StrEnum"
         ],
@@ -1091,7 +1092,7 @@
       {
         "type": "class",
         "name": "MaintenanceCreate",
-        "line": 410,
+        "line": 411,
         "bases": [
           "FrozenDTO"
         ],
@@ -1103,7 +1104,7 @@
       {
         "type": "class",
         "name": "MaintenanceRead",
-        "line": 419,
+        "line": 420,
         "bases": [
           "MaintenanceCreate"
         ],
@@ -1115,7 +1116,7 @@
       {
         "type": "class",
         "name": "MaintenanceRuleRead",
-        "line": 427,
+        "line": 428,
         "bases": [
           "FrozenDTO"
         ],
@@ -1127,7 +1128,7 @@
       {
         "type": "class",
         "name": "MaintenanceAlert",
-        "line": 433,
+        "line": 434,
         "bases": [
           "FrozenDTO"
         ],
@@ -1139,7 +1140,7 @@
       {
         "type": "class",
         "name": "AssistantQuestion",
-        "line": 446,
+        "line": 447,
         "bases": [
           "FrozenDTO"
         ],
@@ -1151,7 +1152,43 @@
       {
         "type": "class",
         "name": "AssistantAnswer",
-        "line": 450,
+        "line": 451,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "PricingBreakdown",
+        "line": 460,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "RouteQuoteRequest",
+        "line": 475,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "RouteQuote",
+        "line": 482,
         "bases": [
           "FrozenDTO"
         ],
@@ -1208,7 +1245,7 @@
     }
   },
   "app\\core.py": {
-    "sha256": "706453ef89d592dd8031cf0f1db0cca840db7a97d1f998e7ebc0a2927543ec47",
+    "sha256": "1633116be08e8eee3066f0982a36ef697b605a7141cbdc50715acb759e4965a0",
     "symbols": [
       {
         "type": "class",
@@ -1225,7 +1262,7 @@
       {
         "type": "function",
         "name": "money",
-        "line": 39,
+        "line": 41,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1243,7 +1280,7 @@
       {
         "type": "function",
         "name": "utcnow",
-        "line": 46,
+        "line": 48,
         "is_async": false,
         "decorators": [],
         "args": [],
@@ -1255,7 +1292,7 @@
       {
         "type": "class",
         "name": "DomainError",
-        "line": 50,
+        "line": 52,
         "bases": [
           "Exception"
         ],
@@ -1267,7 +1304,7 @@
       {
         "type": "class",
         "name": "AuthError",
-        "line": 56,
+        "line": 58,
         "bases": [
           "DomainError"
         ],
@@ -1279,7 +1316,7 @@
       {
         "type": "class",
         "name": "NotFoundError",
-        "line": 60,
+        "line": 62,
         "bases": [
           "DomainError"
         ],
@@ -1291,7 +1328,7 @@
       {
         "type": "class",
         "name": "ConflictError",
-        "line": 64,
+        "line": 66,
         "bases": [
           "DomainError"
         ],
@@ -1303,7 +1340,7 @@
       {
         "type": "function",
         "name": "hash_password",
-        "line": 71,
+        "line": 73,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1320,7 +1357,7 @@
       {
         "type": "function",
         "name": "verify_password",
-        "line": 77,
+        "line": 79,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1340,7 +1377,7 @@
       {
         "type": "function",
         "name": "create_session_token",
-        "line": 93,
+        "line": 95,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1366,7 +1403,7 @@
       {
         "type": "function",
         "name": "verify_session_token",
-        "line": 114,
+        "line": 116,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1541,12 +1578,12 @@
     }
   },
   "app\\models.py": {
-    "sha256": "7f7857ef9670e7deda64cd570fcabfafa07323169dfd5331fb8eea500c90d265",
+    "sha256": "b58ee2fb30aff8e2eb47491b46a74993a420777656c2ec0c7fdb334421abd8a2",
     "symbols": [
       {
         "type": "function",
         "name": "new_id",
-        "line": 16,
+        "line": 17,
         "is_async": false,
         "decorators": [],
         "args": [],
@@ -1559,7 +1596,7 @@
       {
         "type": "class",
         "name": "User",
-        "line": 23,
+        "line": 24,
         "bases": [
           "Base"
         ],
@@ -1571,7 +1608,7 @@
       {
         "type": "class",
         "name": "Vehicle",
-        "line": 32,
+        "line": 33,
         "bases": [
           "Base"
         ],
@@ -1583,7 +1620,7 @@
       {
         "type": "class",
         "name": "Customer",
-        "line": 49,
+        "line": 50,
         "bases": [
           "Base"
         ],
@@ -1595,19 +1632,21 @@
       {
         "type": "class",
         "name": "Quotation",
-        "line": 65,
+        "line": 66,
         "bases": [
           "Base"
         ],
         "decorators": [],
-        "methods": [],
+        "methods": [
+          "breakdown"
+        ],
         "async_methods": [],
         "docstring": null
       },
       {
         "type": "class",
         "name": "ServiceOrder",
-        "line": 85,
+        "line": 91,
         "bases": [
           "Base"
         ],
@@ -1622,7 +1661,7 @@
       {
         "type": "class",
         "name": "ServiceExpense",
-        "line": 113,
+        "line": 119,
         "bases": [
           "Base"
         ],
@@ -1634,7 +1673,7 @@
       {
         "type": "class",
         "name": "Payment",
-        "line": 125,
+        "line": 131,
         "bases": [
           "Base"
         ],
@@ -1646,7 +1685,7 @@
       {
         "type": "class",
         "name": "ServiceStatusHistory",
-        "line": 137,
+        "line": 143,
         "bases": [
           "Base"
         ],
@@ -1658,7 +1697,7 @@
       {
         "type": "class",
         "name": "AuditLog",
-        "line": 148,
+        "line": 154,
         "bases": [
           "Base"
         ],
@@ -1670,7 +1709,7 @@
       {
         "type": "class",
         "name": "Lead",
-        "line": 160,
+        "line": 166,
         "bases": [
           "Base"
         ],
@@ -1682,7 +1721,7 @@
       {
         "type": "class",
         "name": "LeadActivity",
-        "line": 187,
+        "line": 193,
         "bases": [
           "Base"
         ],
@@ -1694,7 +1733,7 @@
       {
         "type": "class",
         "name": "FuelRecord",
-        "line": 198,
+        "line": 204,
         "bases": [
           "Base"
         ],
@@ -1706,7 +1745,7 @@
       {
         "type": "class",
         "name": "MaintenanceRecord",
-        "line": 212,
+        "line": 218,
         "bases": [
           "Base"
         ],
@@ -1718,7 +1757,7 @@
       {
         "type": "class",
         "name": "MaintenanceRule",
-        "line": 228,
+        "line": 234,
         "bases": [
           "Base"
         ],
@@ -1850,12 +1889,12 @@
     }
   },
   "app\\orders.py": {
-    "sha256": "20598124853ad8bb00c9ef728fe7538f1e8d9c0cda88982077d16569cb49f7cf",
+    "sha256": "b71913d1b0a121113e5948e6d835b70480ac29b523884c685b178e7e57390c78",
     "symbols": [
       {
         "type": "class",
         "name": "ServiceOrderFSM",
-        "line": 24,
+        "line": 27,
         "bases": [],
         "decorators": [],
         "methods": [
@@ -1869,7 +1908,7 @@
       {
         "type": "function",
         "name": "get_quotation",
-        "line": 56,
+        "line": 59,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1885,7 +1924,7 @@
       {
         "type": "function",
         "name": "get_order",
-        "line": 63,
+        "line": 66,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1901,7 +1940,7 @@
       {
         "type": "function",
         "name": "_record_history",
-        "line": 70,
+        "line": 73,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1920,7 +1959,7 @@
       {
         "type": "function",
         "name": "transition",
-        "line": 87,
+        "line": 90,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1940,7 +1979,7 @@
       {
         "type": "function",
         "name": "create_quotation",
-        "line": 101,
+        "line": 104,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1956,14 +1995,16 @@
           "flush",
           "str",
           "NotFoundError",
-          "money"
+          "money",
+          "dumps",
+          "asdict"
         ],
         "docstring": null
       },
       {
         "type": "function",
         "name": "list_quotations",
-        "line": 138,
+        "line": 142,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1981,7 +2022,7 @@
       {
         "type": "function",
         "name": "send_quotation",
-        "line": 142,
+        "line": 146,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -1998,7 +2039,7 @@
       {
         "type": "function",
         "name": "reject_quotation",
-        "line": 151,
+        "line": 155,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2015,7 +2056,7 @@
       {
         "type": "function",
         "name": "accept_quotation",
-        "line": 162,
+        "line": 166,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2035,7 +2076,7 @@
       {
         "type": "function",
         "name": "list_orders",
-        "line": 184,
+        "line": 188,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2053,22 +2094,6 @@
       {
         "type": "function",
         "name": "schedule",
-        "line": 188,
-        "is_async": false,
-        "decorators": [],
-        "args": [
-          "session",
-          "order_id"
-        ],
-        "calls": [
-          "transition",
-          "get_order"
-        ],
-        "docstring": null
-      },
-      {
-        "type": "function",
-        "name": "start",
         "line": 192,
         "is_async": false,
         "decorators": [],
@@ -2084,7 +2109,7 @@
       },
       {
         "type": "function",
-        "name": "pickup",
+        "name": "start",
         "line": 196,
         "is_async": false,
         "decorators": [],
@@ -2100,7 +2125,7 @@
       },
       {
         "type": "function",
-        "name": "awaiting_payment",
+        "name": "pickup",
         "line": 200,
         "is_async": false,
         "decorators": [],
@@ -2116,7 +2141,7 @@
       },
       {
         "type": "function",
-        "name": "close",
+        "name": "awaiting_payment",
         "line": 204,
         "is_async": false,
         "decorators": [],
@@ -2132,7 +2157,7 @@
       },
       {
         "type": "function",
-        "name": "cancel",
+        "name": "close",
         "line": 208,
         "is_async": false,
         "decorators": [],
@@ -2148,7 +2173,7 @@
       },
       {
         "type": "function",
-        "name": "fail",
+        "name": "cancel",
         "line": 212,
         "is_async": false,
         "decorators": [],
@@ -2164,8 +2189,24 @@
       },
       {
         "type": "function",
-        "name": "update_execution",
+        "name": "fail",
         "line": 216,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "order_id"
+        ],
+        "calls": [
+          "transition",
+          "get_order"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "update_execution",
+        "line": 220,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2184,7 +2225,7 @@
       {
         "type": "function",
         "name": "deliver",
-        "line": 231,
+        "line": 235,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2204,7 +2245,7 @@
       {
         "type": "function",
         "name": "history",
-        "line": 245,
+        "line": 249,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2847,12 +2888,12 @@
     }
   },
   "app\\api.py": {
-    "sha256": "27e713796720145d7ae4bb035eef249a3bae7cf31a68afd4ea202d7ae6d247ca",
+    "sha256": "e86d5cc815fd7eed374b906232ffe94253c0880a71a0aefc2d830091769ae02b",
     "symbols": [
       {
         "type": "function",
         "name": "get_session",
-        "line": 73,
+        "line": 76,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2869,7 +2910,7 @@
       {
         "type": "function",
         "name": "get_settings",
-        "line": 85,
+        "line": 88,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2881,7 +2922,7 @@
       {
         "type": "function",
         "name": "require_user",
-        "line": 89,
+        "line": 92,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2903,7 +2944,7 @@
       {
         "type": "function",
         "name": "_audit",
-        "line": 104,
+        "line": 107,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -2924,7 +2965,7 @@
       {
         "type": "function",
         "name": "login",
-        "line": 127,
+        "line": 130,
         "is_async": false,
         "decorators": [
           "router.post('/auth/login', response_model=SessionUser)"
@@ -2952,7 +2993,7 @@
       {
         "type": "function",
         "name": "logout",
-        "line": 148,
+        "line": 151,
         "is_async": false,
         "decorators": [
           "router.post('/auth/logout', status_code=204)"
@@ -2971,7 +3012,7 @@
       {
         "type": "function",
         "name": "me",
-        "line": 153,
+        "line": 156,
         "is_async": false,
         "decorators": [
           "router.get('/auth/me', response_model=SessionUser)"
@@ -2989,7 +3030,7 @@
       {
         "type": "function",
         "name": "list_vehicles",
-        "line": 161,
+        "line": 164,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles', response_model=list[VehicleRead])"
@@ -3008,7 +3049,7 @@
       {
         "type": "function",
         "name": "create_vehicle",
-        "line": 166,
+        "line": 169,
         "is_async": false,
         "decorators": [
           "router.post('/vehicles', response_model=VehicleRead, status_code=201)"
@@ -3029,7 +3070,7 @@
       {
         "type": "function",
         "name": "get_vehicle",
-        "line": 177,
+        "line": 180,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}', response_model=VehicleRead)"
@@ -3049,7 +3090,7 @@
       {
         "type": "function",
         "name": "update_vehicle",
-        "line": 186,
+        "line": 189,
         "is_async": false,
         "decorators": [
           "router.patch('/vehicles/{vehicle_id}', response_model=VehicleRead)"
@@ -3072,7 +3113,7 @@
       {
         "type": "function",
         "name": "delete_vehicle",
-        "line": 198,
+        "line": 201,
         "is_async": false,
         "decorators": [
           "router.delete('/vehicles/{vehicle_id}', status_code=204)"
@@ -3093,7 +3134,7 @@
       {
         "type": "function",
         "name": "list_customers",
-        "line": 211,
+        "line": 214,
         "is_async": false,
         "decorators": [
           "router.get('/customers', response_model=list[CustomerRead])"
@@ -3112,7 +3153,7 @@
       {
         "type": "function",
         "name": "create_customer",
-        "line": 216,
+        "line": 219,
         "is_async": false,
         "decorators": [
           "router.post('/customers', response_model=CustomerRead, status_code=201)"
@@ -3133,7 +3174,7 @@
       {
         "type": "function",
         "name": "get_customer",
-        "line": 227,
+        "line": 230,
         "is_async": false,
         "decorators": [
           "router.get('/customers/{customer_id}', response_model=CustomerRead)"
@@ -3153,7 +3194,7 @@
       {
         "type": "function",
         "name": "update_customer",
-        "line": 236,
+        "line": 239,
         "is_async": false,
         "decorators": [
           "router.patch('/customers/{customer_id}', response_model=CustomerRead)"
@@ -3176,7 +3217,7 @@
       {
         "type": "function",
         "name": "delete_customer",
-        "line": 248,
+        "line": 251,
         "is_async": false,
         "decorators": [
           "router.delete('/customers/{customer_id}', status_code=204)"
@@ -3197,7 +3238,7 @@
       {
         "type": "function",
         "name": "list_quotations",
-        "line": 261,
+        "line": 264,
         "is_async": false,
         "decorators": [
           "router.get('/quotations', response_model=list[QuotationRead])"
@@ -3216,7 +3257,7 @@
       {
         "type": "function",
         "name": "create_quotation",
-        "line": 266,
+        "line": 269,
         "is_async": false,
         "decorators": [
           "router.post('/quotations', response_model=QuotationRead, status_code=201)"
@@ -3237,7 +3278,7 @@
       {
         "type": "function",
         "name": "send_quotation",
-        "line": 277,
+        "line": 280,
         "is_async": false,
         "decorators": [
           "router.post('/quotations/{quotation_id}/send', response_model=QuotationRead)"
@@ -3257,7 +3298,7 @@
       {
         "type": "function",
         "name": "reject_quotation",
-        "line": 286,
+        "line": 289,
         "is_async": false,
         "decorators": [
           "router.post('/quotations/{quotation_id}/reject', response_model=QuotationRead)"
@@ -3277,7 +3318,7 @@
       {
         "type": "function",
         "name": "accept_quotation",
-        "line": 295,
+        "line": 298,
         "is_async": false,
         "decorators": [
           "router.post('/quotations/{quotation_id}/accept', response_model=ServiceOrderRead, status_code=201)"
@@ -3298,7 +3339,7 @@
       {
         "type": "function",
         "name": "list_orders",
-        "line": 309,
+        "line": 312,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders', response_model=list[ServiceOrderRead])"
@@ -3317,7 +3358,7 @@
       {
         "type": "function",
         "name": "get_order",
-        "line": 314,
+        "line": 317,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}', response_model=ServiceOrderRead)"
@@ -3337,7 +3378,7 @@
       {
         "type": "function",
         "name": "update_execution",
-        "line": 323,
+        "line": 326,
         "is_async": false,
         "decorators": [
           "router.patch('/service-orders/{order_id}/execution', response_model=ServiceOrderRead)"
@@ -3358,7 +3399,7 @@
       {
         "type": "function",
         "name": "deliver",
-        "line": 333,
+        "line": 336,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/deliver', response_model=ServiceOrderRead)"
@@ -3380,7 +3421,7 @@
       {
         "type": "function",
         "name": "_make_transition",
-        "line": 346,
+        "line": 349,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -3398,7 +3439,7 @@
       {
         "type": "function",
         "name": "order_history",
-        "line": 372,
+        "line": 375,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/history', response_model=list[StatusHistoryRead])"
@@ -3418,7 +3459,7 @@
       {
         "type": "function",
         "name": "create_expense",
-        "line": 384,
+        "line": 387,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/expenses', response_model=ExpenseRead, status_code=201)"
@@ -3441,7 +3482,7 @@
       {
         "type": "function",
         "name": "list_expenses",
-        "line": 403,
+        "line": 406,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/expenses', response_model=list[ExpenseRead])"
@@ -3461,7 +3502,7 @@
       {
         "type": "function",
         "name": "create_payment",
-        "line": 412,
+        "line": 415,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/payments', response_model=PaymentRead, status_code=201)"
@@ -3484,7 +3525,7 @@
       {
         "type": "function",
         "name": "list_payments",
-        "line": 431,
+        "line": 434,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/payments', response_model=list[PaymentRead])"
@@ -3504,7 +3545,7 @@
       {
         "type": "function",
         "name": "order_contribution",
-        "line": 440,
+        "line": 443,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/contribution', response_model=ServiceContribution)"
@@ -3524,7 +3565,7 @@
       {
         "type": "function",
         "name": "dashboard",
-        "line": 449,
+        "line": 452,
         "is_async": false,
         "decorators": [
           "router.get('/dashboard', response_model=DashboardRead)"
@@ -3543,7 +3584,7 @@
       {
         "type": "function",
         "name": "list_leads",
-        "line": 457,
+        "line": 460,
         "is_async": false,
         "decorators": [
           "router.get('/leads', response_model=list[LeadRead])"
@@ -3563,7 +3604,7 @@
       {
         "type": "function",
         "name": "create_lead",
-        "line": 466,
+        "line": 469,
         "is_async": false,
         "decorators": [
           "router.post('/leads', response_model=LeadRead, status_code=201)"
@@ -3584,7 +3625,7 @@
       {
         "type": "function",
         "name": "get_lead",
-        "line": 477,
+        "line": 480,
         "is_async": false,
         "decorators": [
           "router.get('/leads/{lead_id}', response_model=LeadRead)"
@@ -3604,7 +3645,7 @@
       {
         "type": "function",
         "name": "update_lead",
-        "line": 486,
+        "line": 489,
         "is_async": false,
         "decorators": [
           "router.patch('/leads/{lead_id}', response_model=LeadRead)"
@@ -3626,7 +3667,7 @@
       {
         "type": "function",
         "name": "change_lead_stage",
-        "line": 498,
+        "line": 501,
         "is_async": false,
         "decorators": [
           "router.post('/leads/{lead_id}/stage', response_model=LeadRead)"
@@ -3648,7 +3689,7 @@
       {
         "type": "function",
         "name": "create_lead_activity",
-        "line": 510,
+        "line": 513,
         "is_async": false,
         "decorators": [
           "router.post('/leads/{lead_id}/activities', response_model=LeadActivityRead, status_code=201)"
@@ -3669,7 +3710,7 @@
       {
         "type": "function",
         "name": "list_lead_activities",
-        "line": 520,
+        "line": 523,
         "is_async": false,
         "decorators": [
           "router.get('/leads/{lead_id}/activities', response_model=list[LeadActivityRead])"
@@ -3689,7 +3730,7 @@
       {
         "type": "function",
         "name": "convert_lead",
-        "line": 529,
+        "line": 532,
         "is_async": false,
         "decorators": [
           "router.post('/leads/{lead_id}/convert', response_model=CustomerRead, status_code=201)"
@@ -3710,7 +3751,7 @@
       {
         "type": "function",
         "name": "lead_outreach",
-        "line": 540,
+        "line": 543,
         "is_async": false,
         "decorators": [
           "router.post('/leads/{lead_id}/outreach', response_model=OutreachSuggestion)"
@@ -3731,7 +3772,7 @@
       {
         "type": "function",
         "name": "create_fuel_record",
-        "line": 553,
+        "line": 556,
         "is_async": false,
         "decorators": [
           "router.post('/vehicles/{vehicle_id}/fuel', response_model=FuelRecordRead, status_code=201)"
@@ -3753,7 +3794,7 @@
       {
         "type": "function",
         "name": "list_fuel_records",
-        "line": 565,
+        "line": 568,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}/fuel', response_model=list[FuelRecordRead])"
@@ -3773,7 +3814,7 @@
       {
         "type": "function",
         "name": "vehicle_consumption",
-        "line": 574,
+        "line": 577,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}/consumption', response_model=ConsumptionRead)"
@@ -3793,7 +3834,7 @@
       {
         "type": "function",
         "name": "create_maintenance",
-        "line": 583,
+        "line": 586,
         "is_async": false,
         "decorators": [
           "router.post('/vehicles/{vehicle_id}/maintenance', response_model=MaintenanceRead, status_code=201)"
@@ -3815,7 +3856,7 @@
       {
         "type": "function",
         "name": "list_maintenance",
-        "line": 595,
+        "line": 598,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}/maintenance', response_model=list[MaintenanceRead])"
@@ -3835,7 +3876,7 @@
       {
         "type": "function",
         "name": "vehicle_alerts",
-        "line": 604,
+        "line": 607,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}/alerts', response_model=list[MaintenanceAlert])"
@@ -3855,7 +3896,7 @@
       {
         "type": "function",
         "name": "maintenance_rules",
-        "line": 613,
+        "line": 616,
         "is_async": false,
         "decorators": [
           "router.get('/maintenance-rules', response_model=list[MaintenanceRuleRead])"
@@ -3873,8 +3914,31 @@
       },
       {
         "type": "function",
+        "name": "route_quote",
+        "line": 624,
+        "is_async": false,
+        "decorators": [
+          "router.post('/routes/quote', response_model=RouteQuote)"
+        ],
+        "args": [
+          "payload",
+          "session",
+          "settings",
+          "_user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "get_vehicle",
+          "quote_route",
+          "str"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
         "name": "ask_assistant",
-        "line": 621,
+        "line": 640,
         "is_async": false,
         "decorators": [
           "router.post('/assistant/ask', response_model=AssistantAnswer)"
@@ -5364,6 +5428,288 @@
         "decorators": [],
         "args": [],
         "calls": [],
+        "docstring": "Downgrade schema."
+      }
+    ],
+    "imports": {
+      "modules": [
+        "sa"
+      ],
+      "from_imports": [
+        {
+          "module": "typing",
+          "names": [
+            "Sequence",
+            "Union"
+          ]
+        },
+        {
+          "module": "alembic",
+          "names": [
+            "op"
+          ]
+        }
+      ]
+    }
+  },
+  "tests\\test_routing.py": {
+    "sha256": "75ee658fbf52a1183f0773ac977fa7f26f33656bdb6270e998e758589ce8b430",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "D",
+        "line": 8,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "value"
+        ],
+        "calls": [
+          "quantize",
+          "Decimal",
+          "str"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "route_payload",
+        "line": 12,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "vehicle"
+        ],
+        "calls": [
+          "update"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "TestRouteQuote",
+        "line": 33,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_without_qualp_key_is_unavailable",
+          "test_parses_qualp_payload",
+          "test_provider_error_degrades_without_crash",
+          "test_validation"
+        ],
+        "async_methods": [],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "routing"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "decimal",
+          "names": [
+            "Decimal"
+          ]
+        },
+        {
+          "module": "fastapi.testclient",
+          "names": [
+            "TestClient"
+          ]
+        }
+      ]
+    }
+  },
+  "app\\routing.py": {
+    "sha256": "f3b15d1078212c94a89fc08d4050ffeeeddfcc44314e3956f31078e7e46ef5c0",
+    "symbols": [
+      {
+        "type": "class",
+        "name": "QualpError",
+        "line": 18,
+        "bases": [
+          "Exception"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": "Falha ao consultar a Qualp (rede, auth ou resposta invalida)."
+      },
+      {
+        "type": "function",
+        "name": "build_payload",
+        "line": 22,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "vehicle",
+          "origin",
+          "destination",
+          "round_trip"
+        ],
+        "calls": [
+          "get"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_post_qualp",
+        "line": 37,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "payload",
+          "settings"
+        ],
+        "calls": [
+          "post",
+          "raise_for_status",
+          "json",
+          "isinstance",
+          "QualpError",
+          "str",
+          "rstrip"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_toll_total",
+        "line": 59,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "tolls",
+          "axis"
+        ],
+        "calls": [
+          "Decimal",
+          "money",
+          "get",
+          "isinstance",
+          "str",
+          "min",
+          "values"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_unavailable",
+        "line": 72,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "message"
+        ],
+        "calls": [
+          "RouteQuote"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "quote_route",
+        "line": 83,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "vehicle",
+          "origin",
+          "destination",
+          "round_trip",
+          "settings"
+        ],
+        "calls": [
+          "build_payload",
+          "Decimal",
+          "int",
+          "get",
+          "_toll_total",
+          "RouteQuote",
+          "_unavailable",
+          "_post_qualp",
+          "str",
+          "money",
+          "len"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "httpx"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "decimal",
+          "names": [
+            "Decimal"
+          ]
+        },
+        {
+          "module": "app.contracts",
+          "names": [
+            "RouteQuote"
+          ]
+        },
+        {
+          "module": "app.core",
+          "names": [
+            "Settings",
+            "money"
+          ]
+        },
+        {
+          "module": "app.models",
+          "names": [
+            "Vehicle"
+          ]
+        }
+      ]
+    }
+  },
+  "alembic\\versions\\61bed7445d9d_p1_breakdown_and_qualp.py": {
+    "sha256": "0aeeb74cd18ba6e0ec4bc79446b2fbe6125055bf9fe631e9cfc4053174bc7846",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "upgrade",
+        "line": 21,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "add_column",
+          "Column",
+          "Text"
+        ],
+        "docstring": "Upgrade schema."
+      },
+      {
+        "type": "function",
+        "name": "downgrade",
+        "line": 28,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "drop_column"
+        ],
         "docstring": "Downgrade schema."
       }
     ],

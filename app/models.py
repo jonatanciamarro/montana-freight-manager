@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 from decimal import Decimal
 from uuid import uuid4
@@ -77,9 +78,14 @@ class Quotation(Base):
     status: Mapped[str] = mapped_column(String(16), default="DRAFT", index=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     valid_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    breakdown_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     service_order: Mapped[ServiceOrder | None] = relationship(back_populates="quotation")
+
+    @property
+    def breakdown(self) -> dict | None:
+        return json.loads(self.breakdown_json) if self.breakdown_json else None
 
 
 class ServiceOrder(Base):

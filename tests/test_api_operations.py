@@ -87,6 +87,20 @@ class TestFleetAndCustomers:
 
 
 class TestOrders:
+    def test_quotation_exposes_pricing_breakdown(
+        self, auth_client: TestClient, quotation: dict
+    ) -> None:
+        breakdown = quotation["breakdown"]
+        assert breakdown is not None
+        assert D(breakdown["fuel_cost"]) == D("61.50")
+        assert D(breakdown["maintenance_reserve"]) == D("9.00")
+        assert D(breakdown["tire_reserve"]) == D("4.50")
+        assert D(breakdown["depreciation_reserve"]) == D("7.20")
+        assert D(breakdown["total_operational_cost"]) == D("82.20")
+        assert D(breakdown["minimum_price"]) == D("90.42")
+        assert D(breakdown["recommended_price"]) == D("117.43")
+        assert D(breakdown["expected_margin"]) == D("0.3000")
+
     def test_quotation_lifecycle(self, auth_client: TestClient, quotation: dict) -> None:
         assert quotation["status"] == "DRAFT"
         assert D(quotation["price"]) > 0

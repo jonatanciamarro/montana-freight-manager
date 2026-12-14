@@ -14,7 +14,7 @@
 | **Branch Ativa** | `main` | 🟢 Commit inicial `0681cdd` (entrega da fatia P0); sem remote configurado |
 | **Ambiente Local** | `.venv` (Python 3.11.9) | `corporate-engineer` instalado em modo editável a partir do repositório-fonte, extras `dev,test,onnx` |
 | **Armazenamento Total** | 🟢 **72.1 GB Livres** | Workspace em sandbox Windows |
-| **Testes (Pytest + Hypothesis)** | 🟢 **65/65 PASS** | Suíte do MVP + onda P1 (unit, integração e E2E) em `tests/` |
+| **Testes (Pytest + Hypothesis)** | 🟢 **70/70 PASS** | Suíte do MVP + P1 + correções MFM-0003 (unit, integração e E2E) em `tests/` |
 | **Linter & Formatação (Ruff)** | 🟢 **0 Erros** | `ruff check app tests` limpo |
 | **Tipagem Estática (Mypy)** | 🟢 **0 Erros** | `mypy app` limpo (13 arquivos) |
 | **Scanner de Segredos** | 🟢 **0 Vazamentos** | Guard `pre_tool_security_guard` ativo no harness |
@@ -58,6 +58,12 @@
 - **Assistente**: contexto agregado sem PII, chamada OpenRouter via `httpx` com timeout e fallback local determinístico (`source=llm|local`).
 - **Entrega**: TDD RED → GREEN **65/65**, Pre-Flight verde (ruff/mypy/secret scan), PWA com 3 telas novas, migração Alembic aplicada, Gate 2 `CONFIRM`.
 
+### Onda Concluída ✅ — Correções de UI + Breakdown + Qualp (`MFM-0003`):
+- **Veículos/Clientes**: edição e exclusão na PWA, coluna de segmento e mensagens de validação legíveis (fim do `[object Object]`), ano numérico.
+- **Cotação**: breakdown completo persistido (combustível, pedágio, reservas, custo, mínimo, recomendado, premium, margem) exibido na PWA.
+- **Qualp**: cliente `POST /rotas/v4` conforme OpenAPI oficial, com `Access-Token`, parsing de distância/duração/pedágios e degradação segura sem chave; endpoint `POST /api/routes/quote` e botão na cotação.
+- **Entrega**: TDD RED→GREEN **70/70**, Pre-Flight verde, PWA compilada, migração aplicada, Gate 2 `CONFIRM`.
+
 ---
 
 ## 3. Próximos Passos
@@ -76,3 +82,4 @@
 | 2026-12-13 | SubQ Savant | Ressincronização do framework (`.agents`/`.opencode`/modelos) e reinstalação editable; `/sysinit` revalidado (MCP 24/24, ONNX NLI, Doctor HEALTHY, quality gate PASS). |
 | 2026-12-14 | SubQ Savant | `MFM-0001`: fatia vertical P0 entregue (FastAPI + SQLite/Alembic + PWA), 45 testes PASS, Pre-Flight verde, Gate 2 aprovado, commit `0681cdd`. |
 | 2026-12-14 | SubQ Savant | `MFM-0002`: onda P1 (CRM/leads, frota/combustível, assistente IA), 65 testes PASS, Pre-Flight verde, Gate 2 aprovado. |
+| 2026-12-14 | SubQ Savant | `MFM-0003`: correções de UI (editar/excluir, erros legíveis), breakdown da cotação e integração Qualp; 70 testes PASS, Gate 2 aprovado. |

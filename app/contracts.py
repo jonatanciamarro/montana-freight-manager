@@ -189,6 +189,7 @@ class QuotationRead(FrozenDTO):
     notes: str | None
     valid_until: datetime | None
     created_at: datetime
+    breakdown: PricingBreakdown | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -451,3 +452,37 @@ class AssistantAnswer(FrozenDTO):
     answer: str
     source: str
     model: str | None = None
+
+
+# ---------------------------------------------------------------------------
+# Rotas (Qualp)
+# ---------------------------------------------------------------------------
+class PricingBreakdown(FrozenDTO):
+    fuel_cost: Decimal
+    toll_cost: Decimal
+    maintenance_reserve: Decimal
+    tire_reserve: Decimal
+    depreciation_reserve: Decimal
+    extra_costs: Decimal
+    total_operational_cost: Decimal
+    minimum_price: Decimal
+    recommended_price: Decimal
+    premium_price: Decimal
+    expected_contribution: Decimal
+    expected_margin: Decimal
+
+
+class RouteQuoteRequest(FrozenDTO):
+    origin: str = Field(min_length=1, max_length=200)
+    destination: str = Field(min_length=1, max_length=200)
+    vehicle_id: UUID
+    round_trip: bool = True
+
+
+class RouteQuote(FrozenDTO):
+    distance_km: Decimal | None
+    return_distance_km: Decimal | None
+    tolls: Decimal | None
+    duration_min: int | None
+    source: str
+    message: str | None = None

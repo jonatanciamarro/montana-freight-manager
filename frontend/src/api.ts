@@ -10,9 +10,24 @@ import type {
   MaintenanceRule,
   OutreachSuggestion,
   Quotation,
+  RouteQuote,
   ServiceOrder,
   Vehicle,
 } from "./types";
+
+function formatDetail(detail: unknown, status: number): string {
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((item) => {
+        const entry = item as { loc?: (string | number)[]; msg?: string };
+        const field = (entry.loc ?? []).filter((part) => part !== "body").join(".");
+        return field ? `${field}: ${entry.msg ?? "valor inválido"}` : (entry.msg ?? "valor inválido");
+      })
+      .join("; ");
+  }
+  return `HTTP ${status}`;
+}
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`/api${path}`, {
@@ -22,7 +37,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    throw new Error((body as { detail?: string }).detail ?? `HTTP ${response.status}`);
+    throw new Error(formatDetail((body as { detail?: unknown }).detail, response.status));
   }
   if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
@@ -40,10 +55,19 @@ export const api = {
   vehicles: () => request<Vehicle[]>("/vehicles"),
   createVehicle: (data: Record<string, unknown>) =>
     request<Vehicle>("/vehicles", { method: "POST", body: JSON.stringify(data) }),
+  updateVehicle: (id: string, data: Record<string, unknown>) =>
+    request<Vehicle>(`/vehicles/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
+  deleteVehicle: (id: string) => request<void>(`/vehicles/${id}`, { method: "DELETE" }),
 
   customers: () => request<Customer[]>("/customers"),
   createCustomer: (data: Record<string, unknown>) =>
     request<Customer>("/customers", { method: "POST", body: JSON.stringify(data) }),
+  updateCustomer: (id: string, data: Record<string, unknown>) =>
+    request<Customer>(`/customers/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
+  deleteCustomer: (id: string) => request<void>(`/customers/${id}`, { method: "DELETE" }),
+
+  routeQuote: (data: Record<string, unknown>) =>
+    request<RouteQuote>("/routes/quote", { method: "POST", body: JSON.stringify(data) }),
 
   quotations: () => request<Quotation[]>("/quotations"),
   createQuotation: (data: Record<string, unknown>) =>

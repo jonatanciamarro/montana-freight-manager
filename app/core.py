@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     # Reaproveita as chaves ja existentes no .env do projeto.
     openrouter_api_key: str = Field(default="", validation_alias="OPENROUTER_API_KEY")
     assistant_model: str = Field(default="", validation_alias="CORP_SWARM_MODEL")
+    qualp_api_key: str = Field(default="", validation_alias="QUALP_API_KEY")
+    qualp_base_url: str = "https://api.qualp.com.br"
 
 
 def money(value: object) -> Decimal:
