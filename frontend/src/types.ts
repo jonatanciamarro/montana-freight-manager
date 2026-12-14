@@ -171,3 +171,102 @@ export interface AssistantAnswer {
   source: string;
   model: string | null;
 }
+
+export interface Contract {
+  id: string;
+  customer_id: string;
+  vehicle_id: string;
+  title: string;
+  monthly_value: string;
+  frequency: string;
+  start_date: string;
+  end_date: string | null;
+  origin: string;
+  destination: string;
+  distance_km: string;
+  return_distance_km: string;
+  notes: string | null;
+  active: boolean;
+  created_at: string;
+}
+
+export interface ContractCandidate {
+  customer_id: string;
+  name: string;
+  orders_count: number;
+  total_revenue: string;
+}
+
+export interface ContractRadar {
+  candidates: ContractCandidate[];
+  expiring: Contract[];
+}
+
+export interface ProfitabilityRow {
+  key: string;
+  label: string;
+  revenue: string;
+  expenses: string;
+  contribution: string;
+}
+
+export interface MonthlyRevenue {
+  month: string;
+  revenue: string;
+  expenses: string;
+  contribution: string;
+}
+
+export interface Insight {
+  code: string;
+  severity: string;
+  title: string;
+  detail: string;
+  samples: number;
+}
+
+export interface IntelligenceOverview {
+  by_customer: ProfitabilityRow[];
+  by_vehicle: ProfitabilityRow[];
+  by_route: ProfitabilityRow[];
+  revenue_evolution: MonthlyRevenue[];
+  fuel_efficiency: Record<string, string | null>;
+  lead_conversion_rate: string;
+  average_ticket: string;
+  insights: Insight[];
+  narrative: string | null;
+}
+
+export interface InactiveCustomer {
+  customer_id: string;
+  name: string;
+  last_service_at: string | null;
+  days_inactive: number;
+}
+
+export interface OverdueReceivable {
+  service_order_id: string;
+  price: string;
+  paid: string;
+  outstanding: string;
+  delivered_at: string | null;
+}
+
+export interface PendingFeedback {
+  service_order_id: string;
+  status: string;
+  delivered_at: string | null;
+}
+
+export interface RetentionReport {
+  inactive_customers: InactiveCustomer[];
+  overdue_receivables: OverdueReceivable[];
+  contract_candidates: ContractCandidate[];
+  pending_feedback: PendingFeedback[];
+}
+
+export interface ReportInfo {
+  name: string;
+  title: string;
+  formats: string[];
+}

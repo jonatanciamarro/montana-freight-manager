@@ -10,18 +10,26 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import assistant as assistant_service
+from app import contracts_b2b as contracts_service
 from app import crm as crm_service
 from app import customers as customer_service
 from app import finance as finance_service
 from app import fleet as fleet_service
 from app import fleet_ops as fleet_ops_service
+from app import intelligence as intelligence_service
 from app import orders as order_service
+from app import reports as reports_service
 from app import routing as routing_service
 from app.contracts import (
     AssistantAnswer,
     AssistantQuestion,
     ConsumptionRead,
+    ContractCreate,
+    ContractRadar,
+    ContractRead,
+    ContractUpdate,
     CustomerCreate,
+    CustomerFeedbackSummary,
     CustomerRead,
     CustomerUpdate,
     DashboardRead,
@@ -29,8 +37,11 @@ from app.contracts import (
     ExecutionUpdate,
     ExpenseCreate,
     ExpenseRead,
+    FeedbackCreate,
+    FeedbackRead,
     FuelRecordCreate,
     FuelRecordRead,
+    IntelligenceOverview,
     LeadActivityCreate,
     LeadActivityRead,
     LeadCreate,
@@ -47,6 +58,8 @@ from app.contracts import (
     PaymentRead,
     QuotationCreate,
     QuotationRead,
+    ReportInfo,
+    RetentionReport,
     RouteQuote,
     RouteQuoteRequest,
     ServiceContribution,
@@ -60,6 +73,7 @@ from app.contracts import (
 from app.core import (
     SESSION_COOKIE,
     AuthError,
+    NotFoundError,
     Settings,
     create_session_token,
     verify_password,
@@ -644,3 +658,137 @@ def ask_assistant(
     _user: str = Depends(require_user),
 ):
     return assistant_service.ask(session, payload.question, settings)
+
+
+# ---------------------------------------------------------------------------
+# Contratos recorrentes (P2)
+# ---------------------------------------------------------------------------
+@router.get("/contracts/radar", response_model=ContractRadar)
+def contracts_radar(session: Session = Depends(get_session), _user: str = Depends(require_user)):
+    return contracts_service.contract_radar(session)
+
+
+@router.get("/contracts", response_model=list[ContractRead])
+def list_contracts(session: Session = Depends(get_session), _user: str = Depends(require_user)):
+    return contracts_service.list_contracts(session)
+
+
+@router.post("/contracts", response_model=ContractRead, status_code=201)
+def create_contract(
+    payload: ContractCreate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    contract = contracts_service.create_contract(session, payload)
+    _audit(session, "contract", contract.id, "create", user)
+    return contract
+
+
+@router.get("/contracts/{contract_id}", response_model=ContractRead)
+def get_contract(
+    contract_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return contracts_service.get_contract(session, contract_id)
+
+
+@router.patch("/contracts/{contract_id}", response_model=ContractRead)
+def update_contract(
+    contract_id: str,
+    payload: ContractUpdate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    contract = contracts_service.update_contract(session, contract_id, payload)
+    _audit(session, "contract", contract.id, "update", user)
+    return contract
+
+
+@router.post(
+    "/contracts/{contract_id}/generate-order",
+    response_model=ServiceOrderRead,
+    status_code=201,
+)
+def generate_contract_order(
+    contract_id: str,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    order = contracts_service.generate_order(session, contract_id)
+    _audit(session, "service_order", order.id, f"contract:{contract_id}", user)
+    return order
+
+
+# ---------------------------------------------------------------------------
+# Feedback pos-servico (P2)
+# ---------------------------------------------------------------------------
+@router.post("/service-orders/{order_id}/feedback", response_model=FeedbackRead, status_code=201)
+def create_feedback(
+    order_id: str,
+    payload: FeedbackCreate,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return crm_service.create_feedback(session, order_id, payload)
+
+
+@router.get("/customers/{customer_id}/feedback", response_model=CustomerFeedbackSummary)
+def customer_feedback(
+    customer_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return crm_service.customer_feedback_summary(session, customer_id)
+
+
+# ---------------------------------------------------------------------------
+# Inteligencia e retencao (P2)
+# ---------------------------------------------------------------------------
+@router.get("/intelligence/overview", response_model=IntelligenceOverview)
+def intelligence_overview(
+    narrative: bool = False,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+    _user: str = Depends(require_user),
+):
+    return intelligence_service.build_overview(session, settings, narrative=narrative)
+
+
+@router.get("/intelligence/retention", response_model=RetentionReport)
+def intelligence_retention(
+    session: Session = Depends(get_session), _user: str = Depends(require_user)
+):
+    return intelligence_service.build_retention(session)
+
+
+# ---------------------------------------------------------------------------
+# Relatorios (P2)
+# ---------------------------------------------------------------------------
+@router.get("/reports", response_model=list[ReportInfo])
+def list_reports(_user: str = Depends(require_user)):
+    return reports_service.list_reports()
+
+
+@router.get("/reports/{report_ref}")
+def download_report(
+    report_ref: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    name, _, report_format = report_ref.rpartition(".")
+    if not name or report_format not in reports_service.FORMATS:
+        raise NotFoundError(f"Relatorio desconhecido: {report_ref}")
+    if report_format == "csv":
+        content = reports_service.render_csv(session, name)
+        return Response(
+            content=content.encode("utf-8-sig"),
+            media_type="text/csv",
+            headers={"Content-Disposition": f'attachment; filename="{name}.csv"'},
+        )
+    pdf_bytes = reports_service.render_pdf(session, name)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{name}.pdf"'},
+    )

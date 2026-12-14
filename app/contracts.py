@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from enum import StrEnum
 from uuid import UUID
@@ -486,3 +486,166 @@ class RouteQuote(FrozenDTO):
     duration_min: int | None
     source: str
     message: str | None = None
+
+
+# ---------------------------------------------------------------------------
+# Contratos recorrentes (P2)
+# ---------------------------------------------------------------------------
+class ContractFrequency(StrEnum):
+    DAILY = "DAILY"
+    WEEKLY = "WEEKLY"
+    BIWEEKLY = "BIWEEKLY"
+    MONTHLY = "MONTHLY"
+
+
+class ContractBase(FrozenDTO):
+    customer_id: UUID
+    vehicle_id: UUID
+    title: str = Field(min_length=1, max_length=120)
+    monthly_value: Decimal = Field(gt=0, le=Decimal("1000000"))
+    frequency: ContractFrequency = ContractFrequency.MONTHLY
+    start_date: date
+    end_date: date | None = None
+    origin: str = Field(min_length=1, max_length=120)
+    destination: str = Field(min_length=1, max_length=120)
+    distance_km: Decimal = Field(gt=0, le=10000)
+    return_distance_km: Decimal = Field(default=Decimal("0"), ge=0, le=10000)
+    notes: str | None = Field(default=None, max_length=2000)
+
+    @model_validator(mode="after")
+    def _check_dates(self) -> ContractBase:
+        if self.end_date is not None and self.end_date < self.start_date:
+            raise ValueError("end_date deve ser >= start_date")
+        return self
+
+
+class ContractCreate(ContractBase):
+    pass
+
+
+class ContractUpdate(FrozenDTO):
+    title: str | None = Field(default=None, min_length=1, max_length=120)
+    monthly_value: Decimal | None = Field(default=None, gt=0, le=Decimal("1000000"))
+    frequency: ContractFrequency | None = None
+    end_date: date | None = None
+    origin: str | None = Field(default=None, min_length=1, max_length=120)
+    destination: str | None = Field(default=None, min_length=1, max_length=120)
+    distance_km: Decimal | None = Field(default=None, gt=0, le=10000)
+    return_distance_km: Decimal | None = Field(default=None, ge=0, le=10000)
+    notes: str | None = Field(default=None, max_length=2000)
+    active: bool | None = None
+
+
+class ContractRead(ContractBase):
+    id: UUID
+    active: bool
+    created_at: datetime
+
+
+class ContractCandidate(FrozenDTO):
+    customer_id: UUID
+    name: str
+    orders_count: int
+    total_revenue: Decimal
+
+
+class ContractRadar(FrozenDTO):
+    candidates: list[ContractCandidate]
+    expiring: list[ContractRead]
+
+
+# ---------------------------------------------------------------------------
+# Feedback (P2)
+# ---------------------------------------------------------------------------
+class FeedbackCreate(FrozenDTO):
+    rating: int = Field(ge=1, le=5)
+    comment: str | None = Field(default=None, max_length=1000)
+
+
+class FeedbackRead(FrozenDTO):
+    id: UUID
+    service_order_id: UUID
+    rating: int
+    comment: str | None
+    created_at: datetime
+
+
+class CustomerFeedbackSummary(FrozenDTO):
+    count: int
+    average: Decimal | None
+    items: list[FeedbackRead]
+
+
+# ---------------------------------------------------------------------------
+# Inteligencia / Retencao (P2)
+# ---------------------------------------------------------------------------
+class ProfitabilityRow(FrozenDTO):
+    key: str
+    label: str
+    revenue: Decimal
+    expenses: Decimal
+    contribution: Decimal
+
+
+class MonthlyRevenue(FrozenDTO):
+    month: str
+    revenue: Decimal
+    expenses: Decimal
+    contribution: Decimal
+
+
+class Insight(FrozenDTO):
+    code: str
+    severity: str
+    title: str
+    detail: str
+    samples: int
+
+
+class IntelligenceOverview(FrozenDTO):
+    by_customer: list[ProfitabilityRow]
+    by_vehicle: list[ProfitabilityRow]
+    by_route: list[ProfitabilityRow]
+    revenue_evolution: list[MonthlyRevenue]
+    fuel_efficiency: dict[str, Decimal | None]
+    lead_conversion_rate: Decimal
+    average_ticket: Decimal
+    insights: list[Insight]
+    narrative: str | None = None
+
+
+class InactiveCustomer(FrozenDTO):
+    customer_id: UUID
+    name: str
+    last_service_at: datetime | None
+    days_inactive: int
+
+
+class OverdueReceivable(FrozenDTO):
+    service_order_id: UUID
+    price: Decimal
+    paid: Decimal
+    outstanding: Decimal
+    delivered_at: datetime | None
+
+
+class PendingFeedback(FrozenDTO):
+    service_order_id: UUID
+    status: str
+    delivered_at: datetime | None
+
+
+class RetentionReport(FrozenDTO):
+    inactive_customers: list[InactiveCustomer]
+    overdue_receivables: list[OverdueReceivable]
+    contract_candidates: list[ContractCandidate]
+    pending_feedback: list[PendingFeedback]
+
+
+# ---------------------------------------------------------------------------
+# Relatorios (P2)
+# ---------------------------------------------------------------------------
+class ReportInfo(FrozenDTO):
+    name: str
+    title: str
+    formats: list[str]

@@ -4,12 +4,17 @@ import { api, brl } from "./api";
 import type {
   AssistantAnswer,
   Consumption,
+  Contract,
+  ContractRadar,
   Customer,
   Dashboard,
+  IntelligenceOverview,
   Lead,
   MaintenanceAlert,
   OutreachSuggestion,
   Quotation,
+  ReportInfo,
+  RetentionReport,
   RouteQuote,
   ServiceOrder,
   Vehicle,
@@ -25,6 +30,9 @@ const TABS = [
   "leads",
   "frota",
   "assistente",
+  "contratos",
+  "inteligencia",
+  "qualp",
 ] as const;
 type Tab = (typeof TABS)[number];
 
@@ -38,6 +46,9 @@ const LABELS: Record<Tab, string> = {
   leads: "Leads",
   frota: "Frota",
   assistente: "Assistente",
+  contratos: "Contratos",
+  inteligencia: "Inteligência",
+  qualp: "Qualp",
 };
 
 const NEXT_ACTIONS: Record<string, string[]> = {
@@ -1266,6 +1277,313 @@ function AssistantScreen() {
   );
 }
 
+function QualpScreen() {
+  return (
+    <div className="card" style={{ padding: 0, overflow: "hidden" }}>
+      <iframe
+        title="Qualp"
+        src="https://qualp.com.br"
+        style={{ width: "100%", height: "78vh", border: 0, display: "block" }}
+      />
+      <p className="muted" style={{ padding: "0.5rem 1rem" }}>
+        Se o site não carregar dentro do app,{" "}
+        <a href="https://qualp.com.br" target="_blank" rel="noreferrer">
+          abra a Qualp em nova aba
+        </a>
+        .
+      </p>
+    </div>
+  );
+}
+
+function ProfitTable({
+  title,
+  rows,
+}: {
+  title: string;
+  rows: { label: string; revenue: string; expenses: string; contribution: string }[];
+}) {
+  return (
+    <div className="card">
+      <h2>{title}</h2>
+      {rows.length === 0 ? <p className="muted">Sem dados ainda.</p> : null}
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Receita</th>
+            <th>Despesas</th>
+            <th>Contribuição</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <td>{row.label}</td>
+              <td>{brl(row.revenue)}</td>
+              <td>{brl(row.expenses)}</td>
+              <td>{brl(row.contribution)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function IntelligenceScreen() {
+  const overview = useResource<IntelligenceOverview>(() => api.intelligence());
+  const retention = useResource<RetentionReport>(() => api.retention());
+  const reports = useResource<ReportInfo[]>(() => api.reports());
+  const error = overview.error || retention.error || reports.error;
+  if (error) return <p className="error">{error}</p>;
+  return (
+    <>
+      <div className="grid">
+        <Metric label="Ticket médio" value={brl(overview.data?.average_ticket ?? "0")} />
+        <Metric
+          label="Conversão de leads"
+          value={`${(Number(overview.data?.lead_conversion_rate ?? 0) * 100).toFixed(0)}%`}
+        />
+        <Metric
+          label="Clientes inativos"
+          value={String(retention.data?.inactive_customers.length ?? 0)}
+          hint="Sem serviço há 45+ dias"
+        />
+        <Metric
+          label="OS a receber"
+          value={String(retention.data?.overdue_receivables.length ?? 0)}
+        />
+      </div>
+      <div className="grid" style={{ marginTop: "1rem" }}>
+        <div className="card">
+          <h2>Insights</h2>
+          {(overview.data?.insights ?? []).map((insight) => (
+            <div key={insight.code} style={{ marginBottom: "0.5rem" }}>
+              <span className="badge">{insight.severity}</span>{" "}
+              <strong>{insight.title}</strong>
+              <div className="muted">
+                {insight.detail} (amostras: {insight.samples})
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="card">
+          <h2>Retenção</h2>
+          {(retention.data?.inactive_customers ?? []).map((item) => (
+            <div key={item.customer_id}>
+              {item.name} — {item.days_inactive} dias sem serviço
+            </div>
+          ))}
+          {(retention.data?.pending_feedback ?? []).length > 0 ? (
+            <p className="muted">
+              {retention.data?.pending_feedback.length} OS sem feedback
+            </p>
+          ) : null}
+          {(retention.data?.inactive_customers ?? []).length === 0 ? (
+            <p className="muted">Nenhum cliente inativo.</p>
+          ) : null}
+        </div>
+        <div className="card">
+          <h2>Relatórios</h2>
+          {(reports.data ?? []).map((report) => (
+            <div key={report.name} style={{ marginBottom: "0.4rem" }}>
+              {report.title}:{" "}
+              {report.formats.map((format) => (
+                <a
+                  key={format}
+                  href={`/api/reports/${report.name}.${format}`}
+                  style={{ marginRight: "0.5rem" }}
+                >
+                  {format.toUpperCase()}
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="grid" style={{ marginTop: "1rem" }}>
+        <ProfitTable title="Rentabilidade por cliente" rows={overview.data?.by_customer ?? []} />
+        <ProfitTable title="Rentabilidade por veículo" rows={overview.data?.by_vehicle ?? []} />
+        <ProfitTable title="Rentabilidade por rota" rows={overview.data?.by_route ?? []} />
+      </div>
+      <div className="card" style={{ marginTop: "1rem" }}>
+        <h2>Evolução mensal</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Mês</th>
+              <th>Receita</th>
+              <th>Despesas</th>
+              <th>Contribuição</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(overview.data?.revenue_evolution ?? []).map((row) => (
+              <tr key={row.month}>
+                <td>{row.month}</td>
+                <td>{brl(row.revenue)}</td>
+                <td>{brl(row.expenses)}</td>
+                <td>{brl(row.contribution)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+function ContractsScreen() {
+  const contracts = useResource<Contract[]>(() => api.contracts());
+  const radar = useResource<ContractRadar>(() => api.contractRadar());
+  const customers = useResource<Customer[]>(() => api.customers());
+  const vehicles = useResource<Vehicle[]>(() => api.vehicles());
+  const [form, setForm] = useState({
+    customer_id: "",
+    vehicle_id: "",
+    title: "",
+    monthly_value: "",
+    frequency: "MONTHLY",
+    origin: "Rio Claro",
+    destination: "",
+    distance_km: "",
+    return_distance_km: "0",
+  });
+  const [formError, setFormError] = useState("");
+
+  function set(field: string, value: string) {
+    setForm((current) => ({ ...current, [field]: value }));
+  }
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    try {
+      await api.createContract({
+        ...form,
+        start_date: new Date().toISOString().slice(0, 10),
+      });
+      setFormError("");
+      contracts.reload();
+      radar.reload();
+    } catch (err) {
+      setFormError((err as Error).message);
+    }
+  }
+
+  async function generate(id: string) {
+    try {
+      await api.generateContractOrder(id);
+      setFormError("");
+    } catch (err) {
+      setFormError((err as Error).message);
+    }
+  }
+
+  return (
+    <div className="grid">
+      <div className="card">
+        <h2>Contratos ativos</h2>
+        {contracts.error ? <p className="error">{contracts.error}</p> : null}
+        <table>
+          <thead>
+            <tr>
+              <th>Contrato</th>
+              <th>Valor mensal</th>
+              <th>Frequência</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {(contracts.data ?? []).map((contract) => (
+              <tr key={contract.id}>
+                <td>{contract.title}</td>
+                <td>{brl(contract.monthly_value)}</td>
+                <td>{contract.frequency}</td>
+                <td>
+                  <button className="secondary" onClick={() => void generate(contract.id)}>
+                    Gerar OS
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {formError ? <p className="error">{formError}</p> : null}
+      </div>
+      <div className="card">
+        <h2>Radar de oportunidades</h2>
+        {(radar.data?.candidates ?? []).length === 0 ? (
+          <p className="muted">Nenhum cliente recorrente sem contrato.</p>
+        ) : null}
+        {(radar.data?.candidates ?? []).map((candidate) => (
+          <div key={candidate.customer_id}>
+            {candidate.name} — {candidate.orders_count} serviços ·{" "}
+            {brl(candidate.total_revenue)}
+          </div>
+        ))}
+      </div>
+      <form className="card" onSubmit={submit}>
+        <h2>Novo contrato</h2>
+        <div className="field">
+          <label>Cliente</label>
+          <select required value={form.customer_id} onChange={(e) => set("customer_id", e.target.value)}>
+            <option value="">Selecione…</option>
+            {(customers.data ?? []).map((customer) => (
+              <option key={customer.id} value={customer.id}>
+                {customer.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label>Veículo</label>
+          <select required value={form.vehicle_id} onChange={(e) => set("vehicle_id", e.target.value)}>
+            <option value="">Selecione…</option>
+            {(vehicles.data ?? []).map((vehicle) => (
+              <option key={vehicle.id} value={vehicle.id}>
+                {vehicle.make} {vehicle.model}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="row">
+          <div className="field">
+            <label>Título</label>
+            <input required value={form.title} onChange={(e) => set("title", e.target.value)} />
+          </div>
+          <div className="field">
+            <label>Valor mensal</label>
+            <input
+              required
+              value={form.monthly_value}
+              onChange={(e) => set("monthly_value", e.target.value)}
+            />
+          </div>
+        </div>
+        <div className="row">
+          <div className="field">
+            <label>Destino</label>
+            <input value={form.destination} onChange={(e) => set("destination", e.target.value)} />
+          </div>
+          <div className="field">
+            <label>Distância (km)</label>
+            <input value={form.distance_km} onChange={(e) => set("distance_km", e.target.value)} />
+          </div>
+          <div className="field">
+            <label>Retorno (km)</label>
+            <input
+              value={form.return_distance_km}
+              onChange={(e) => set("return_distance_km", e.target.value)}
+            />
+          </div>
+        </div>
+        <button type="submit">Salvar contrato</button>
+      </form>
+    </div>
+  );
+}
+
 export default function App() {
   const [user, setUser] = useState<string | null | undefined>(undefined);
   const [tab, setTab] = useState<Tab>("dashboard");
@@ -1320,6 +1638,9 @@ export default function App() {
         {tab === "leads" && <LeadsScreen />}
         {tab === "frota" && <FleetOpsScreen />}
         {tab === "assistente" && <AssistantScreen />}
+        {tab === "contratos" && <ContractsScreen />}
+        {tab === "inteligencia" && <IntelligenceScreen />}
+        {tab === "qualp" && <QualpScreen />}
       </main>
     </>
   );

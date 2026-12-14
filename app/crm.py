@@ -7,12 +7,29 @@ from decimal import ROUND_HALF_UP, Decimal
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.contracts import LeadActivityCreate, LeadCreate, LeadStage, LeadUpdate, OutreachSuggestion
+from app.contracts import (
+    CustomerFeedbackSummary,
+    FeedbackCreate,
+    FeedbackRead,
+    LeadActivityCreate,
+    LeadCreate,
+    LeadStage,
+    LeadUpdate,
+    OutreachSuggestion,
+    ServiceStatus,
+)
 from app.core import ConflictError, NotFoundError, Settings
-from app.models import Customer, Lead, LeadActivity
+from app.customers import get_customer
+from app.models import Customer, CustomerFeedback, Lead, LeadActivity, Quotation, ServiceOrder
 
 TERMINAL_STAGES = {LeadStage.WON.value, LeadStage.LOST.value}
 ACTIVITY_KINDS = {"CALL", "WHATSAPP", "EMAIL", "VISIT", "NOTE"}
+FEEDBACK_STATUSES = {
+    ServiceStatus.DELIVERED.value,
+    ServiceStatus.AWAITING_PAYMENT.value,
+    ServiceStatus.PAID.value,
+    ServiceStatus.CLOSED.value,
+}
 
 SEGMENT_WEIGHTS = {
     "concessionaria": 25,
@@ -166,3 +183,54 @@ def suggest_outreach(session: Session, lead_id: str, settings: Settings) -> Outr
         "urgentes de pecas e documentos. Posso enviar uma tabela de precos por destino?"
     )
     return OutreachSuggestion(message=template, source="template")
+
+
+# ---------------------------------------------------------------------------
+# Feedback pos-servico
+# ---------------------------------------------------------------------------
+def create_feedback(session: Session, order_id: str, payload: FeedbackCreate) -> CustomerFeedback:
+    order = session.get(ServiceOrder, order_id)
+    if order is None:
+        raise NotFoundError(f"Ordem de servico nao encontrada: {order_id}")
+    if order.status not in FEEDBACK_STATUSES:
+        raise ConflictError(f"Feedback so e permitido apos a entrega (status={order.status})")
+    existing = session.scalar(
+        select(CustomerFeedback).where(CustomerFeedback.service_order_id == order.id)
+    )
+    if existing is not None:
+        raise ConflictError(f"OS {order_id} ja possui feedback")
+    feedback = CustomerFeedback(
+        service_order_id=order.id,
+        rating=payload.rating,
+        comment=payload.comment,
+    )
+    session.add(feedback)
+    session.flush()
+    return feedback
+
+
+def customer_feedback_summary(session: Session, customer_id: str) -> CustomerFeedbackSummary:
+    customer = get_customer(session, customer_id)
+    order_ids = (
+        select(Quotation.id)
+        .join(ServiceOrder, ServiceOrder.quotation_id == Quotation.id)
+        .where(Quotation.customer_id == customer.id)
+    )
+    order_ids = select(ServiceOrder.id).where(ServiceOrder.quotation_id.in_(order_ids))
+    feedbacks = list(
+        session.scalars(
+            select(CustomerFeedback)
+            .where(CustomerFeedback.service_order_id.in_(order_ids))
+            .order_by(CustomerFeedback.created_at.desc())
+        )
+    )
+    average = None
+    if feedbacks:
+        average = (Decimal(sum(f.rating for f in feedbacks)) / Decimal(len(feedbacks))).quantize(
+            Decimal("0.01")
+        )
+    return CustomerFeedbackSummary(
+        count=len(feedbacks),
+        average=average,
+        items=[FeedbackRead.model_validate(feedback) for feedback in feedbacks],
+    )

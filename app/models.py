@@ -7,7 +7,7 @@ from datetime import datetime
 from decimal import Decimal
 from uuid import uuid4
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, Numeric, String, Text
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core import utcnow
@@ -100,6 +100,8 @@ class ServiceOrder(Base):
     actual_distance_km: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     proof_of_delivery: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source_contract_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
+    source_period: Mapped[str | None] = mapped_column(String(7), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow
@@ -238,3 +240,36 @@ class MaintenanceRule(Base):
     kind: Mapped[str] = mapped_column(String(16), unique=True)
     interval_km: Mapped[int] = mapped_column(Integer)
     interval_days: Mapped[int] = mapped_column(Integer)
+
+
+class Contract(Base):
+    __tablename__ = "contracts"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    customer_id: Mapped[str] = mapped_column(ForeignKey("customers.id"), index=True)
+    vehicle_id: Mapped[str] = mapped_column(ForeignKey("vehicles.id"))
+    title: Mapped[str] = mapped_column(String(120))
+    monthly_value: Mapped[Decimal] = mapped_column(Money)
+    frequency: Mapped[str] = mapped_column(String(16))
+    start_date: Mapped[datetime] = mapped_column(Date)
+    end_date: Mapped[datetime | None] = mapped_column(Date, nullable=True)
+    origin: Mapped[str] = mapped_column(String(120))
+    destination: Mapped[str] = mapped_column(String(120))
+    distance_km: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    return_distance_km: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=0)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow
+    )
+
+
+class CustomerFeedback(Base):
+    __tablename__ = "customer_feedback"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    service_order_id: Mapped[str] = mapped_column(ForeignKey("service_orders.id"), unique=True)
+    rating: Mapped[int] = mapped_column(Integer)
+    comment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

@@ -93,6 +93,7 @@ header.app h1 {
 
 nav.tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   overflow-x: auto;
   padding: 0.6rem 1rem;

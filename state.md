@@ -14,7 +14,7 @@
 | **Branch Ativa** | `main` | 🟢 Commit inicial `0681cdd` (entrega da fatia P0); sem remote configurado |
 | **Ambiente Local** | `.venv` (Python 3.11.9) | `corporate-engineer` instalado em modo editável a partir do repositório-fonte, extras `dev,test,onnx` |
 | **Armazenamento Total** | 🟢 **72.1 GB Livres** | Workspace em sandbox Windows |
-| **Testes (Pytest + Hypothesis)** | 🟢 **70/70 PASS** | Suíte do MVP + P1 + correções MFM-0003 (unit, integração e E2E) em `tests/` |
+| **Testes (Pytest + Hypothesis)** | 🟢 **92/92 PASS** | Suíte do MVP + P1 + P2 (unit, integração e E2E) em `tests/` |
 | **Linter & Formatação (Ruff)** | 🟢 **0 Erros** | `ruff check app tests` limpo |
 | **Tipagem Estática (Mypy)** | 🟢 **0 Erros** | `mypy app` limpo (13 arquivos) |
 | **Scanner de Segredos** | 🟢 **0 Vazamentos** | Guard `pre_tool_security_guard` ativo no harness |
@@ -65,6 +65,13 @@
 - **Gerar Rota (site Qualp)**: abre a Qualp e copia origem/destino/ida-e-volta/veículo/consumo médio/combustível para a área de transferência, além de link pré-preenchido do Google Maps (o site da Qualp só aceita deep link com token criptografado da API).
 - **Entrega**: TDD RED→GREEN **70/70**, Pre-Flight verde, PWA compilada, migração aplicada, Gate 2 `CONFIRM`.
 
+### Onda Concluída ✅ — P2: Inteligência, Retenção, Contratos e Relatórios (`MFM-0004`):
+- **BI determinístico** (`app/intelligence.py`): rentabilidade por cliente/veículo/rota, evolução mensal, eficiência de combustível calibrada, conversão de leads, ticket médio, insights com amostra explícita e narrativa LLM opcional com fallback.
+- **Retenção**: clientes inativos (45+ dias), recebíveis em atraso, candidatos a contrato e feedback pendente.
+- **Contratos B2B** (`app/contracts_b2b.py`): CRUD, radar de oportunidades/renovações e geração assistida de OS idempotente por período.
+- **Feedback** por OS (1–5) agregado por cliente; **relatórios** CSV/PDF autenticados via `fpdf2` (`app/reports.py`).
+- **Entrega**: TDD RED→GREEN **92/92**, Pre-Flight verde, PWA com abas Inteligência/Contratos, migração `dbdc966ab646`, Gate 2 `CONFIRM`.
+
 ---
 
 ## 3. Próximos Passos
@@ -84,3 +91,4 @@
 | 2026-12-14 | SubQ Savant | `MFM-0001`: fatia vertical P0 entregue (FastAPI + SQLite/Alembic + PWA), 45 testes PASS, Pre-Flight verde, Gate 2 aprovado, commit `0681cdd`. |
 | 2026-12-14 | SubQ Savant | `MFM-0002`: onda P1 (CRM/leads, frota/combustível, assistente IA), 65 testes PASS, Pre-Flight verde, Gate 2 aprovado. |
 | 2026-12-14 | SubQ Savant | `MFM-0003`: correções de UI (editar/excluir, erros legíveis), breakdown da cotação e integração Qualp; 70 testes PASS, Gate 2 aprovado. |
+| 2026-12-14 | SubQ Savant | `MFM-0004`: onda P2 (inteligência/BI, retenção, contratos recorrentes, feedback, relatórios CSV/PDF), 92 testes PASS, Pre-Flight verde, Gate 2 aprovado. |

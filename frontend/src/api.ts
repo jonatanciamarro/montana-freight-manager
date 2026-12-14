@@ -1,15 +1,20 @@
 import type {
   AssistantAnswer,
   Consumption,
+  Contract,
+  ContractRadar,
   Customer,
   Dashboard,
   FuelRecord,
+  IntelligenceOverview,
   Lead,
   MaintenanceAlert,
   MaintenanceRecord,
   MaintenanceRule,
   OutreachSuggestion,
   Quotation,
+  ReportInfo,
+  RetentionReport,
   RouteQuote,
   ServiceOrder,
   Vehicle,
@@ -118,6 +123,17 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ question }),
     }),
+
+  contracts: () => request<Contract[]>("/contracts"),
+  createContract: (data: Record<string, unknown>) =>
+    request<Contract>("/contracts", { method: "POST", body: JSON.stringify(data) }),
+  contractRadar: () => request<ContractRadar>("/contracts/radar"),
+  generateContractOrder: (id: string) =>
+    request<ServiceOrder>(`/contracts/${id}/generate-order`, { method: "POST" }),
+
+  intelligence: () => request<IntelligenceOverview>("/intelligence/overview"),
+  retention: () => request<RetentionReport>("/intelligence/retention"),
+  reports: () => request<ReportInfo[]>("/reports"),
 };
 
 export function brl(value: string | number): string {
