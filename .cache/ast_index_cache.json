@@ -569,7 +569,7 @@
     }
   },
   "app\\contracts.py": {
-    "sha256": "01d93e1284dd61421ca884067e1c3b8f6d353914912ee60b2f7fb6632d02add2",
+    "sha256": "bec97123a4717eb51bfb5e3d77a53813834a99b22531ac04fac0f567d988ca45",
     "symbols": [
       {
         "type": "class",
@@ -1527,6 +1527,54 @@
         "type": "class",
         "name": "MarketingAnalytics",
         "line": 711,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "ImportEntity",
+        "line": 721,
+        "bases": [
+          "StrEnum"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "ImportRequest",
+        "line": 726,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "ImportRowError",
+        "line": 732,
+        "bases": [
+          "FrozenDTO"
+        ],
+        "decorators": [],
+        "methods": [],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "ImportReport",
+        "line": 738,
         "bases": [
           "FrozenDTO"
         ],
@@ -3304,12 +3352,12 @@
     }
   },
   "app\\api.py": {
-    "sha256": "5e85d9a4a6a0a1f6d543892ceb5ee62ce556c09e62566bf31ce5ebe96767cefb",
+    "sha256": "35d90ad54907d088c8c716bf499c009143e37aa92cd592b7a4e2679ec75d8a30",
     "symbols": [
       {
         "type": "function",
         "name": "get_session",
-        "line": 101,
+        "line": 106,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -3326,7 +3374,7 @@
       {
         "type": "function",
         "name": "get_settings",
-        "line": 113,
+        "line": 118,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -3338,7 +3386,7 @@
       {
         "type": "function",
         "name": "require_user",
-        "line": 117,
+        "line": 122,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -3360,7 +3408,7 @@
       {
         "type": "function",
         "name": "_audit",
-        "line": 132,
+        "line": 137,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -3381,7 +3429,7 @@
       {
         "type": "function",
         "name": "login",
-        "line": 155,
+        "line": 160,
         "is_async": false,
         "decorators": [
           "router.post('/auth/login', response_model=SessionUser)"
@@ -3416,7 +3464,7 @@
       {
         "type": "function",
         "name": "logout",
-        "line": 184,
+        "line": 189,
         "is_async": false,
         "decorators": [
           "router.post('/auth/logout', status_code=204)"
@@ -3435,7 +3483,7 @@
       {
         "type": "function",
         "name": "me",
-        "line": 189,
+        "line": 194,
         "is_async": false,
         "decorators": [
           "router.get('/auth/me', response_model=SessionUser)"
@@ -3453,7 +3501,7 @@
       {
         "type": "function",
         "name": "list_vehicles",
-        "line": 197,
+        "line": 202,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles', response_model=list[VehicleRead])"
@@ -3472,7 +3520,7 @@
       {
         "type": "function",
         "name": "create_vehicle",
-        "line": 202,
+        "line": 207,
         "is_async": false,
         "decorators": [
           "router.post('/vehicles', response_model=VehicleRead, status_code=201)"
@@ -3493,7 +3541,7 @@
       {
         "type": "function",
         "name": "get_vehicle",
-        "line": 213,
+        "line": 218,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}', response_model=VehicleRead)"
@@ -3513,7 +3561,7 @@
       {
         "type": "function",
         "name": "update_vehicle",
-        "line": 222,
+        "line": 227,
         "is_async": false,
         "decorators": [
           "router.patch('/vehicles/{vehicle_id}', response_model=VehicleRead)"
@@ -3536,7 +3584,7 @@
       {
         "type": "function",
         "name": "delete_vehicle",
-        "line": 234,
+        "line": 239,
         "is_async": false,
         "decorators": [
           "router.delete('/vehicles/{vehicle_id}', status_code=204)"
@@ -3557,7 +3605,7 @@
       {
         "type": "function",
         "name": "list_customers",
-        "line": 247,
+        "line": 252,
         "is_async": false,
         "decorators": [
           "router.get('/customers', response_model=list[CustomerRead])"
@@ -3576,7 +3624,7 @@
       {
         "type": "function",
         "name": "create_customer",
-        "line": 252,
+        "line": 257,
         "is_async": false,
         "decorators": [
           "router.post('/customers', response_model=CustomerRead, status_code=201)"
@@ -3597,7 +3645,7 @@
       {
         "type": "function",
         "name": "get_customer",
-        "line": 263,
+        "line": 268,
         "is_async": false,
         "decorators": [
           "router.get('/customers/{customer_id}', response_model=CustomerRead)"
@@ -3617,7 +3665,7 @@
       {
         "type": "function",
         "name": "update_customer",
-        "line": 272,
+        "line": 277,
         "is_async": false,
         "decorators": [
           "router.patch('/customers/{customer_id}', response_model=CustomerRead)"
@@ -3640,7 +3688,7 @@
       {
         "type": "function",
         "name": "delete_customer",
-        "line": 284,
+        "line": 289,
         "is_async": false,
         "decorators": [
           "router.delete('/customers/{customer_id}', status_code=204)"
@@ -3661,7 +3709,7 @@
       {
         "type": "function",
         "name": "list_quotations",
-        "line": 297,
+        "line": 302,
         "is_async": false,
         "decorators": [
           "router.get('/quotations', response_model=list[QuotationRead])"
@@ -3680,7 +3728,7 @@
       {
         "type": "function",
         "name": "create_quotation",
-        "line": 302,
+        "line": 307,
         "is_async": false,
         "decorators": [
           "router.post('/quotations', response_model=QuotationRead, status_code=201)"
@@ -3701,7 +3749,7 @@
       {
         "type": "function",
         "name": "send_quotation",
-        "line": 313,
+        "line": 318,
         "is_async": false,
         "decorators": [
           "router.post('/quotations/{quotation_id}/send', response_model=QuotationRead)"
@@ -3721,7 +3769,7 @@
       {
         "type": "function",
         "name": "reject_quotation",
-        "line": 322,
+        "line": 327,
         "is_async": false,
         "decorators": [
           "router.post('/quotations/{quotation_id}/reject', response_model=QuotationRead)"
@@ -3741,7 +3789,7 @@
       {
         "type": "function",
         "name": "accept_quotation",
-        "line": 331,
+        "line": 336,
         "is_async": false,
         "decorators": [
           "router.post('/quotations/{quotation_id}/accept', response_model=ServiceOrderRead, status_code=201)"
@@ -3762,7 +3810,7 @@
       {
         "type": "function",
         "name": "list_orders",
-        "line": 345,
+        "line": 350,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders', response_model=list[ServiceOrderRead])"
@@ -3781,7 +3829,7 @@
       {
         "type": "function",
         "name": "get_order",
-        "line": 350,
+        "line": 355,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}', response_model=ServiceOrderRead)"
@@ -3801,7 +3849,7 @@
       {
         "type": "function",
         "name": "update_execution",
-        "line": 359,
+        "line": 364,
         "is_async": false,
         "decorators": [
           "router.patch('/service-orders/{order_id}/execution', response_model=ServiceOrderRead)"
@@ -3822,7 +3870,7 @@
       {
         "type": "function",
         "name": "deliver",
-        "line": 369,
+        "line": 374,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/deliver', response_model=ServiceOrderRead)"
@@ -3844,7 +3892,7 @@
       {
         "type": "function",
         "name": "_make_transition",
-        "line": 382,
+        "line": 387,
         "is_async": false,
         "decorators": [],
         "args": [
@@ -3862,7 +3910,7 @@
       {
         "type": "function",
         "name": "order_history",
-        "line": 408,
+        "line": 413,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/history', response_model=list[StatusHistoryRead])"
@@ -3882,7 +3930,7 @@
       {
         "type": "function",
         "name": "create_expense",
-        "line": 420,
+        "line": 425,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/expenses', response_model=ExpenseRead, status_code=201)"
@@ -3905,7 +3953,7 @@
       {
         "type": "function",
         "name": "list_expenses",
-        "line": 439,
+        "line": 444,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/expenses', response_model=list[ExpenseRead])"
@@ -3925,7 +3973,7 @@
       {
         "type": "function",
         "name": "create_payment",
-        "line": 448,
+        "line": 453,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/payments', response_model=PaymentRead, status_code=201)"
@@ -3948,7 +3996,7 @@
       {
         "type": "function",
         "name": "list_payments",
-        "line": 467,
+        "line": 472,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/payments', response_model=list[PaymentRead])"
@@ -3968,7 +4016,7 @@
       {
         "type": "function",
         "name": "order_contribution",
-        "line": 476,
+        "line": 481,
         "is_async": false,
         "decorators": [
           "router.get('/service-orders/{order_id}/contribution', response_model=ServiceContribution)"
@@ -3988,7 +4036,7 @@
       {
         "type": "function",
         "name": "dashboard",
-        "line": 485,
+        "line": 490,
         "is_async": false,
         "decorators": [
           "router.get('/dashboard', response_model=DashboardRead)"
@@ -4007,7 +4055,7 @@
       {
         "type": "function",
         "name": "list_leads",
-        "line": 493,
+        "line": 498,
         "is_async": false,
         "decorators": [
           "router.get('/leads', response_model=list[LeadRead])"
@@ -4027,7 +4075,7 @@
       {
         "type": "function",
         "name": "create_lead",
-        "line": 502,
+        "line": 507,
         "is_async": false,
         "decorators": [
           "router.post('/leads', response_model=LeadRead, status_code=201)"
@@ -4048,7 +4096,7 @@
       {
         "type": "function",
         "name": "get_lead",
-        "line": 513,
+        "line": 518,
         "is_async": false,
         "decorators": [
           "router.get('/leads/{lead_id}', response_model=LeadRead)"
@@ -4068,7 +4116,7 @@
       {
         "type": "function",
         "name": "update_lead",
-        "line": 522,
+        "line": 527,
         "is_async": false,
         "decorators": [
           "router.patch('/leads/{lead_id}', response_model=LeadRead)"
@@ -4090,7 +4138,7 @@
       {
         "type": "function",
         "name": "change_lead_stage",
-        "line": 534,
+        "line": 539,
         "is_async": false,
         "decorators": [
           "router.post('/leads/{lead_id}/stage', response_model=LeadRead)"
@@ -4112,7 +4160,7 @@
       {
         "type": "function",
         "name": "create_lead_activity",
-        "line": 546,
+        "line": 551,
         "is_async": false,
         "decorators": [
           "router.post('/leads/{lead_id}/activities', response_model=LeadActivityRead, status_code=201)"
@@ -4133,7 +4181,7 @@
       {
         "type": "function",
         "name": "list_lead_activities",
-        "line": 556,
+        "line": 561,
         "is_async": false,
         "decorators": [
           "router.get('/leads/{lead_id}/activities', response_model=list[LeadActivityRead])"
@@ -4153,7 +4201,7 @@
       {
         "type": "function",
         "name": "convert_lead",
-        "line": 565,
+        "line": 570,
         "is_async": false,
         "decorators": [
           "router.post('/leads/{lead_id}/convert', response_model=CustomerRead, status_code=201)"
@@ -4174,7 +4222,7 @@
       {
         "type": "function",
         "name": "lead_outreach",
-        "line": 576,
+        "line": 581,
         "is_async": false,
         "decorators": [
           "router.post('/leads/{lead_id}/outreach', response_model=OutreachSuggestion)"
@@ -4195,7 +4243,7 @@
       {
         "type": "function",
         "name": "create_fuel_record",
-        "line": 589,
+        "line": 594,
         "is_async": false,
         "decorators": [
           "router.post('/vehicles/{vehicle_id}/fuel', response_model=FuelRecordRead, status_code=201)"
@@ -4217,7 +4265,7 @@
       {
         "type": "function",
         "name": "list_fuel_records",
-        "line": 601,
+        "line": 606,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}/fuel', response_model=list[FuelRecordRead])"
@@ -4237,7 +4285,7 @@
       {
         "type": "function",
         "name": "vehicle_consumption",
-        "line": 610,
+        "line": 615,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}/consumption', response_model=ConsumptionRead)"
@@ -4257,7 +4305,7 @@
       {
         "type": "function",
         "name": "create_maintenance",
-        "line": 619,
+        "line": 624,
         "is_async": false,
         "decorators": [
           "router.post('/vehicles/{vehicle_id}/maintenance', response_model=MaintenanceRead, status_code=201)"
@@ -4279,7 +4327,7 @@
       {
         "type": "function",
         "name": "list_maintenance",
-        "line": 631,
+        "line": 636,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}/maintenance', response_model=list[MaintenanceRead])"
@@ -4299,7 +4347,7 @@
       {
         "type": "function",
         "name": "vehicle_alerts",
-        "line": 640,
+        "line": 645,
         "is_async": false,
         "decorators": [
           "router.get('/vehicles/{vehicle_id}/alerts', response_model=list[MaintenanceAlert])"
@@ -4319,7 +4367,7 @@
       {
         "type": "function",
         "name": "maintenance_rules",
-        "line": 649,
+        "line": 654,
         "is_async": false,
         "decorators": [
           "router.get('/maintenance-rules', response_model=list[MaintenanceRuleRead])"
@@ -4338,7 +4386,7 @@
       {
         "type": "function",
         "name": "route_quote",
-        "line": 657,
+        "line": 662,
         "is_async": false,
         "decorators": [
           "router.post('/routes/quote', response_model=RouteQuote)"
@@ -4361,7 +4409,7 @@
       {
         "type": "function",
         "name": "ask_assistant",
-        "line": 673,
+        "line": 678,
         "is_async": false,
         "decorators": [
           "router.post('/assistant/ask', response_model=AssistantAnswer)"
@@ -4382,7 +4430,7 @@
       {
         "type": "function",
         "name": "contracts_radar",
-        "line": 686,
+        "line": 691,
         "is_async": false,
         "decorators": [
           "router.get('/contracts/radar', response_model=ContractRadar)"
@@ -4401,7 +4449,7 @@
       {
         "type": "function",
         "name": "list_contracts",
-        "line": 691,
+        "line": 696,
         "is_async": false,
         "decorators": [
           "router.get('/contracts', response_model=list[ContractRead])"
@@ -4420,7 +4468,7 @@
       {
         "type": "function",
         "name": "create_contract",
-        "line": 696,
+        "line": 701,
         "is_async": false,
         "decorators": [
           "router.post('/contracts', response_model=ContractRead, status_code=201)"
@@ -4441,7 +4489,7 @@
       {
         "type": "function",
         "name": "get_contract",
-        "line": 707,
+        "line": 712,
         "is_async": false,
         "decorators": [
           "router.get('/contracts/{contract_id}', response_model=ContractRead)"
@@ -4461,7 +4509,7 @@
       {
         "type": "function",
         "name": "update_contract",
-        "line": 716,
+        "line": 721,
         "is_async": false,
         "decorators": [
           "router.patch('/contracts/{contract_id}', response_model=ContractRead)"
@@ -4483,7 +4531,7 @@
       {
         "type": "function",
         "name": "generate_contract_order",
-        "line": 732,
+        "line": 737,
         "is_async": false,
         "decorators": [
           "router.post('/contracts/{contract_id}/generate-order', response_model=ServiceOrderRead, status_code=201)"
@@ -4504,7 +4552,7 @@
       {
         "type": "function",
         "name": "create_feedback",
-        "line": 746,
+        "line": 751,
         "is_async": false,
         "decorators": [
           "router.post('/service-orders/{order_id}/feedback', response_model=FeedbackRead, status_code=201)"
@@ -4525,7 +4573,7 @@
       {
         "type": "function",
         "name": "customer_feedback",
-        "line": 756,
+        "line": 761,
         "is_async": false,
         "decorators": [
           "router.get('/customers/{customer_id}/feedback', response_model=CustomerFeedbackSummary)"
@@ -4545,7 +4593,7 @@
       {
         "type": "function",
         "name": "intelligence_overview",
-        "line": 768,
+        "line": 773,
         "is_async": false,
         "decorators": [
           "router.get('/intelligence/overview', response_model=IntelligenceOverview)"
@@ -4566,7 +4614,7 @@
       {
         "type": "function",
         "name": "intelligence_retention",
-        "line": 778,
+        "line": 783,
         "is_async": false,
         "decorators": [
           "router.get('/intelligence/retention', response_model=RetentionReport)"
@@ -4585,7 +4633,7 @@
       {
         "type": "function",
         "name": "list_reports",
-        "line": 788,
+        "line": 793,
         "is_async": false,
         "decorators": [
           "router.get('/reports', response_model=list[ReportInfo])"
@@ -4603,7 +4651,7 @@
       {
         "type": "function",
         "name": "download_report",
-        "line": 793,
+        "line": 798,
         "is_async": false,
         "decorators": [
           "router.get('/reports/{report_ref}')"
@@ -4628,7 +4676,7 @@
       {
         "type": "function",
         "name": "marketing_catalog",
-        "line": 820,
+        "line": 825,
         "is_async": false,
         "decorators": [
           "router.get('/marketing/catalog', response_model=MarketingCatalog)"
@@ -4647,7 +4695,7 @@
       {
         "type": "function",
         "name": "marketing_message",
-        "line": 827,
+        "line": 832,
         "is_async": false,
         "decorators": [
           "router.post('/marketing/message', response_model=MarketingMessage)"
@@ -4667,7 +4715,7 @@
       {
         "type": "function",
         "name": "marketing_flyer",
-        "line": 836,
+        "line": 841,
         "is_async": false,
         "decorators": [
           "router.get('/marketing/flyer.pdf')"
@@ -4687,7 +4735,7 @@
       {
         "type": "function",
         "name": "marketing_analytics",
-        "line": 845,
+        "line": 850,
         "is_async": false,
         "decorators": [
           "router.get('/marketing/analytics', response_model=MarketingAnalytics)"
@@ -4705,8 +4753,72 @@
       },
       {
         "type": "function",
+        "name": "import_data",
+        "line": 860,
+        "is_async": false,
+        "decorators": [
+          "router.post('/import', response_model=ImportReport)"
+        ],
+        "args": [
+          "payload",
+          "session",
+          "user"
+        ],
+        "calls": [
+          "post",
+          "Depends",
+          "import_csv",
+          "_audit"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "import_template",
+        "line": 882,
+        "is_async": false,
+        "decorators": [
+          "router.get('/import/template.csv')"
+        ],
+        "args": [
+          "entity",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "encode",
+          "Response",
+          "template_csv"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "payment_receipt",
+        "line": 892,
+        "is_async": false,
+        "decorators": [
+          "router.get('/payments/{payment_id}/receipt.pdf')"
+        ],
+        "args": [
+          "payment_id",
+          "session",
+          "settings",
+          "_user"
+        ],
+        "calls": [
+          "get",
+          "Depends",
+          "render_payment_receipt",
+          "Response"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
         "name": "landing_site",
-        "line": 855,
+        "line": 910,
         "is_async": false,
         "decorators": [
           "public_router.get('/site', response_class=HTMLResponse)"
@@ -4729,7 +4841,7 @@
       {
         "type": "function",
         "name": "landing_contact",
-        "line": 865,
+        "line": 920,
         "is_async": false,
         "decorators": [
           "public_router.post('/site/contact', response_model=ContactCreated, status_code=201)"
@@ -8551,6 +8663,478 @@
           "module": "alembic",
           "names": [
             "op"
+          ]
+        }
+      ]
+    }
+  },
+  "tests\\test_importing.py": {
+    "sha256": "d72764b63576c7ff06d2a7b3239ad0e33eb3c32e70301620a0d574a814c9c4cd",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "import_csv",
+        "line": 17,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "client",
+          "entity",
+          "text"
+        ],
+        "calls": [
+          "update",
+          "post"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "TestCustomerImport",
+        "line": 23,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_happy_path",
+          "test_duplicates_skipped",
+          "test_invalid_rows_reported",
+          "test_english_headers",
+          "test_empty_csv_fails_validation"
+        ],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "TestLeadImport",
+        "line": 60,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_leads_imported_with_score"
+        ],
+        "async_methods": [],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "TestImportGuardrails",
+        "line": 69,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_requires_auth",
+          "test_invalid_entity",
+          "test_template_download"
+        ],
+        "async_methods": [],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "fastapi.testclient",
+          "names": [
+            "TestClient"
+          ]
+        }
+      ]
+    }
+  },
+  "tests\\test_receipts.py": {
+    "sha256": "6ea38a59c1fc16eacb860810f555da655b44f5ac2b265287d3116b0a23de0f69",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "order_with_payment",
+        "line": 10,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "auth_client",
+          "quotation"
+        ],
+        "calls": [
+          "post",
+          "json",
+          "isoformat",
+          "now"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "class",
+        "name": "TestReceipts",
+        "line": 29,
+        "bases": [],
+        "decorators": [],
+        "methods": [
+          "test_receipt_pdf_generated",
+          "test_unknown_payment_is_404",
+          "test_receipt_requires_auth"
+        ],
+        "async_methods": [],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "datetime",
+          "names": [
+            "UTC",
+            "datetime"
+          ]
+        },
+        {
+          "module": "fastapi.testclient",
+          "names": [
+            "TestClient"
+          ]
+        }
+      ]
+    }
+  },
+  "app\\importing.py": {
+    "sha256": "9c510e22a5342eb149ab9643e77a6454c536b5b0be36246af0798688ce22ccee",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "normalize_header",
+        "line": 88,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "name"
+        ],
+        "calls": [
+          "normalize",
+          "decode",
+          "replace",
+          "encode",
+          "lower",
+          "strip"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "template_csv",
+        "line": 94,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "entity"
+        ],
+        "calls": [],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_parse_rows",
+        "line": 98,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "csv_text",
+          "aliases"
+        ],
+        "calls": [
+          "DictReader",
+          "enumerate",
+          "StringIO",
+          "DomainError",
+          "get",
+          "any",
+          "items",
+          "lstrip",
+          "normalize_header",
+          "values",
+          "append",
+          "join",
+          "strip",
+          "sorted",
+          "set"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_first_error",
+        "line": 120,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "exc"
+        ],
+        "calls": [
+          "errors",
+          "get",
+          "str"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "import_csv",
+        "line": 126,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "payload"
+        ],
+        "calls": [
+          "_import_leads",
+          "_import_customers"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_import_customers",
+        "line": 132,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "payload"
+        ],
+        "calls": [
+          "_parse_rows",
+          "list",
+          "ImportReport",
+          "scalars",
+          "lower",
+          "create_customer",
+          "add",
+          "select",
+          "CustomerCreate",
+          "len",
+          "strip",
+          "_first_error",
+          "append",
+          "ImportRowError"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_import_leads",
+        "line": 169,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "payload"
+        ],
+        "calls": [
+          "_parse_rows",
+          "list",
+          "ImportReport",
+          "scalars",
+          "lower",
+          "get",
+          "create_lead",
+          "add",
+          "select",
+          "LeadCreate",
+          "len",
+          "strip",
+          "normalize_header",
+          "upper",
+          "_first_error",
+          "append",
+          "str",
+          "ImportRowError"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "csv",
+        "io",
+        "unicodedata"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "pydantic",
+          "names": [
+            "ValidationError"
+          ]
+        },
+        {
+          "module": "sqlalchemy",
+          "names": [
+            "select"
+          ]
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "names": [
+            "Session"
+          ]
+        },
+        {
+          "module": "app",
+          "names": [
+            "crm"
+          ]
+        },
+        {
+          "module": "app",
+          "names": [
+            "customers"
+          ]
+        },
+        {
+          "module": "app.contracts",
+          "names": [
+            "CustomerCreate",
+            "ImportEntity",
+            "ImportReport",
+            "ImportRequest",
+            "ImportRowError",
+            "LeadCreate"
+          ]
+        },
+        {
+          "module": "app.core",
+          "names": [
+            "DomainError"
+          ]
+        },
+        {
+          "module": "app.models",
+          "names": [
+            "Customer",
+            "Lead"
+          ]
+        }
+      ]
+    }
+  },
+  "app\\receipts.py": {
+    "sha256": "8db6d353c41b127c819a6ce08439ca6f05c1964d17d12211f145690cf21c8568",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "_latin",
+        "line": 19,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "text"
+        ],
+        "calls": [
+          "decode",
+          "encode",
+          "str"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_brl",
+        "line": 23,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "value"
+        ],
+        "calls": [
+          "replace"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "render_payment_receipt",
+        "line": 27,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "session",
+          "payment_id",
+          "settings"
+        ],
+        "calls": [
+          "get",
+          "FPDF",
+          "set_title",
+          "add_page",
+          "set_font",
+          "cell",
+          "ln",
+          "multi_cell",
+          "bytes",
+          "NotFoundError",
+          "_latin",
+          "output",
+          "_brl",
+          "upper",
+          "utcnow"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "fpdf",
+          "names": [
+            "FPDF"
+          ]
+        },
+        {
+          "module": "sqlalchemy.orm",
+          "names": [
+            "Session"
+          ]
+        },
+        {
+          "module": "app.core",
+          "names": [
+            "NotFoundError",
+            "Settings",
+            "utcnow"
+          ]
+        },
+        {
+          "module": "app.models",
+          "names": [
+            "Customer",
+            "Payment",
+            "ServiceOrder"
           ]
         }
       ]

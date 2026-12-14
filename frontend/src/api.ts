@@ -6,6 +6,7 @@ import type {
   Customer,
   Dashboard,
   FuelRecord,
+  ImportReport,
   IntelligenceOverview,
   Lead,
   MaintenanceAlert,
@@ -15,6 +16,7 @@ import type {
   MarketingCatalog,
   MarketingMessage,
   OutreachSuggestion,
+  Payment,
   Quotation,
   ReportInfo,
   RetentionReport,
@@ -145,6 +147,13 @@ export const api = {
       body: JSON.stringify({ segment, company_name: companyName || null }),
     }),
   marketingAnalytics: () => request<MarketingAnalytics>("/marketing/analytics"),
+
+  importCsv: (entity: string, csvText: string) =>
+    request<ImportReport>("/import", {
+      method: "POST",
+      body: JSON.stringify({ entity, csv_text: csvText }),
+    }),
+  payments: (orderId: string) => request<Payment[]>(`/service-orders/${orderId}/payments`),
 };
 
 export function brl(value: string | number): string {

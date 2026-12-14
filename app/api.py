@@ -18,9 +18,11 @@ from app import customers as customer_service
 from app import finance as finance_service
 from app import fleet as fleet_service
 from app import fleet_ops as fleet_ops_service
+from app import importing as importing_service
 from app import intelligence as intelligence_service
 from app import marketing as marketing_service
 from app import orders as order_service
+from app import receipts as receipts_service
 from app import reports as reports_service
 from app import routing as routing_service
 from app.contracts import (
@@ -46,6 +48,9 @@ from app.contracts import (
     FeedbackRead,
     FuelRecordCreate,
     FuelRecordRead,
+    ImportEntity,
+    ImportReport,
+    ImportRequest,
     IntelligenceOverview,
     LeadActivityCreate,
     LeadActivityRead,
@@ -846,6 +851,56 @@ def marketing_analytics(
     session: Session = Depends(get_session), _user: str = Depends(require_user)
 ):
     return marketing_service.analytics(session)
+
+
+# ---------------------------------------------------------------------------
+# Importacao em lote e recibos (P4a)
+# ---------------------------------------------------------------------------
+@router.post("/import", response_model=ImportReport)
+def import_data(
+    payload: ImportRequest,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    report = importing_service.import_csv(session, payload)
+    _audit(
+        session,
+        "import",
+        payload.entity.value,
+        "import",
+        user,
+        {
+            "created": report.created,
+            "skipped": report.skipped,
+            "failed": report.failed,
+        },
+    )
+    return report
+
+
+@router.get("/import/template.csv")
+def import_template(entity: ImportEntity, _user: str = Depends(require_user)):
+    content = importing_service.template_csv(entity).encode("utf-8-sig")
+    return Response(
+        content=content,
+        media_type="text/csv",
+        headers={"Content-Disposition": f'attachment; filename="modelo-{entity.value}.csv"'},
+    )
+
+
+@router.get("/payments/{payment_id}/receipt.pdf")
+def payment_receipt(
+    payment_id: str,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+    _user: str = Depends(require_user),
+):
+    data = receipts_service.render_payment_receipt(session, payment_id, settings)
+    return Response(
+        content=data,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="recibo-{payment_id[:8]}.pdf"'},
+    )
 
 
 # ---------------------------------------------------------------------------

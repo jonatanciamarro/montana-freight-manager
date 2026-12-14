@@ -297,3 +297,28 @@ export interface MarketingAnalytics {
   referrals: number;
   by_source: SourceStat[];
 }
+
+export interface Payment {
+  id: string;
+  service_order_id: string;
+  amount: string;
+  method: string;
+  received_at: string;
+  note: string | null;
+  created_at: string;
+}
+
+export interface ImportRowError {
+  line: number;
+  field: string | null;
+  message: string;
+}
+
+export interface ImportReport {
+  entity: string;
+  total: number;
+  created: number;
+  skipped: number;
+  failed: number;
+  errors: ImportRowError[];
+}

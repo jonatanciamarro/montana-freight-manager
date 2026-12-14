@@ -14,7 +14,7 @@
 | **Branch Ativa** | `main` | 🟢 Commit inicial `0681cdd` (entrega da fatia P0); sem remote configurado |
 | **Ambiente Local** | `.venv` (Python 3.11.9) | `corporate-engineer` instalado em modo editável a partir do repositório-fonte, extras `dev,test,onnx` |
 | **Armazenamento Total** | 🟢 **72.1 GB Livres** | Workspace em sandbox Windows |
-| **Testes (Pytest + Hypothesis)** | 🟢 **116/116 PASS** | Suíte do MVP + P1 + P2 + P3a + P3b (unit, integração, E2E e performance smoke) em `tests/` |
+| **Testes (Pytest + Hypothesis)** | 🟢 **128/128 PASS** | Suíte do MVP + P1 + P2 + P3a + P3b + P4a (unit, integração, E2E e performance smoke) em `tests/` |
 | **Linter & Formatação (Ruff)** | 🟢 **0 Erros** | `ruff check app tests` limpo |
 | **Tipagem Estática (Mypy)** | 🟢 **0 Erros** | `mypy app` limpo (13 arquivos) |
 | **Scanner de Segredos** | 🟢 **0 Vazamentos** | Guard `pre_tool_security_guard` ativo no harness |
@@ -86,6 +86,12 @@
 - **Materiais**: mensagem por segmento (LLM + template) e one-pager PDF; **analytics** de visitas e conversão por origem; aba Marketing na PWA.
 - **Entrega**: TDD RED→GREEN **116/116**, Pre-Flight verde, migração `790ad813db33`, Gate 2 `CONFIRM`.
 
+### Onda Concluída ✅ — P4a: Importação em Lote e Recibos (`MFM-0007`):
+- **Importação CSV** (`app/importing.py`): clientes e leads, aliases PT/EN, validação por linha, duplicados pulados/reportados, template baixável e relatório com linha/campo do erro.
+- **Recibos** (`app/receipts.py`): PDF por pagamento com cliente, OS, valor, método, data, quitação e assinatura (não substitui documento fiscal).
+- **PWA**: aba Dados (upload/colar CSV + relatório) e links de recibo na OS.
+- **Entrega**: TDD RED→GREEN **128/128**, Pre-Flight verde, sem mudança de schema, Gate 2 `CONFIRM`.
+
 ---
 
 ## 3. Próximos Passos
@@ -108,3 +114,4 @@
 | 2026-12-14 | SubQ Savant | `MFM-0004`: onda P2 (inteligência/BI, retenção, contratos recorrentes, feedback, relatórios CSV/PDF), 92 testes PASS, Pre-Flight verde, Gate 2 aprovado. |
 | 2026-12-14 | SubQ Savant | `MFM-0005`: hardening P3a (backup, health/logs, headers, rate limit, túnel HTTPS, docs), 104 testes PASS, Gate 2 aprovado. |
 | 2026-12-14 | SubQ Savant | `MFM-0006`: marketing P3b (landing pública, captura de lead, indicações, materiais, analytics), 116 testes PASS, Gate 2 aprovado. |
+| 2026-12-14 | SubQ Savant | `MFM-0007`: importação CSV em lote + recibos PDF, 128 testes PASS, Gate 2 aprovado. |

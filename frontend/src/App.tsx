@@ -8,6 +8,7 @@ import type {
   ContractRadar,
   Customer,
   Dashboard,
+  ImportReport,
   IntelligenceOverview,
   Lead,
   MaintenanceAlert,
@@ -15,6 +16,7 @@ import type {
   MarketingCatalog,
   MarketingMessage,
   OutreachSuggestion,
+  Payment,
   Quotation,
   ReportInfo,
   RetentionReport,
@@ -36,6 +38,7 @@ const TABS = [
   "contratos",
   "inteligencia",
   "marketing",
+  "dados",
   "qualp",
 ] as const;
 type Tab = (typeof TABS)[number];
@@ -53,6 +56,7 @@ const LABELS: Record<Tab, string> = {
   contratos: "Contratos",
   inteligencia: "Inteligência",
   marketing: "Marketing",
+  dados: "Dados",
   qualp: "Qualp",
 };
 
@@ -892,6 +896,7 @@ function OrdersScreen() {
             </button>
           </div>
           {actionError ? <p className="error">{actionError}</p> : null}
+          <PaymentsList orderId={selected.id} />
         </div>
       ) : null}
     </div>
@@ -1686,6 +1691,131 @@ function MarketingScreen() {
   );
 }
 
+function PaymentsList({ orderId }: { orderId: string }) {
+  const { data, error } = useResource<Payment[]>(() => api.payments(orderId));
+  if (error) return <p className="error">{error}</p>;
+  if (!data || data.length === 0) return null;
+  return (
+    <table style={{ marginTop: "0.5rem" }}>
+      <thead>
+        <tr>
+          <th>Pagamento</th>
+          <th>Valor</th>
+          <th>Método</th>
+          <th>Recibo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {data.map((payment) => (
+          <tr key={payment.id}>
+            <td>{new Date(payment.received_at).toLocaleDateString("pt-BR")}</td>
+            <td>{brl(payment.amount)}</td>
+            <td>{payment.method}</td>
+            <td>
+              <a href={`/api/payments/${payment.id}/receipt.pdf`}>PDF</a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function DadosScreen() {
+  const [entity, setEntity] = useState("customers");
+  const [csvText, setCsvText] = useState("");
+  const [fileName, setFileName] = useState("");
+  const [report, setReport] = useState<ImportReport | null>(null);
+  const [error, setError] = useState("");
+
+  async function onFile(file: File | undefined) {
+    if (!file) return;
+    setFileName(file.name);
+    setCsvText(await file.text());
+  }
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    try {
+      setReport(await api.importCsv(entity, csvText));
+      setError("");
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
+  return (
+    <div className="grid">
+      <form className="card" onSubmit={submit}>
+        <h2>Importar CSV</h2>
+        <div className="field">
+          <label>Entidade</label>
+          <select value={entity} onChange={(e) => setEntity(e.target.value)}>
+            <option value="customers">Clientes</option>
+            <option value="leads">Leads</option>
+          </select>
+        </div>
+        <div className="field">
+          <label>Arquivo CSV</label>
+          <input
+            type="file"
+            accept=".csv,text/csv"
+            onChange={(e) => void onFile(e.target.files?.[0])}
+            style={{ width: "auto" }}
+          />
+          {fileName ? <p className="muted">{fileName}</p> : null}
+        </div>
+        <div className="field">
+          <label>Ou cole o conteúdo</label>
+          <textarea rows={5} value={csvText} onChange={(e) => setCsvText(e.target.value)} />
+        </div>
+        {error ? <p className="error">{error}</p> : null}
+        <div className="actions">
+          <button type="submit" disabled={!csvText}>
+            Importar
+          </button>
+          <a href={`/api/import/template.csv?entity=${entity}`}>Baixar modelo</a>
+        </div>
+      </form>
+      <div className="card">
+        <h2>Resultado</h2>
+        {report ? (
+          <>
+            <div className="grid">
+              <Metric label="Total" value={String(report.total)} />
+              <Metric label="Criados" value={String(report.created)} />
+              <Metric label="Ignorados" value={String(report.skipped)} />
+              <Metric label="Falhas" value={String(report.failed)} />
+            </div>
+            {report.errors.length > 0 ? (
+              <table style={{ marginTop: "0.6rem" }}>
+                <thead>
+                  <tr>
+                    <th>Linha</th>
+                    <th>Campo</th>
+                    <th>Erro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {report.errors.map((err, index) => (
+                    <tr key={index}>
+                      <td>{err.line}</td>
+                      <td>{err.field ?? "—"}</td>
+                      <td>{err.message}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : null}
+          </>
+        ) : (
+          <p className="muted">Importe um arquivo para ver o relatório.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [user, setUser] = useState<string | null | undefined>(undefined);
   const [tab, setTab] = useState<Tab>("dashboard");
@@ -1743,6 +1873,7 @@ export default function App() {
         {tab === "contratos" && <ContractsScreen />}
         {tab === "inteligencia" && <IntelligenceScreen />}
         {tab === "marketing" && <MarketingScreen />}
+        {tab === "dados" && <DadosScreen />}
         {tab === "qualp" && <QualpScreen />}
       </main>
     </>

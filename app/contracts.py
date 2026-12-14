@@ -713,3 +713,32 @@ class MarketingAnalytics(FrozenDTO):
     leads_total: int
     referrals: int
     by_source: list[SourceStat]
+
+
+# ---------------------------------------------------------------------------
+# Importacao em lote (P4a)
+# ---------------------------------------------------------------------------
+class ImportEntity(StrEnum):
+    CUSTOMERS = "customers"
+    LEADS = "leads"
+
+
+class ImportRequest(FrozenDTO):
+    entity: ImportEntity
+    csv_text: str = Field(min_length=1, max_length=2_000_000)
+    skip_duplicates: bool = True
+
+
+class ImportRowError(FrozenDTO):
+    line: int
+    field: str | None = None
+    message: str
+
+
+class ImportReport(FrozenDTO):
+    entity: ImportEntity
+    total: int
+    created: int
+    skipped: int
+    failed: int
+    errors: list[ImportRowError]
