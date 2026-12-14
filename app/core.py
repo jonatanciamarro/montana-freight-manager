@@ -43,6 +43,11 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     login_max_attempts: int = 5
     login_window_seconds: int = 300
+    business_name: str = "Montana Freight"
+    business_phone: str = ""
+    business_city: str = "Rio Claro"
+    contact_max_attempts: int = 10
+    contact_window_seconds: int = 600
 
 
 def money(value: object) -> Decimal:

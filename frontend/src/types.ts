@@ -270,3 +270,30 @@ export interface ReportInfo {
   title: string;
   formats: string[];
 }
+
+export interface MarketingCatalog {
+  business_name: string;
+  business_city: string;
+  business_phone: string | null;
+  cities: string[];
+  services: { code: string; title: string; description: string }[];
+}
+
+export interface MarketingMessage {
+  message: string;
+  source: string;
+}
+
+export interface SourceStat {
+  source: string;
+  leads: number;
+  won: number;
+  conversion_rate: string;
+}
+
+export interface MarketingAnalytics {
+  landing_views: number;
+  leads_total: number;
+  referrals: number;
+  by_source: SourceStat[];
+}

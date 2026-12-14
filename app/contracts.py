@@ -154,6 +154,7 @@ class CustomerUpdate(FrozenDTO):
 class CustomerRead(CustomerBase):
     id: UUID
     active: bool
+    referral_code: str | None = None
     created_at: datetime
 
 
@@ -346,6 +347,7 @@ class LeadRead(LeadBase):
     score: int
     conversion_probability: Decimal
     next_action_at: datetime | None
+    referred_by_customer_id: UUID | None = None
     created_at: datetime
 
 
@@ -656,3 +658,58 @@ class HealthRead(FrozenDTO):
     version: str
     database: str
     timestamp: datetime
+
+
+# ---------------------------------------------------------------------------
+# Marketing (P3b)
+# ---------------------------------------------------------------------------
+class ContactRequest(FrozenDTO):
+    name: str = Field(min_length=1, max_length=120)
+    phone: str | None = Field(default=None, max_length=30)
+    city: str = Field(default="Rio Claro", min_length=1, max_length=80)
+    message: str | None = Field(default=None, max_length=1000)
+    ref: str | None = Field(default=None, max_length=16)
+    website: str | None = Field(default=None, max_length=200)  # honeypot
+
+
+class ContactCreated(FrozenDTO):
+    status: str
+    lead_id: UUID | None = None
+
+
+class MarketingMessageRequest(FrozenDTO):
+    segment: str = Field(min_length=1, max_length=80)
+    company_name: str | None = Field(default=None, max_length=120)
+
+
+class MarketingMessage(FrozenDTO):
+    message: str
+    source: str
+
+
+class ServiceCatalogItem(FrozenDTO):
+    code: str
+    title: str
+    description: str
+
+
+class MarketingCatalog(FrozenDTO):
+    business_name: str
+    business_city: str
+    business_phone: str | None
+    cities: list[str]
+    services: list[ServiceCatalogItem]
+
+
+class SourceStat(FrozenDTO):
+    source: str
+    leads: int
+    won: int
+    conversion_rate: Decimal
+
+
+class MarketingAnalytics(FrozenDTO):
+    landing_views: int
+    leads_total: int
+    referrals: int
+    by_source: list[SourceStat]

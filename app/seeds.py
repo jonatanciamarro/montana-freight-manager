@@ -8,8 +8,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core import Settings, hash_password
+from app.customers import new_referral_code
 from app.fleet_ops import ensure_default_rules
-from app.models import User, Vehicle
+from app.models import Customer, User, Vehicle
 
 
 def bootstrap(session: Session, settings: Settings) -> None:
@@ -50,4 +51,6 @@ def bootstrap(session: Session, settings: Settings) -> None:
             ]
         )
     ensure_default_rules(session)
+    for customer in session.scalars(select(Customer).where(Customer.referral_code.is_(None))):
+        customer.referral_code = new_referral_code()
     session.flush()

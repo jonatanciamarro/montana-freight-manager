@@ -60,6 +60,9 @@ class Customer(Base):
     payment_terms_days: Mapped[int] = mapped_column(default=0)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     active: Mapped[bool] = mapped_column(default=True)
+    referral_code: Mapped[str | None] = mapped_column(
+        String(16), unique=True, index=True, nullable=True
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
@@ -183,6 +186,7 @@ class Lead(Base):
     service_frequency: Mapped[str | None] = mapped_column(String(16), nullable=True)
     next_action_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    referred_by_customer_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     converted_customer_id: Mapped[str | None] = mapped_column(
         ForeignKey("customers.id"), nullable=True
     )
@@ -272,4 +276,12 @@ class CustomerFeedback(Base):
     service_order_id: Mapped[str] = mapped_column(ForeignKey("service_orders.id"), unique=True)
     rating: Mapped[int] = mapped_column(Integer)
     comment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class LandingView(Base):
+    __tablename__ = "landing_views"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    path: Mapped[str] = mapped_column(String(80))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

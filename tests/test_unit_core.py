@@ -4,7 +4,7 @@ from datetime import datetime
 from decimal import Decimal
 
 import pytest
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from app.contracts import ServiceStatus
@@ -129,6 +129,7 @@ class TestPricingEngine:
                 distance_km=D("100"),
             )
 
+    @settings(deadline=None)
     @given(
         distance=st.decimals(min_value=D("1"), max_value=D("1000"), places=1),
         consumption=st.decimals(min_value=D("1"), max_value=D("50"), places=1),

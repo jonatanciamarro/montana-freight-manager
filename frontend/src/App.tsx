@@ -11,6 +11,9 @@ import type {
   IntelligenceOverview,
   Lead,
   MaintenanceAlert,
+  MarketingAnalytics,
+  MarketingCatalog,
+  MarketingMessage,
   OutreachSuggestion,
   Quotation,
   ReportInfo,
@@ -32,6 +35,7 @@ const TABS = [
   "assistente",
   "contratos",
   "inteligencia",
+  "marketing",
   "qualp",
 ] as const;
 type Tab = (typeof TABS)[number];
@@ -48,6 +52,7 @@ const LABELS: Record<Tab, string> = {
   assistente: "Assistente",
   contratos: "Contratos",
   inteligencia: "Inteligência",
+  marketing: "Marketing",
   qualp: "Qualp",
 };
 
@@ -1584,6 +1589,103 @@ function ContractsScreen() {
   );
 }
 
+function MarketingScreen() {
+  const catalog = useResource<MarketingCatalog>(() => api.marketingCatalog());
+  const analytics = useResource<MarketingAnalytics>(() => api.marketingAnalytics());
+  const [segment, setSegment] = useState("Concessionaria");
+  const [company, setCompany] = useState("");
+  const [message, setMessage] = useState<MarketingMessage | null>(null);
+  const [error, setError] = useState("");
+
+  async function generate() {
+    try {
+      setMessage(await api.marketingMessage(segment, company));
+      setError("");
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
+  return (
+    <>
+      <div className="grid">
+        <Metric
+          label="Visitas da landing"
+          value={String(analytics.data?.landing_views ?? 0)}
+        />
+        <Metric label="Leads captados" value={String(analytics.data?.leads_total ?? 0)} />
+        <Metric label="Indicações" value={String(analytics.data?.referrals ?? 0)} />
+        <Metric
+          label="Serviços no catálogo"
+          value={String(catalog.data?.services.length ?? 0)}
+        />
+      </div>
+      <div className="grid" style={{ marginTop: "1rem" }}>
+        <div className="card">
+          <h2>Materiais comerciais</h2>
+          <div className="row">
+            <div className="field">
+              <label>Segmento</label>
+              <input value={segment} onChange={(e) => setSegment(e.target.value)} />
+            </div>
+            <div className="field">
+              <label>Empresa (opcional)</label>
+              <input value={company} onChange={(e) => setCompany(e.target.value)} />
+            </div>
+            <button onClick={() => void generate()}>Gerar mensagem</button>
+          </div>
+          {error ? <p className="error">{error}</p> : null}
+          {message ? (
+            <>
+              <p style={{ whiteSpace: "pre-wrap" }}>{message.message}</p>
+              <p className="muted">fonte: {message.source}</p>
+            </>
+          ) : null}
+          <p>
+            <a href="/api/marketing/flyer.pdf">Baixar one-pager PDF</a> ·{" "}
+            <a href="/site" target="_blank" rel="noreferrer">
+              Abrir landing page
+            </a>
+          </p>
+        </div>
+        <div className="card">
+          <h2>Conversão por origem</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Origem</th>
+                <th>Leads</th>
+                <th>Ganhos</th>
+                <th>Conversão</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(analytics.data?.by_source ?? []).map((row) => (
+                <tr key={row.source}>
+                  <td>{row.source}</td>
+                  <td>{row.leads}</td>
+                  <td>{row.won}</td>
+                  <td>{(Number(row.conversion_rate) * 100).toFixed(1)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="card">
+          <h2>Catálogo</h2>
+          <p className="muted">{(catalog.data?.cities ?? []).join(" · ")}</p>
+          {(catalog.data?.services ?? []).map((service) => (
+            <div key={service.code} style={{ marginBottom: "0.4rem" }}>
+              <strong>{service.title}</strong>
+              <div className="muted">{service.description}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
 export default function App() {
   const [user, setUser] = useState<string | null | undefined>(undefined);
   const [tab, setTab] = useState<Tab>("dashboard");
@@ -1640,6 +1742,7 @@ export default function App() {
         {tab === "assistente" && <AssistantScreen />}
         {tab === "contratos" && <ContractsScreen />}
         {tab === "inteligencia" && <IntelligenceScreen />}
+        {tab === "marketing" && <MarketingScreen />}
         {tab === "qualp" && <QualpScreen />}
       </main>
     </>

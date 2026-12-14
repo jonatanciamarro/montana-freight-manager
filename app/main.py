@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from app import __version__
-from app.api import router
+from app.api import public_router, router
 from app.backup import daily_backup
 from app.contracts import HealthRead
 from app.core import DomainError, LoginRateLimiter, Settings, utcnow
@@ -57,6 +57,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         max_attempts=settings.login_max_attempts,
         window_seconds=settings.login_window_seconds,
     )
+    app.state.contact_limiter = LoginRateLimiter(
+        max_attempts=settings.contact_max_attempts,
+        window_seconds=settings.contact_window_seconds,
+    )
     app.add_middleware(RequestContextMiddleware)
     app.add_middleware(SecurityHeadersMiddleware)
 
@@ -79,6 +83,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def _domain_error_handler(_request: Request, exc: DomainError) -> JSONResponse:
         return JSONResponse(status_code=exc.status_code, content={"detail": str(exc)})
 
+    app.include_router(public_router)
     app.include_router(router)
 
     # PWA compilada (frontend/dist) servida pela propria API, se existir.

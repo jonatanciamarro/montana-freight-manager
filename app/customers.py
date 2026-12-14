@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from uuid import uuid4
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -10,8 +12,12 @@ from app.core import NotFoundError
 from app.models import Customer
 
 
+def new_referral_code() -> str:
+    return "MFM" + uuid4().hex[:8].upper()
+
+
 def create_customer(session: Session, payload: CustomerCreate) -> Customer:
-    customer = Customer(**payload.model_dump())
+    customer = Customer(**payload.model_dump(), referral_code=new_referral_code())
     session.add(customer)
     session.flush()
     return customer

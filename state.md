@@ -14,7 +14,7 @@
 | **Branch Ativa** | `main` | 🟢 Commit inicial `0681cdd` (entrega da fatia P0); sem remote configurado |
 | **Ambiente Local** | `.venv` (Python 3.11.9) | `corporate-engineer` instalado em modo editável a partir do repositório-fonte, extras `dev,test,onnx` |
 | **Armazenamento Total** | 🟢 **72.1 GB Livres** | Workspace em sandbox Windows |
-| **Testes (Pytest + Hypothesis)** | 🟢 **104/104 PASS** | Suíte do MVP + P1 + P2 + P3a (unit, integração, E2E e performance smoke) em `tests/` |
+| **Testes (Pytest + Hypothesis)** | 🟢 **116/116 PASS** | Suíte do MVP + P1 + P2 + P3a + P3b (unit, integração, E2E e performance smoke) em `tests/` |
 | **Linter & Formatação (Ruff)** | 🟢 **0 Erros** | `ruff check app tests` limpo |
 | **Tipagem Estática (Mypy)** | 🟢 **0 Erros** | `mypy app` limpo (13 arquivos) |
 | **Scanner de Segredos** | 🟢 **0 Vazamentos** | Guard `pre_tool_security_guard` ativo no harness |
@@ -79,6 +79,13 @@
 - **Deploy HTTPS**: `cloudflared 2026.12.0` instalado, `deploy/start_tunnel.bat`, `docs/DEPLOYMENT.md` (PWA instalável no celular) e `README.md` do produto.
 - **Entrega**: TDD RED→GREEN **104/104**, Pre-Flight verde, Gate 2 `CONFIRM`.
 
+### Onda Concluída ✅ — P3b: Marketing e Crescimento (`MFM-0006`):
+- **Landing pública** `/site` com catálogo, cidades, CTA WhatsApp e formulário; visitas registradas em `landing_views`.
+- **Captura de lead** (`/site/contact`) com honeypot e rate limit; origem `landing`/`indicacao`.
+- **Indicações**: `customers.referral_code` único + `leads.referred_by_customer_id`.
+- **Materiais**: mensagem por segmento (LLM + template) e one-pager PDF; **analytics** de visitas e conversão por origem; aba Marketing na PWA.
+- **Entrega**: TDD RED→GREEN **116/116**, Pre-Flight verde, migração `790ad813db33`, Gate 2 `CONFIRM`.
+
 ---
 
 ## 3. Próximos Passos
@@ -100,3 +107,4 @@
 | 2026-12-14 | SubQ Savant | `MFM-0003`: correções de UI (editar/excluir, erros legíveis), breakdown da cotação e integração Qualp; 70 testes PASS, Gate 2 aprovado. |
 | 2026-12-14 | SubQ Savant | `MFM-0004`: onda P2 (inteligência/BI, retenção, contratos recorrentes, feedback, relatórios CSV/PDF), 92 testes PASS, Pre-Flight verde, Gate 2 aprovado. |
 | 2026-12-14 | SubQ Savant | `MFM-0005`: hardening P3a (backup, health/logs, headers, rate limit, túnel HTTPS, docs), 104 testes PASS, Gate 2 aprovado. |
+| 2026-12-14 | SubQ Savant | `MFM-0006`: marketing P3b (landing pública, captura de lead, indicações, materiais, analytics), 116 testes PASS, Gate 2 aprovado. |

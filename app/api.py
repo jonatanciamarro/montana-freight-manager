@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterator
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request, Response
+from fastapi.responses import HTMLResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -17,6 +19,7 @@ from app import finance as finance_service
 from app import fleet as fleet_service
 from app import fleet_ops as fleet_ops_service
 from app import intelligence as intelligence_service
+from app import marketing as marketing_service
 from app import orders as order_service
 from app import reports as reports_service
 from app import routing as routing_service
@@ -24,6 +27,8 @@ from app.contracts import (
     AssistantAnswer,
     AssistantQuestion,
     ConsumptionRead,
+    ContactCreated,
+    ContactRequest,
     ContractCreate,
     ContractRadar,
     ContractRead,
@@ -53,6 +58,10 @@ from app.contracts import (
     MaintenanceCreate,
     MaintenanceRead,
     MaintenanceRuleRead,
+    MarketingAnalytics,
+    MarketingCatalog,
+    MarketingMessage,
+    MarketingMessageRequest,
     OutreachSuggestion,
     PaymentCreate,
     PaymentRead,
@@ -80,9 +89,10 @@ from app.core import (
     verify_password,
     verify_session_token,
 )
-from app.models import AuditLog, User
+from app.models import AuditLog, Customer, LandingView, User
 
 router = APIRouter(prefix="/api")
+public_router = APIRouter()
 
 
 # ---------------------------------------------------------------------------
@@ -801,3 +811,95 @@ def download_report(
         media_type="application/pdf",
         headers={"Content-Disposition": f'attachment; filename="{name}.pdf"'},
     )
+
+
+# ---------------------------------------------------------------------------
+# Marketing (P3b)
+# ---------------------------------------------------------------------------
+@router.get("/marketing/catalog", response_model=MarketingCatalog)
+def marketing_catalog(
+    settings: Settings = Depends(get_settings), _user: str = Depends(require_user)
+):
+    return marketing_service.catalog(settings)
+
+
+@router.post("/marketing/message", response_model=MarketingMessage)
+def marketing_message(
+    payload: MarketingMessageRequest,
+    settings: Settings = Depends(get_settings),
+    _user: str = Depends(require_user),
+):
+    return marketing_service.generate_message(payload, settings)
+
+
+@router.get("/marketing/flyer.pdf")
+def marketing_flyer(settings: Settings = Depends(get_settings), _user: str = Depends(require_user)):
+    return Response(
+        content=marketing_service.render_flyer_pdf(settings),
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="montana-freight.pdf"'},
+    )
+
+
+@router.get("/marketing/analytics", response_model=MarketingAnalytics)
+def marketing_analytics(
+    session: Session = Depends(get_session), _user: str = Depends(require_user)
+):
+    return marketing_service.analytics(session)
+
+
+# ---------------------------------------------------------------------------
+# Rotas publicas: landing page e captura de contato (sem sessao)
+# ---------------------------------------------------------------------------
+@public_router.get("/site", response_class=HTMLResponse)
+def landing_site(
+    ref: str | None = None,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+):
+    session.add(LandingView(path="/site"))
+    return HTMLResponse(marketing_service.render_landing(settings, ref=ref))
+
+
+@public_router.post("/site/contact", response_model=ContactCreated, status_code=201)
+def landing_contact(
+    payload: ContactRequest,
+    request: Request,
+    response: Response,
+    session: Session = Depends(get_session),
+):
+    if payload.website:
+        # Honeypot: bots recebem sucesso silencioso, nada e gravado.
+        response.status_code = 200
+        return ContactCreated(status="ok", lead_id=None)
+
+    limiter = request.app.state.contact_limiter
+    key = request.client.host if request.client else "unknown"
+    if limiter.is_blocked(key):
+        raise RateLimitError("Muitos contatos em sequencia. Aguarde alguns minutos.")
+    limiter.register_failure(key)
+
+    referred_by = None
+    source = "landing"
+    if payload.ref:
+        customer = session.scalar(
+            select(Customer).where(Customer.referral_code == payload.ref.strip().upper())
+        )
+        if customer is not None:
+            referred_by = customer.id
+            source = "indicacao"
+
+    lead = crm_service.create_lead(
+        session,
+        LeadCreate(
+            company_name=payload.name,
+            contact_name=payload.name,
+            phone=payload.phone,
+            city=payload.city,
+            source=source,
+            notes=payload.message,
+        ),
+    )
+    lead.referred_by_customer_id = referred_by
+    session.flush()
+    return ContactCreated(status="ok", lead_id=UUID(lead.id))

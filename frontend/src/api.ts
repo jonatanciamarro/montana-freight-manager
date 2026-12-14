@@ -11,6 +11,9 @@ import type {
   MaintenanceAlert,
   MaintenanceRecord,
   MaintenanceRule,
+  MarketingAnalytics,
+  MarketingCatalog,
+  MarketingMessage,
   OutreachSuggestion,
   Quotation,
   ReportInfo,
@@ -134,6 +137,14 @@ export const api = {
   intelligence: () => request<IntelligenceOverview>("/intelligence/overview"),
   retention: () => request<RetentionReport>("/intelligence/retention"),
   reports: () => request<ReportInfo[]>("/reports"),
+
+  marketingCatalog: () => request<MarketingCatalog>("/marketing/catalog"),
+  marketingMessage: (segment: string, companyName: string) =>
+    request<MarketingMessage>("/marketing/message", {
+      method: "POST",
+      body: JSON.stringify({ segment, company_name: companyName || null }),
+    }),
+  marketingAnalytics: () => request<MarketingAnalytics>("/marketing/analytics"),
 };
 
 export function brl(value: string | number): string {
