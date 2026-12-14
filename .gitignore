@@ -1,0 +1,26 @@
+# Segredos e ambiente
+.env
+.venv/
+
+# Banco local e backups
+data/
+*.sqlite3
+
+# Artefatos de modelo
+models/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+
+# Build
+*.egg-info/
+build/

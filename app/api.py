@@ -1,0 +1,431 @@
+"""Camada HTTP (FastAPI) do Montana Freight Manager."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Iterator
+
+from fastapi import APIRouter, Depends, Request, Response
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app import customers as customer_service
+from app import finance as finance_service
+from app import fleet as fleet_service
+from app import orders as order_service
+from app.contracts import (
+    CustomerCreate,
+    CustomerRead,
+    CustomerUpdate,
+    DashboardRead,
+    DeliveryInput,
+    ExecutionUpdate,
+    ExpenseCreate,
+    ExpenseRead,
+    LoginRequest,
+    PaymentCreate,
+    PaymentRead,
+    QuotationCreate,
+    QuotationRead,
+    ServiceContribution,
+    ServiceOrderRead,
+    SessionUser,
+    StatusHistoryRead,
+    VehicleCreate,
+    VehicleRead,
+    VehicleUpdate,
+)
+from app.core import (
+    SESSION_COOKIE,
+    AuthError,
+    Settings,
+    create_session_token,
+    verify_password,
+    verify_session_token,
+)
+from app.models import AuditLog, User
+
+router = APIRouter(prefix="/api")
+
+
+# ---------------------------------------------------------------------------
+# Dependencias
+# ---------------------------------------------------------------------------
+def get_session(request: Request) -> Iterator[Session]:
+    session: Session = request.app.state.session_factory()
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def get_settings(request: Request) -> Settings:
+    return request.app.state.settings
+
+
+def require_user(
+    request: Request,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+) -> str:
+    token = request.cookies.get(SESSION_COOKIE)
+    username = verify_session_token(token, settings.session_secret) if token else None
+    if not username:
+        raise AuthError("Sessao invalida ou expirada")
+    user = session.scalar(select(User).where(User.username == username))
+    if user is None:
+        raise AuthError("Usuario nao encontrado")
+    return user.username
+
+
+def _audit(
+    session: Session,
+    entity: str,
+    entity_id: str,
+    action: str,
+    actor: str,
+    payload: dict | None = None,
+) -> None:
+    session.add(
+        AuditLog(
+            entity=entity,
+            entity_id=entity_id,
+            action=action,
+            actor=actor,
+            payload=json.dumps(payload, ensure_ascii=False, default=str) if payload else None,
+        )
+    )
+
+
+# ---------------------------------------------------------------------------
+# Auth
+# ---------------------------------------------------------------------------
+@router.post("/auth/login", response_model=SessionUser)
+def login(
+    payload: LoginRequest,
+    response: Response,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+) -> SessionUser:
+    user = session.scalar(select(User).where(User.username == payload.username))
+    if user is None or not verify_password(payload.password, user.password_hash):
+        raise AuthError("Credenciais invalidas")
+    token = create_session_token(user.username, settings.session_secret, settings.session_ttl_hours)
+    response.set_cookie(
+        SESSION_COOKIE,
+        token,
+        httponly=True,
+        samesite="lax",
+        max_age=settings.session_ttl_hours * 3600,
+    )
+    return SessionUser(username=user.username)
+
+
+@router.post("/auth/logout", status_code=204)
+def logout(response: Response, _user: str = Depends(require_user)) -> None:
+    response.delete_cookie(SESSION_COOKIE)
+
+
+@router.get("/auth/me", response_model=SessionUser)
+def me(username: str = Depends(require_user)) -> SessionUser:
+    return SessionUser(username=username)
+
+
+# ---------------------------------------------------------------------------
+# Frota
+# ---------------------------------------------------------------------------
+@router.get("/vehicles", response_model=list[VehicleRead])
+def list_vehicles(session: Session = Depends(get_session), _user: str = Depends(require_user)):
+    return fleet_service.list_vehicles(session)
+
+
+@router.post("/vehicles", response_model=VehicleRead, status_code=201)
+def create_vehicle(
+    payload: VehicleCreate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    vehicle = fleet_service.create_vehicle(session, payload)
+    _audit(session, "vehicle", vehicle.id, "create", user)
+    return vehicle
+
+
+@router.get("/vehicles/{vehicle_id}", response_model=VehicleRead)
+def get_vehicle(
+    vehicle_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return fleet_service.get_vehicle(session, vehicle_id)
+
+
+@router.patch("/vehicles/{vehicle_id}", response_model=VehicleRead)
+def update_vehicle(
+    vehicle_id: str,
+    payload: VehicleUpdate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    vehicle = fleet_service.update_vehicle(session, vehicle_id, payload)
+    _audit(session, "vehicle", vehicle.id, "update", user, payload.model_dump(exclude_unset=True))
+    return vehicle
+
+
+@router.delete("/vehicles/{vehicle_id}", status_code=204)
+def delete_vehicle(
+    vehicle_id: str,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+) -> None:
+    fleet_service.deactivate_vehicle(session, vehicle_id)
+    _audit(session, "vehicle", vehicle_id, "deactivate", user)
+
+
+# ---------------------------------------------------------------------------
+# Clientes
+# ---------------------------------------------------------------------------
+@router.get("/customers", response_model=list[CustomerRead])
+def list_customers(session: Session = Depends(get_session), _user: str = Depends(require_user)):
+    return customer_service.list_customers(session)
+
+
+@router.post("/customers", response_model=CustomerRead, status_code=201)
+def create_customer(
+    payload: CustomerCreate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    customer = customer_service.create_customer(session, payload)
+    _audit(session, "customer", customer.id, "create", user)
+    return customer
+
+
+@router.get("/customers/{customer_id}", response_model=CustomerRead)
+def get_customer(
+    customer_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return customer_service.get_customer(session, customer_id)
+
+
+@router.patch("/customers/{customer_id}", response_model=CustomerRead)
+def update_customer(
+    customer_id: str,
+    payload: CustomerUpdate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    customer = customer_service.update_customer(session, customer_id, payload)
+    _audit(session, "customer", customer.id, "update", user, payload.model_dump(exclude_unset=True))
+    return customer
+
+
+@router.delete("/customers/{customer_id}", status_code=204)
+def delete_customer(
+    customer_id: str,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+) -> None:
+    customer_service.deactivate_customer(session, customer_id)
+    _audit(session, "customer", customer_id, "deactivate", user)
+
+
+# ---------------------------------------------------------------------------
+# Cotacoes
+# ---------------------------------------------------------------------------
+@router.get("/quotations", response_model=list[QuotationRead])
+def list_quotations(session: Session = Depends(get_session), _user: str = Depends(require_user)):
+    return order_service.list_quotations(session)
+
+
+@router.post("/quotations", response_model=QuotationRead, status_code=201)
+def create_quotation(
+    payload: QuotationCreate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    quotation = order_service.create_quotation(session, payload)
+    _audit(session, "quotation", quotation.id, "create", user)
+    return quotation
+
+
+@router.post("/quotations/{quotation_id}/send", response_model=QuotationRead)
+def send_quotation(
+    quotation_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return order_service.send_quotation(session, quotation_id)
+
+
+@router.post("/quotations/{quotation_id}/reject", response_model=QuotationRead)
+def reject_quotation(
+    quotation_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return order_service.reject_quotation(session, quotation_id)
+
+
+@router.post("/quotations/{quotation_id}/accept", response_model=ServiceOrderRead, status_code=201)
+def accept_quotation(
+    quotation_id: str,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    order = order_service.accept_quotation(session, quotation_id)
+    _audit(session, "service_order", order.id, "create", user, {"quotation_id": quotation_id})
+    return order
+
+
+# ---------------------------------------------------------------------------
+# Ordens de servico
+# ---------------------------------------------------------------------------
+@router.get("/service-orders", response_model=list[ServiceOrderRead])
+def list_orders(session: Session = Depends(get_session), _user: str = Depends(require_user)):
+    return order_service.list_orders(session)
+
+
+@router.get("/service-orders/{order_id}", response_model=ServiceOrderRead)
+def get_order(
+    order_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return order_service.get_order(session, order_id)
+
+
+@router.patch("/service-orders/{order_id}/execution", response_model=ServiceOrderRead)
+def update_execution(
+    order_id: str,
+    payload: ExecutionUpdate,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return order_service.update_execution(session, order_id, payload)
+
+
+@router.post("/service-orders/{order_id}/deliver", response_model=ServiceOrderRead)
+def deliver(
+    order_id: str,
+    payload: DeliveryInput,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    order = order_service.deliver(session, order_id, payload)
+    _audit(
+        session, "service_order", order.id, "deliver", user, {"proof": payload.proof_of_delivery}
+    )
+    return order
+
+
+def _make_transition(action_name: str, action) -> None:
+    def endpoint(
+        order_id: str,
+        session: Session = Depends(get_session),
+        user: str = Depends(require_user),
+    ):
+        order = action(session, order_id)
+        _audit(session, "service_order", order.id, f"status:{order.status}", user)
+        return order
+
+    endpoint.__name__ = f"{action_name}_service_order"
+    router.post(f"/service-orders/{{order_id}}/{action_name}", response_model=ServiceOrderRead)(
+        endpoint
+    )
+
+
+_make_transition("schedule", order_service.schedule)
+_make_transition("start", order_service.start)
+_make_transition("pickup", order_service.pickup)
+_make_transition("awaiting-payment", order_service.awaiting_payment)
+_make_transition("close", order_service.close)
+_make_transition("cancel", order_service.cancel)
+_make_transition("fail", order_service.fail)
+
+
+@router.get("/service-orders/{order_id}/history", response_model=list[StatusHistoryRead])
+def order_history(
+    order_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return order_service.history(session, order_id)
+
+
+# ---------------------------------------------------------------------------
+# Financeiro
+# ---------------------------------------------------------------------------
+@router.post("/service-orders/{order_id}/expenses", response_model=ExpenseRead, status_code=201)
+def create_expense(
+    order_id: str,
+    payload: ExpenseCreate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    expense = finance_service.register_expense(session, order_id, payload)
+    _audit(
+        session,
+        "expense",
+        expense.id,
+        "create",
+        user,
+        {"service_order_id": order_id, "amount": str(payload.amount)},
+    )
+    return expense
+
+
+@router.get("/service-orders/{order_id}/expenses", response_model=list[ExpenseRead])
+def list_expenses(
+    order_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return finance_service.list_expenses(session, order_id)
+
+
+@router.post("/service-orders/{order_id}/payments", response_model=PaymentRead, status_code=201)
+def create_payment(
+    order_id: str,
+    payload: PaymentCreate,
+    session: Session = Depends(get_session),
+    user: str = Depends(require_user),
+):
+    payment = finance_service.register_payment(session, order_id, payload)
+    _audit(
+        session,
+        "payment",
+        payment.id,
+        "create",
+        user,
+        {"service_order_id": order_id, "amount": str(payload.amount)},
+    )
+    return payment
+
+
+@router.get("/service-orders/{order_id}/payments", response_model=list[PaymentRead])
+def list_payments(
+    order_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return finance_service.list_payments(session, order_id)
+
+
+@router.get("/service-orders/{order_id}/contribution", response_model=ServiceContribution)
+def order_contribution(
+    order_id: str,
+    session: Session = Depends(get_session),
+    _user: str = Depends(require_user),
+):
+    return finance_service.service_contribution(session, order_id)
+
+
+@router.get("/dashboard", response_model=DashboardRead)
+def dashboard(session: Session = Depends(get_session), _user: str = Depends(require_user)):
+    return finance_service.build_dashboard(session)

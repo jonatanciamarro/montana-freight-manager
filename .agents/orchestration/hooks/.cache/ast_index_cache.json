@@ -1,0 +1,1023 @@
+{
+  "harness_hook.py": {
+    "sha256": "3ea549b5facf8f5af3236ec965a7eb84ad9652428f243d11ca76d0466e08d092",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "_workspace_root",
+        "line": 38,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "resolve",
+          "Path"
+        ],
+        "docstring": "Resolve repo root from .agents/orchestration/hooks/harness_hook.py."
+      },
+      {
+        "type": "function",
+        "name": "_extract_patch_path",
+        "line": 43,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "command"
+        ],
+        "calls": [
+          "search",
+          "strip",
+          "group"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "normalize_payload",
+        "line": 48,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "payload"
+        ],
+        "calls": [
+          "str",
+          "get",
+          "isinstance",
+          "_extract_patch_path",
+          "join",
+          "lower"
+        ],
+        "docstring": "Translate a Claude Code / Codex hook event into the Corp-Pipeline contract."
+      },
+      {
+        "type": "function",
+        "name": "extract_messages",
+        "line": 98,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "result"
+        ],
+        "calls": [
+          "get",
+          "join",
+          "isinstance",
+          "strip",
+          "append"
+        ],
+        "docstring": "Flatten protojson injectSteps[].systemMessage.systemMessage into plain text."
+      },
+      {
+        "type": "function",
+        "name": "format_output",
+        "line": 117,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "event_name",
+          "hook_result"
+        ],
+        "calls": [
+          "extract_messages",
+          "lower",
+          "isinstance",
+          "str",
+          "dumps",
+          "get"
+        ],
+        "docstring": "Render a Corp-Pipeline hook result as the harness JSON contract."
+      },
+      {
+        "type": "function",
+        "name": "run_pipeline_hook",
+        "line": 161,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "hook_name",
+          "payload"
+        ],
+        "calls": [
+          "strip",
+          "run",
+          "loads",
+          "str",
+          "dumps",
+          "_workspace_root"
+        ],
+        "docstring": "Dispatch to the canonical run_hook.py launcher and parse its protojson.\n\nReturns ``None`` when the hook could not produce a trustworthy answer\n(spawn error, timeout or malformed JSON); callers fail closed on that."
+      },
+      {
+        "type": "function",
+        "name": "failure_output",
+        "line": 189,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "event_name"
+        ],
+        "calls": [
+          "dumps",
+          "get"
+        ],
+        "docstring": "Fail closed on PreToolUse unless CORP_HOOK_FAIL_OPEN=1 is set."
+      },
+      {
+        "type": "function",
+        "name": "build_output",
+        "line": 207,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "payload",
+          "hook_name"
+        ],
+        "calls": [
+          "str",
+          "run_pipeline_hook",
+          "format_output",
+          "normalize_payload",
+          "failure_output",
+          "get"
+        ],
+        "docstring": "Run a hook for one harness event and render its output."
+      },
+      {
+        "type": "function",
+        "name": "main",
+        "line": 216,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "argv"
+        ],
+        "calls": [
+          "build_output",
+          "write",
+          "read",
+          "isinstance",
+          "flush",
+          "len",
+          "strip",
+          "loads"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "json",
+        "os",
+        "re",
+        "subprocess",
+        "sys"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "typing",
+          "names": [
+            "Any"
+          ]
+        }
+      ]
+    }
+  },
+  "post_tool_auto_healer.py": {
+    "sha256": "b02cdfdeaf044606c597f0bf0d3b5ec2d5520855708e8565b9ac92c45491c549",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "get_workspace_root",
+        "line": 15,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "resolve",
+          "list",
+          "cwd",
+          "exists"
+        ],
+        "docstring": "Resolve repository workspace root from cwd or script location."
+      },
+      {
+        "type": "function",
+        "name": "run_post_tool_auto_healer_hook",
+        "line": 26,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "get_workspace_root",
+          "str",
+          "write",
+          "flush",
+          "insert",
+          "handle_post_tool_use",
+          "dumps",
+          "isatty",
+          "read",
+          "strip",
+          "loads"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "json",
+        "sys"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "corporate_engineer.quality.tool_auto_healer",
+          "names": [
+            "handle_post_tool_use"
+          ]
+        }
+      ]
+    }
+  },
+  "pr_link_generator.py": {
+    "sha256": "9c4e8d0436f4381769b41f1f87e8952a56a4c86f541661e6afbccd2a46857045",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "get_workspace_root",
+        "line": 14,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "resolve",
+          "list",
+          "cwd",
+          "exists"
+        ],
+        "docstring": "Resolve repository workspace root from cwd or script location."
+      },
+      {
+        "type": "function",
+        "name": "run_pr_link_hook",
+        "line": 25,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "get_workspace_root",
+          "str",
+          "write",
+          "flush",
+          "insert",
+          "get_current_branch",
+          "startswith",
+          "dumps",
+          "isatty",
+          "read",
+          "strip",
+          "generate_pr_url",
+          "loads",
+          "get"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "json",
+        "sys"
+      ],
+      "from_imports": [
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "corporate_engineer.git_utils",
+          "names": [
+            "generate_pr_url",
+            "get_current_branch"
+          ]
+        }
+      ]
+    }
+  },
+  "pre_tool_security_guard.py": {
+    "sha256": "bf78a0bbbc2edd70c00835ef14c4f65bdbb367ff8c714ea87878da22f97bfc46",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "get_workspace_root",
+        "line": 16,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "resolve",
+          "list",
+          "cwd",
+          "exists"
+        ],
+        "docstring": "Resolve repository workspace root from cwd or script location."
+      },
+      {
+        "type": "function",
+        "name": "_fallback_decision",
+        "line": 27,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "reason"
+        ],
+        "calls": [
+          "get"
+        ],
+        "docstring": "Fail closed on guard errors, preserving the documented escape hatch."
+      },
+      {
+        "type": "function",
+        "name": "run_pre_tool_security_guard_hook",
+        "line": 40,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "get_workspace_root",
+          "str",
+          "write",
+          "flush",
+          "insert",
+          "_fallback_decision",
+          "dumps",
+          "isatty",
+          "read",
+          "strip",
+          "evaluate_tool_security",
+          "loads",
+          "isinstance"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "json",
+        "os",
+        "sys"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "corporate_engineer.quality.tool_security_guard",
+          "names": [
+            "evaluate_tool_security"
+          ]
+        }
+      ]
+    }
+  },
+  "proactive_advisor.py": {
+    "sha256": "b658d2d3315ed608018ad9e529fd099497f9d6eb1e80cef7554a6f075a570485",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "get_workspace_root",
+        "line": 18,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "payload"
+        ],
+        "calls": [
+          "resolve",
+          "exists",
+          "list",
+          "get",
+          "cwd",
+          "Path",
+          "str"
+        ],
+        "docstring": "Resolve repository workspace root from payload, cwd, or script location."
+      },
+      {
+        "type": "function",
+        "name": "_is_follow_up_invocation",
+        "line": 39,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "payload"
+        ],
+        "calls": [
+          "get",
+          "int"
+        ],
+        "docstring": "Return True when invocationNum > 1 (subsequent turns within the same prompt)."
+      },
+      {
+        "type": "function",
+        "name": "run_proactive_advisor_hook",
+        "line": 48,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "_is_follow_up_invocation",
+          "get_workspace_root",
+          "str",
+          "write",
+          "flush",
+          "insert",
+          "generate_pre_invocation_hook_output",
+          "dumps",
+          "isatty",
+          "read",
+          "strip",
+          "loads",
+          "isinstance",
+          "len",
+          "isoformat",
+          "now"
+        ],
+        "docstring": "Antigravity PreInvocation hook entrypoint."
+      }
+    ],
+    "imports": {
+      "modules": [
+        "json",
+        "sys"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "datetime",
+          "names": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "typing",
+          "names": [
+            "Any"
+          ]
+        },
+        {
+          "module": "corporate_engineer.orchestrator.hooks_runner",
+          "names": [
+            "generate_pre_invocation_hook_output"
+          ]
+        }
+      ]
+    }
+  },
+  "run_hook.py": {
+    "sha256": "36d54cf45a65ac47844509a0b38663ade8866d267b0e7aa480dc3c254f72b936",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "resolve_workspace_root",
+        "line": 23,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "resolve",
+          "exists",
+          "list",
+          "cwd",
+          "Path"
+        ],
+        "docstring": "Resolve the repository workspace root unambiguously."
+      },
+      {
+        "type": "function",
+        "name": "get_venv_python",
+        "line": 39,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "workspace_root"
+        ],
+        "calls": [
+          "exists"
+        ],
+        "docstring": "Locate the .venv Python executable if it exists."
+      },
+      {
+        "type": "function",
+        "name": "_resolve_hook_script",
+        "line": 51,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "hook_name",
+          "workspace_root"
+        ],
+        "calls": [
+          "removesuffix",
+          "resolve",
+          "fullmatch",
+          "write",
+          "strip",
+          "is_file"
+        ],
+        "docstring": "Validate hook_name strictly and resolve its script path inside hooks dir."
+      },
+      {
+        "type": "function",
+        "name": "run_in_process",
+        "line": 67,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "hook_name",
+          "workspace_root"
+        ],
+        "calls": [
+          "_resolve_hook_script",
+          "str",
+          "spec_from_file_location",
+          "module_from_spec",
+          "exec_module",
+          "getattr",
+          "callable",
+          "write",
+          "hook_fn",
+          "run_path",
+          "insert",
+          "isinstance"
+        ],
+        "docstring": "Execute the hook in-process via dynamic discovery and importlib/runpy."
+      },
+      {
+        "type": "function",
+        "name": "main",
+        "line": 104,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "resolve_workspace_root",
+          "get_venv_python",
+          "resolve",
+          "_resolve_hook_script",
+          "len",
+          "write",
+          "run_in_process",
+          "run",
+          "Path",
+          "flush",
+          "str",
+          "float",
+          "get",
+          "dumps",
+          "isoformat",
+          "now"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "importlib.util",
+        "json",
+        "os",
+        "re",
+        "runpy",
+        "subprocess",
+        "sys"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "datetime",
+          "names": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        }
+      ]
+    }
+  },
+  "session_start.py": {
+    "sha256": "7dff76b83c1af55ba65f1c10f72f724a9bf905eaf79fcf7ef6a0a569dc758f99",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "get_workspace_root",
+        "line": 19,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "payload"
+        ],
+        "calls": [
+          "resolve",
+          "exists",
+          "list",
+          "get",
+          "cwd",
+          "Path",
+          "str"
+        ],
+        "docstring": "Resolve repository workspace root from payload, cwd, or script location."
+      },
+      {
+        "type": "function",
+        "name": "_clean_cell",
+        "line": 40,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "text"
+        ],
+        "calls": [
+          "sub",
+          "strip",
+          "join",
+          "split"
+        ],
+        "docstring": "Strip markdown bold/code markers and status emojis from table cells."
+      },
+      {
+        "type": "function",
+        "name": "_extract_state_metrics",
+        "line": 47,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "state_file"
+        ],
+        "calls": [
+          "splitlines",
+          "exists",
+          "read_text",
+          "startswith",
+          "strip",
+          "len",
+          "_clean_cell",
+          "split"
+        ],
+        "docstring": "Extract key Section 1 health metrics from state.md without external calls."
+      },
+      {
+        "type": "function",
+        "name": "_read_git_head_branch",
+        "line": 79,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "root"
+        ],
+        "calls": [
+          "startswith",
+          "is_file",
+          "strip",
+          "read_text",
+          "removeprefix"
+        ],
+        "docstring": "Read current branch directly from .git/HEAD without invoking git subprocess."
+      },
+      {
+        "type": "function",
+        "name": "build_session_summary",
+        "line": 93,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "root"
+        ],
+        "calls": [
+          "_extract_state_metrics",
+          "get",
+          "append",
+          "join",
+          "_read_git_head_branch",
+          "disk_usage",
+          "exists",
+          "len"
+        ],
+        "docstring": "Build concise live SessionStart summary strictly within 600 characters."
+      },
+      {
+        "type": "function",
+        "name": "run_session_start_hook",
+        "line": 141,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "get_workspace_root",
+          "str",
+          "build_session_summary",
+          "write",
+          "flush",
+          "insert",
+          "install_git_hooks",
+          "dumps",
+          "isatty",
+          "read",
+          "strip",
+          "loads",
+          "isinstance"
+        ],
+        "docstring": "Antigravity SessionStart hook entrypoint."
+      }
+    ],
+    "imports": {
+      "modules": [
+        "json",
+        "re",
+        "shutil",
+        "sys"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "typing",
+          "names": [
+            "Any"
+          ]
+        },
+        {
+          "module": "corporate_engineer.quality.git_hooks_installer",
+          "names": [
+            "install_git_hooks"
+          ]
+        }
+      ]
+    }
+  },
+  "session_turnover_gate.py": {
+    "sha256": "88a84879dca420e69523b4fc829c1938a6cfecd3de46269c941da52611e79171",
+    "symbols": [
+      {
+        "type": "function",
+        "name": "get_workspace_root",
+        "line": 29,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "resolve",
+          "list",
+          "cwd",
+          "exists"
+        ],
+        "docstring": "Resolve repository workspace root from cwd or script location."
+      },
+      {
+        "type": "function",
+        "name": "_run_fast_quality_gate",
+        "line": 40,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "root"
+        ],
+        "calls": [
+          "QualityGateRunner",
+          "run_secret_scan",
+          "run_wiring_audit",
+          "get",
+          "len",
+          "append",
+          "type"
+        ],
+        "docstring": "Run the fast quality checks (IMP-0052 / ADR-044) returning human-readable failures.\n\nNever raises: any error (including cancellation/timeout, CHAOS-001) degrades to a\ndescriptive failure entry so the agent loop can always terminate cleanly."
+      },
+      {
+        "type": "function",
+        "name": "_state_md_branch",
+        "line": 61,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "root"
+        ],
+        "calls": [
+          "splitlines",
+          "read_text",
+          "search",
+          "group"
+        ],
+        "docstring": "Extract the branch recorded in state.md (empty when unavailable)."
+      },
+      {
+        "type": "function",
+        "name": "_run_git",
+        "line": 74,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "root",
+          "args"
+        ],
+        "calls": [
+          "run",
+          "str"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_collect_git_signals",
+        "line": 88,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "root"
+        ],
+        "calls": [
+          "_run_git",
+          "_state_md_branch",
+          "strip",
+          "len",
+          "int",
+          "splitlines"
+        ],
+        "docstring": "Collect active branch, dirty count and unpushed count without raising."
+      },
+      {
+        "type": "function",
+        "name": "build_turnover_verdict",
+        "line": 116,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "append",
+          "join"
+        ],
+        "docstring": "Pure verdict builder (unit-testable): block on quality, warn on drift."
+      },
+      {
+        "type": "function",
+        "name": "_read_payload",
+        "line": 151,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "isatty",
+          "read",
+          "strip",
+          "loads",
+          "isinstance"
+        ],
+        "docstring": null
+      },
+      {
+        "type": "function",
+        "name": "_run_contract_gate",
+        "line": 162,
+        "is_async": false,
+        "decorators": [],
+        "args": [
+          "root"
+        ],
+        "calls": [
+          "audit",
+          "ContractEnforcer",
+          "type"
+        ],
+        "docstring": "Enforce executable governance contracts at Stop (IMP-0065); never raises."
+      },
+      {
+        "type": "function",
+        "name": "run_session_turnover_gate_hook",
+        "line": 177,
+        "is_async": false,
+        "decorators": [],
+        "args": [],
+        "calls": [
+          "_read_payload",
+          "get_workspace_root",
+          "build_turnover_verdict",
+          "get",
+          "write",
+          "flush",
+          "isinstance",
+          "dumps",
+          "bool",
+          "_collect_git_signals",
+          "_run_fast_quality_gate",
+          "_run_contract_gate"
+        ],
+        "docstring": null
+      }
+    ],
+    "imports": {
+      "modules": [
+        "json",
+        "re",
+        "subprocess",
+        "sys"
+      ],
+      "from_imports": [
+        {
+          "module": "__future__",
+          "names": [
+            "annotations"
+          ]
+        },
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "typing",
+          "names": [
+            "Any"
+          ]
+        },
+        {
+          "module": "corporate_engineer.quality.gate",
+          "names": [
+            "QualityGateRunner"
+          ]
+        },
+        {
+          "module": "corporate_engineer.quality.contract_enforcer",
+          "names": [
+            "ContractEnforcer"
+          ]
+        }
+      ]
+    }
+  }
+}

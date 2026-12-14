@@ -1,0 +1,194 @@
+:root {
+  --green: #0f3d2e;
+  --green-soft: #1c5c46;
+  --sand: #f5f7f4;
+  --ink: #1b1f1d;
+  --muted: #6b7772;
+  --card: #ffffff;
+  --line: #dfe6e1;
+  --danger: #b3261e;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--sand);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.login {
+  max-width: 360px;
+  margin: 12vh auto;
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+
+.login h1 {
+  font-size: 1.3rem;
+  margin: 0 0 1.2rem;
+}
+
+.field {
+  margin-bottom: 0.9rem;
+}
+
+header.app {
+  background: var(--green);
+  color: #fff;
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+header.app h1 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+nav.tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.6rem 1rem;
+  background: var(--green-soft);
+}
+
+nav.tabs button {
+  background: transparent;
+  color: #d9e7df;
+  white-space: nowrap;
+  padding: 0.4rem 0.7rem;
+}
+
+nav.tabs button.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+main {
+  padding: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.card h2 {
+  font-size: 0.95rem;
+  margin: 0 0 0.6rem;
+}
+
+.metric {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.row > * {
+  flex: 1;
+  min-width: 120px;
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  font-size: 0.72rem;
+  font-weight: 600;
+}

@@ -1,0 +1,64 @@
+{
+  "task": {
+    "ticket_id": "SMOKE-1",
+    "description": "Criar endpoint de cotacao de frete com validacao de CEP",
+    "workspace_path": "C:\\Users\\WDAGUtilityAccount\\Downloads\\sistema fretes",
+    "max_iterations": 20,
+    "model_name": "gpt-4o"
+  },
+  "plan": "# Task Specification: Criar endpoint de cotacao de frete com validacao de CEP\n\n## Raw Request\n> Criar endpoint de cotacao de frete com validacao de CEP\n\n## Target Architecture & Modules\n- **Target Domain**: `evaluation`\n- **Affected Modules**:\n- `src/corporate_engineer/eval/holdout.py`\n- `src/corporate_engineer/eval/scorecard.py`\n\n## Functional Requirements\n- [x] Analisar e projetar componentes estritamente no escopo do domínio 'evaluation'.\n- [x] Definir e expor interfaces ou contratos fortemente tipados via Pydantic v2.\n- [x] Garantir isolamento defensivo de erros, timeouts e tratamento robusto de exceções.\n\n## Corporate Non-Functional Requirements\n- Shift-Left TDD: Escrever testes automatizados unitários/integração (RED) antes da implementação (GREEN).\n- Modelagem estrita Pydantic v2: Proibido uso de tipos soltos, `Any` desnecessário ou mutabilidade oculta.\n- Pre-Flight Mandatório: 100% de aprovação em pytest, ruff check, mypy e secret_scanner.\n- Imutabilidade e Padrões Corporativos: Respeitar limites de acoplamento e regras em AGENTS.md e GEMINI.md.\n\n## Scope Guardrails\n- Não introduzir alterações com quebra de retrocompatibilidade em APIs ou CLIs existentes.\n- Não realizar refatorações ou modificações fora do domínio 'evaluation'.\n- Não commitar segredos, credenciais ou caminhos absolutos locais de arquivos.\n\n## TDD Verification Scenarios\n- `test_evaluation_happy_path: Validação do fluxo principal de execução com parâmetros válidos.`\n- `test_evaluation_edge_cases: Comportamento com entradas vazias, nulas ou limites de dados.`\n- `test_evaluation_resilience_and_errors: Tratamento gracioso de falhas com mensagens informativas.`\n\n---\n*Generated automatically by Context-Aware Metaprompt Engine (IMP-0018).*\n\n## Injected Context\n- **environment**: ENV:OK",
+  "contracts": {
+    "red_team_attack": {
+      "plan_id": "SMOKE-1",
+      "total_vulnerabilities": 0,
+      "vulnerabilities": [],
+      "highest_severity": "LOW",
+      "attack_narrative": "[analysis_mode=heuristic-pattern-matcher|coverage=0/5] O Red Team identificou 0 vulnerabilidades conceituais no plano SMOKE-1. Severidade máxima: LOW. Bloqueio de avanço para implementação: NÃO. Eixos UNKNOWN (sem veredito definitivo): 5.",
+      "is_blocked": false,
+      "axes_report": {
+        "CONCURRENCY": "UNKNOWN",
+        "FAULT_TOLERANCE": "UNKNOWN",
+        "PRIVILEGE_MCP": "UNKNOWN",
+        "NETWORK_TIMEOUTS": "UNKNOWN",
+        "DATA_INTEGRITY": "UNKNOWN"
+      },
+      "axes_unknown": [
+        "CONCURRENCY",
+        "DATA_INTEGRITY",
+        "FAULT_TOLERANCE",
+        "NETWORK_TIMEOUTS",
+        "PRIVILEGE_MCP"
+      ],
+      "evidence_sources": [],
+      "ast_findings": [],
+      "evidence_chain": [],
+      "timestamp": "2026-12-14T02:34:54.462268+00:00"
+    },
+    "transcendence": {
+      "plan_id": "SMOKE-1",
+      "hardenings": [],
+      "transcended_architecture": "Arquitetura Baseline Verificada para SMOKE-1:\n- Invariantes Formais Ativas: 0 (nenhuma vulnerabilidade detectada na Fase 1.5).\n- Postura de Resiliência: Execução determinística com contratos Pydantic v2 preservados.",
+      "structural_invariants": [],
+      "residual_risk": "LOW",
+      "timestamp": "2026-12-14T02:34:54.462268+00:00"
+    }
+  },
+  "test_files": [],
+  "code_changes": [],
+  "test_results": [],
+  "iteration_count": 3,
+  "phase": "REVERIFY",
+  "adversarial_verdict": null,
+  "chaos_matrix": [],
+  "structural_invariants": [],
+  "phase_history": [
+    "PLANNING",
+    "RED_TEAM",
+    "TRANSCENDENCE"
+  ],
+  "gate_1_advisory": null,
+  "gate_2_advisory": null,
+  "gate_history": [],
+  "needs_human_approval": false,
+  "error": null
+}

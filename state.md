@@ -1,0 +1,70 @@
+# Estado Atual do Projeto (`state.md`)
+
+> **Documento Vivo de Estado e Continuidade de Sessão**
+> *Este arquivo DEVE ser lido no início de cada sessão por qualquer agente e atualizado ao final de cada entrega para garantir transição suave e contexto perene.*
+
+---
+
+## 1. Visão Geral & Saúde do Projeto
+
+| Métrica / Aspecto | Status Atual | Detalhes |
+|---|---|---|
+| **Projeto** | `sistema fretes` | Novo projeto operando sob o Corp-Pipeline (Corporate Engineer) |
+| **Versão** | `0.1.0` | Python 3.11.9 (`.venv` local) |
+| **Branch Ativa** | `n/a` | Diretório ainda não é um repositório Git |
+| **Ambiente Local** | `.venv` (Python 3.11.9) | `corporate-engineer` instalado em modo editável a partir do repositório-fonte, extras `dev,test,onnx` |
+| **Armazenamento Total** | 🟢 **72.1 GB Livres** | Workspace em sandbox Windows |
+| **Testes (Pytest + Hypothesis)** | 🟢 **45/45 PASS** | Suíte do MVP (unit, integração e E2E) em `tests/` |
+| **Linter & Formatação (Ruff)** | 🟢 **0 Erros** | `ruff check app tests` limpo |
+| **Tipagem Estática (Mypy)** | 🟢 **0 Erros** | `mypy app` limpo (13 arquivos) |
+| **Scanner de Segredos** | 🟢 **0 Vazamentos** | Guard `pre_tool_security_guard` ativo no harness |
+| **Wiring & Scorecard EDD** | ⚪ **A medir** | Executar `corporate-engineer audit` quando houver código |
+| **Orquestrador Central** | 🟢 **Corp-Pipeline Always-On Ativo** | Plugin OpenCode `.opencode/plugins/corp-pipeline/index.js` + hooks em `.agents/hooks.json` |
+| **Registros de Capacidades** | 🟢 **Vendorizados** | `.agents/orchestration/` copiado do framework Corporate Engineer |
+| **Lifecycle Hooks & MCP** | 🟢 **Disparo Vivo no Harness** | MCP `corporate-engineer` conectado (24 tools) + hooks `SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `Stop` |
+| **System-One (ONNX NLI)** | 🟢 **Neural (`onnx-nli`)** | `models/model_int8.onnx` + `tokenizer.json` presentes; inferência real OK (`/sysinit`: `prob=0.02`) |
+| **Último `/sysinit`** | 🟡 **DEGRADED (esperado)** | `environment_doctor` PASS, `onnx_nli_probe` PASS, `mcp_stdio_handshake` PASS (24/24), `fast_quality_gate` PASS; WARN: sem repositório Git e adaptadores Claude/Gemini ausentes |
+
+---
+
+## 2. O Que Foi Feito Recentemente
+
+### Onda Concluída ✅ — Adoção do Corporate Engineer / Corp-Pipeline:
+- Estrutura `.agents/` (skills, regras, workflows, hooks, plugins) e `.opencode/` (plugin de ciclo de vida + comandos `/pipeline` e `/sysinit`) integradas ao projeto.
+- `.venv` criada com Python 3.11.9 e `corporate-engineer` instalado em modo editável (`[dev,test,onnx]`).
+- MCP `corporate-engineer` configurado em `opencode.json` apontando para o workspace deste projeto.
+- Artefatos ONNX (`model_int8.onnx`, `tokenizer.json`, `config.json`) copiados para `models/`; System-One operando em modo neural.
+- `/sysinit` validado: MCP stdio handshake **24/24 tools**, ONNX NLI inferência real, EnvironmentDoctor HEALTHY e fast quality gate PASS.
+- Runtime VC++ ajustado localmente (`.venv/Scripts` + `sitecustomize.py`) para carregar `onnxruntime` no sandbox.
+- Patch local de UTF-8 em `.agents/orchestration/hooks/run_hook.py` (stdout/stderr em UTF-8) para os hooks emitirem emojis no pipe do Windows; **pode ser sobrescrito em futuras ressincronizações do framework**.
+
+### Onda Concluída ✅ — Verificação Completa do Framework no Projeto:
+- **Hooks (5/5)**: `session_start` (contexto injetado), `proactive_advisor` (bloco `[CORP-PIPELINE / PROACTIVE INTELLIGENCE]` observado no loop), `pre_tool_security_guard` (allow para escrita segura, deny para wipe destrutivo, bloqueio real de comando nesta sessão), `post_tool_auto_healer` (corrigiu `mutable_default_argument` via AST) e `session_turnover_gate` (exit 0).
+- **MCP (24/24 tools)**: `quality_gate` PASS, `swarm_consensus` APPROVED (2 agentes, modo determinístico), `staff_brief` dossiê completo, `sysinit_probe` executado.
+- **Gates**: `gate-advise` GATE_1 `CONFIRM` e GATE_2 `CONFIRM`; pipeline `run --dry-run --auto-approve-gates` executou Fases 0→1.7 e parou no Gate 1 fail-closed (advisor `REPROMPT`) — comportamento correto.
+- **Swarm com LLM**: `swarm --llm` executado com as credenciais do `.env` do workspace (`active=True`, modelo `openrouter/meta/muse-ember-1.1:free`, 2 agentes `AGENT_EXECUTED`, consenso `APPROVED`, exit 0).
+- **Suíte do framework**: 848/849 testes PASS (1 golden snapshot com drift de classificação de domínio, dependente de catálogo/ONNX, sem relação com esta instalação).
+
+### Onda Concluída ✅ — Fatia Vertical P0 (Backend + PWA):
+- **Ticket `MFM-0001`** com ADR-001 (`docs/adr/`) e plano `plan_v2` (`docs/plans/PLAN-MFM-0001-mvp.md`); Red Team retornou `INSUFFICIENT_EVIDENCE` (sem código à época) e Gate 1 aprovado pelo operador.
+- **Backend FastAPI** (`app/`): contratos Pydantic v2 frozen, dinheiro em `Decimal`/`Numeric(12,2)`, sessão HMAC + senha scrypt, FSM de OS, precificação determinística, financeiro com contribuição real e dashboard.
+- **Banco**: SQLAlchemy 2 + SQLite (WAL/FK) + Alembic com migração inicial validada em ciclo upgrade → downgrade → upgrade.
+- **PWA**: React + TypeScript + Vite + vite-plugin-pwa (`frontend/`), telas de login, painel, veículos, clientes, cotação, ordens e financeiro; servida pelo FastAPI quando `frontend/dist` existe.
+- **TDD**: RED certificado antes da implementação → GREEN **45/45**; Pre-Flight `ruff 0`, `mypy 0`; smoke test HTTP ao vivo (login, 2 veículos semeados, dashboard, PWA 200).
+
+---
+
+## 3. Próximos Passos
+
+- [ ] Inicializar o projeto (código-fonte, `pyproject.toml`, testes) usando `/pipeline`.
+- [ ] Rodar `/sysinit` para o wake-up universal e conferir `READY`.
+- [ ] `git init` + primeiro commit quando o escopo inicial estiver definido.
+
+---
+
+## 4. Turnover
+
+| Data | Agente | Resumo |
+|---|---|---|
+| 2026-12-13 | SubQ Savant | Bootstrap do Corp-Pipeline no projeto `sistema fretes` (MCP + hooks + skills + `.venv`). |
+| 2026-12-13 | SubQ Savant | Ressincronização do framework (`.agents`/`.opencode`/modelos) e reinstalação editable; `/sysinit` revalidado (MCP 24/24, ONNX NLI, Doctor HEALTHY, quality gate PASS). |

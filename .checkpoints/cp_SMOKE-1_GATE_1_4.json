@@ -1,0 +1,247 @@
+{
+  "task": {
+    "ticket_id": "SMOKE-1",
+    "description": "Criar endpoint de cotacao de frete com validacao de CEP",
+    "workspace_path": "C:\\Users\\WDAGUtilityAccount\\Downloads\\sistema fretes",
+    "max_iterations": 20,
+    "model_name": "gpt-4o"
+  },
+  "plan": "# Task Specification: Criar endpoint de cotacao de frete com validacao de CEP\n\n## Raw Request\n> Criar endpoint de cotacao de frete com validacao de CEP\n\n## Target Architecture & Modules\n- **Target Domain**: `evaluation`\n- **Affected Modules**:\n- `src/corporate_engineer/eval/holdout.py`\n- `src/corporate_engineer/eval/scorecard.py`\n\n## Functional Requirements\n- [x] Analisar e projetar componentes estritamente no escopo do domínio 'evaluation'.\n- [x] Definir e expor interfaces ou contratos fortemente tipados via Pydantic v2.\n- [x] Garantir isolamento defensivo de erros, timeouts e tratamento robusto de exceções.\n\n## Corporate Non-Functional Requirements\n- Shift-Left TDD: Escrever testes automatizados unitários/integração (RED) antes da implementação (GREEN).\n- Modelagem estrita Pydantic v2: Proibido uso de tipos soltos, `Any` desnecessário ou mutabilidade oculta.\n- Pre-Flight Mandatório: 100% de aprovação em pytest, ruff check, mypy e secret_scanner.\n- Imutabilidade e Padrões Corporativos: Respeitar limites de acoplamento e regras em AGENTS.md e GEMINI.md.\n\n## Scope Guardrails\n- Não introduzir alterações com quebra de retrocompatibilidade em APIs ou CLIs existentes.\n- Não realizar refatorações ou modificações fora do domínio 'evaluation'.\n- Não commitar segredos, credenciais ou caminhos absolutos locais de arquivos.\n\n## TDD Verification Scenarios\n- `test_evaluation_happy_path: Validação do fluxo principal de execução com parâmetros válidos.`\n- `test_evaluation_edge_cases: Comportamento com entradas vazias, nulas ou limites de dados.`\n- `test_evaluation_resilience_and_errors: Tratamento gracioso de falhas com mensagens informativas.`\n\n---\n*Generated automatically by Context-Aware Metaprompt Engine (IMP-0018).*\n\n## Injected Context\n- **environment**: ENV:OK",
+  "contracts": {
+    "red_team_attack": {
+      "plan_id": "SMOKE-1",
+      "total_vulnerabilities": 0,
+      "vulnerabilities": [],
+      "highest_severity": "LOW",
+      "attack_narrative": "[analysis_mode=heuristic-pattern-matcher|coverage=0/5] O Red Team identificou 0 vulnerabilidades conceituais no plano SMOKE-1. Severidade máxima: LOW. Bloqueio de avanço para implementação: NÃO. Eixos UNKNOWN (sem veredito definitivo): 5.",
+      "is_blocked": false,
+      "axes_report": {
+        "CONCURRENCY": "UNKNOWN",
+        "FAULT_TOLERANCE": "UNKNOWN",
+        "PRIVILEGE_MCP": "UNKNOWN",
+        "NETWORK_TIMEOUTS": "UNKNOWN",
+        "DATA_INTEGRITY": "UNKNOWN"
+      },
+      "axes_unknown": [
+        "CONCURRENCY",
+        "DATA_INTEGRITY",
+        "FAULT_TOLERANCE",
+        "NETWORK_TIMEOUTS",
+        "PRIVILEGE_MCP"
+      ],
+      "evidence_sources": [],
+      "ast_findings": [],
+      "evidence_chain": [],
+      "timestamp": "2026-12-14T02:34:54.462268+00:00"
+    },
+    "transcendence": {
+      "plan_id": "SMOKE-1",
+      "hardenings": [],
+      "transcended_architecture": "Arquitetura Baseline Verificada para SMOKE-1:\n- Invariantes Formais Ativas: 0 (nenhuma vulnerabilidade detectada na Fase 1.5).\n- Postura de Resiliência: Execução determinística com contratos Pydantic v2 preservados.",
+      "structural_invariants": [],
+      "residual_risk": "LOW",
+      "timestamp": "2026-12-14T02:34:54.462268+00:00"
+    },
+    "re_verification": {
+      "plan_id": "SMOKE-1",
+      "total_vulnerabilities": 0,
+      "vulnerabilities": [],
+      "highest_severity": "LOW",
+      "attack_narrative": "[analysis_mode=heuristic-pattern-matcher] Re-verificação adversarial da Fase 1.7 para o plano SMOKE-1: 0 hardenings e 0 invariantes (residual_risk=LOW) auditados com 0 falhas residuais. Selo concedido.",
+      "is_blocked": false,
+      "axes_report": {
+        "CONCURRENCY": "UNKNOWN",
+        "FAULT_TOLERANCE": "UNKNOWN",
+        "PRIVILEGE_MCP": "UNKNOWN",
+        "NETWORK_TIMEOUTS": "UNKNOWN",
+        "DATA_INTEGRITY": "UNKNOWN"
+      },
+      "axes_unknown": [
+        "CONCURRENCY",
+        "DATA_INTEGRITY",
+        "FAULT_TOLERANCE",
+        "NETWORK_TIMEOUTS",
+        "PRIVILEGE_MCP"
+      ],
+      "evidence_sources": [],
+      "ast_findings": [],
+      "evidence_chain": [],
+      "timestamp": "2026-12-14T02:34:54.462268+00:00"
+    },
+    "gate_1_advisory": {
+      "gate_phase": "GATE_1",
+      "ticket_id": "SMOKE-1",
+      "agency_degree": 3,
+      "recommended_action": "REPROMPT",
+      "physics_and_invariants": "[PRIMEIROS PRINCÍPIOS] Risco=MEDIUM; símbolos AST analisados=0; Dialectic=INSUFFICIENT_EVIDENCE (chaos=1). Blast radius confinado aos arquivos-alvo declarados.",
+      "boring_tech_check": "Degrau 0/1 (AST + contratos _FrozenDTO + regras determinísticas) absorve validação estrutural e segurança antes de acionar Degrau 3.",
+      "decision_t0": "Eu EXECUTARIA em t0 no Degrau 3 para 'SMOKE-1': contratos imutáveis primeiro, Shift-Left TDD RED->GREEN e isolamento estrito sem multi-agente especulativo. Não construiria pipelines pesados ou fine-tuning antes de estabilizar o eval. Escopo ancorado no plano (1782 chars).",
+      "pareto_summary": "Degrau 3 com verificador determinístico domina baseline manual em cobertura e domina enxames multi-agente em latência P99, custo e erro composto p^n [ESTIMATIVA — VALIDAR EM BENCHMARK LOCAL].",
+      "falsification_triggers": [
+        "Se taxa de falha nos testes de contrato ou Chaos Matrix > 0% -> bloquear e corrigir antes do Gate 2.",
+        "Se recall de recuperação AST/léxica < 75% em amostras reais -> promover para índice híbrido."
+      ],
+      "eval_and_redteam_plan": "TDD RED->GREEN com matriz de caos (fail-closed em erro de gate, concorrência com RLock, bloqueio de path traversal) e rollback via git revert/branch isolada.",
+      "epistemic_labels": [
+        "[PRIMEIROS PRINCÍPIOS]",
+        "[EVIDÊNCIA CONDICIONADA]",
+        "[ESTIMATIVA — VALIDAR EM BENCHMARK LOCAL]"
+      ],
+      "evidence_files": [
+        "src/corporate_engineer/eval/holdout.py",
+        "src/corporate_engineer/eval/scorecard.py"
+      ],
+      "human_prompt_summary": "[GATE 1 | Recomendação: CONFIRM] Confirmar avanço para TDD (`sim`/`proceed`), negar (`não`) ou enviar outro prompt?",
+      "mentor_summary": "MENTOR:FULL(tips=2,q=1)",
+      "swarm_executed": true,
+      "swarm_outcome": "REJECTED",
+      "swarm_consensus_summary": "REJECTED: Revisão multi-perspectiva concluída por 3 especialistas (execution_mode=custom-executor; origem: 3 AGENT_EXECUTED, 0 STATIC_PROXY). 2 parecer(es) reprovado(s): tdd-guide, architect.",
+      "swarm_roles_skipped": 0,
+      "timestamp": "2026-12-14T02:34:54.478435+00:00"
+    },
+    "gate_1_mentor": {
+      "topic": "Criar endpoint de cotacao de frete com validacao de CEP",
+      "domain": "architecture",
+      "risk_level": "MEDIUM",
+      "depth": "FULL_STAFF_DOSSIER",
+      "evidence_summary": "2 alvo(s) conceituais (sem arquivo em disco); dialectic=INSUFFICIENT_EVIDENCE(chaos=1)",
+      "analogy": {
+        "title": "Checklist Pré-Voo + Inspetor de Fiação",
+        "everyday_analogy": "Um avião não decola só porque o motor ligou: existe um checklist pré-voo que confere combustível, sensores e se nenhum fio ficou solto no painel. Aqui, `pytest`, `ruff`, `mypy`, `secret_scanner` e `audit --wiring` garantem que nenhuma peça nova nasceu desconectada.",
+        "code_bridge": "Shift-Left TDD prova o erro antes da implementação (RED → GREEN), enquanto o `CapabilityWiringAuditor` verifica via AST que todo módulo em `src/` tem export, teste e conexão real."
+      },
+      "production_tips": [
+        {
+          "title": "Injete dependências na borda (Boundary Injection) para testes limpos",
+          "deep_explanation": "Mutar variáveis globais de ambiente ou módulos da stdlib (`os.name`) contamina o runtime inteiro do processo de teste (como `pathlib` e plugins do `pytest`).",
+          "production_trick": "Passe `os_name: str | None = None` ou objetos `Path`/`Clock` como parâmetros opcionais testáveis.",
+          "pitfall_to_avoid": "Usar mocks excessivos que testam a implementação interna em vez do contrato observável."
+        },
+        {
+          "title": "Auto-Wiring evita 'código zumbi' no repositório",
+          "deep_explanation": "Módulos criados sem exportação em `__all__`, sem registro em CLI/Refiner e sem teste dedicado viram dívida técnica silenciosa.",
+          "production_trick": "Rode `audit --strict --wiring` e o scanner de segredos antes de todo commit para zerar regressões.",
+          "pitfall_to_avoid": "Aprovar PRs com módulos órfãos ou segredos mascarados apenas em logs."
+        }
+      ],
+      "interview_defense": {
+        "star_narrative": "Situação/Tarefa: Ao tratar 'Criar endpoint de cotacao de frete com validacao de CEP' (domínio `architecture`, risco `MEDIUM`), precisávamos garantir previsibilidade e baixo acoplamento (2 alvo(s) conceituais (sem arquivo em disco); dialectic=INSUFFICIENT_EVIDENCE(chaos=1)). Ação: Adotamos shift-left tdd + portões estáticos (`ruff`, `mypy`, `secret_scan`, `audit --wiring`), descartando testar apenas após concluir todo o código ou ignorar verificação de wiring/tipos. Resultado: Preservamos 'Contratos verificáveis, zero segredos expostos e zero módulos órfãos' com verificação determinística em testes e pre-flight.",
+        "chosen_approach": "Shift-Left TDD + Portões estáticos (`ruff`, `mypy`, `secret_scan`, `audit --wiring`)",
+        "rejected_alternative": "Testar apenas após concluir todo o código ou ignorar verificação de wiring/tipos",
+        "invariant_protected": "Contratos verificáveis, zero segredos expostos e zero módulos órfãos",
+        "follow_up_questions": [
+          "Como evitar que uma suíte de testes Shift-Left fique acoplada demais à implementação e quebre a cada refatoração?",
+          "Qual a diferença prática entre cobertura de linha (line coverage) e mutation testing para confiar em testes gerados por IA?"
+        ]
+      },
+      "quiz_challenge": {
+        "question_id": "STAFF-87DDD5",
+        "prompt": "Qual é a diferença real entre testar um contrato na borda com injeção explícita versus mutar estado global, e por que o auto-wiring importa na escala de equipe?",
+        "expected_rubric": [
+          "contrato",
+          "inje",
+          "global",
+          "wiring"
+        ],
+        "target_level": "Senior/Staff"
+      },
+      "context_source": "template",
+      "timestamp": "2026-12-14T02:35:09.454133+00:00"
+    }
+  },
+  "test_files": [],
+  "code_changes": [],
+  "test_results": [],
+  "iteration_count": 4,
+  "phase": "GATE_1",
+  "adversarial_verdict": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "iterations_completed": 1,
+    "unresolved_vulnerabilities": [],
+    "chaos_matrix": [
+      {
+        "case_id": "CHAOS-001",
+        "vulnerability_id": "",
+        "name": "Injeção de Caos Baseline: Timeout e Cancelamento",
+        "category": "CHAOS",
+        "injection_trigger": "Simular interrupção abrupta de sinal (SIGINT/Timeout)",
+        "expected_behavior": "Garante que recursos abertos sejam encerrados limpos e sem vazamentos",
+        "tdd_scenario": "test_chaos_baseline_cancellation",
+        "probe_kind": "DESCRIPTIVE",
+        "probe_target": "",
+        "executable": false
+      }
+    ],
+    "confidence_score": 0.0,
+    "evidence_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "bypassed": false,
+    "bypass_reason": "",
+    "timestamp": "2026-12-14T02:34:54.462268+00:00"
+  },
+  "chaos_matrix": [
+    {
+      "case_id": "CHAOS-001",
+      "vulnerability_id": "",
+      "name": "Injeção de Caos Baseline: Timeout e Cancelamento",
+      "category": "CHAOS",
+      "injection_trigger": "Simular interrupção abrupta de sinal (SIGINT/Timeout)",
+      "expected_behavior": "Garante que recursos abertos sejam encerrados limpos e sem vazamentos",
+      "tdd_scenario": "test_chaos_baseline_cancellation",
+      "probe_kind": "DESCRIPTIVE",
+      "probe_target": "",
+      "executable": false
+    }
+  ],
+  "structural_invariants": [],
+  "phase_history": [
+    "PLANNING",
+    "RED_TEAM",
+    "TRANSCENDENCE",
+    "REVERIFY"
+  ],
+  "gate_1_advisory": {
+    "gate_phase": "GATE_1",
+    "ticket_id": "SMOKE-1",
+    "agency_degree": 3,
+    "recommended_action": "REPROMPT",
+    "physics_and_invariants": "[PRIMEIROS PRINCÍPIOS] Risco=MEDIUM; símbolos AST analisados=0; Dialectic=INSUFFICIENT_EVIDENCE (chaos=1). Blast radius confinado aos arquivos-alvo declarados.",
+    "boring_tech_check": "Degrau 0/1 (AST + contratos _FrozenDTO + regras determinísticas) absorve validação estrutural e segurança antes de acionar Degrau 3.",
+    "decision_t0": "Eu EXECUTARIA em t0 no Degrau 3 para 'SMOKE-1': contratos imutáveis primeiro, Shift-Left TDD RED->GREEN e isolamento estrito sem multi-agente especulativo. Não construiria pipelines pesados ou fine-tuning antes de estabilizar o eval. Escopo ancorado no plano (1782 chars).",
+    "pareto_summary": "Degrau 3 com verificador determinístico domina baseline manual em cobertura e domina enxames multi-agente em latência P99, custo e erro composto p^n [ESTIMATIVA — VALIDAR EM BENCHMARK LOCAL].",
+    "falsification_triggers": [
+      "Se taxa de falha nos testes de contrato ou Chaos Matrix > 0% -> bloquear e corrigir antes do Gate 2.",
+      "Se recall de recuperação AST/léxica < 75% em amostras reais -> promover para índice híbrido."
+    ],
+    "eval_and_redteam_plan": "TDD RED->GREEN com matriz de caos (fail-closed em erro de gate, concorrência com RLock, bloqueio de path traversal) e rollback via git revert/branch isolada.",
+    "epistemic_labels": [
+      "[PRIMEIROS PRINCÍPIOS]",
+      "[EVIDÊNCIA CONDICIONADA]",
+      "[ESTIMATIVA — VALIDAR EM BENCHMARK LOCAL]"
+    ],
+    "evidence_files": [
+      "src/corporate_engineer/eval/holdout.py",
+      "src/corporate_engineer/eval/scorecard.py"
+    ],
+    "human_prompt_summary": "[GATE 1 | Recomendação: CONFIRM] Confirmar avanço para TDD (`sim`/`proceed`), negar (`não`) ou enviar outro prompt?",
+    "mentor_summary": "MENTOR:FULL(tips=2,q=1)",
+    "swarm_executed": true,
+    "swarm_outcome": "REJECTED",
+    "swarm_consensus_summary": "REJECTED: Revisão multi-perspectiva concluída por 3 especialistas (execution_mode=custom-executor; origem: 3 AGENT_EXECUTED, 0 STATIC_PROXY). 2 parecer(es) reprovado(s): tdd-guide, architect.",
+    "swarm_roles_skipped": 0,
+    "timestamp": "2026-12-14T02:34:54.478435+00:00"
+  },
+  "gate_2_advisory": null,
+  "gate_history": [
+    {
+      "gate_phase": "GATE_1",
+      "action": "DENY",
+      "new_prompt": "",
+      "decided_by": "fail-closed-default",
+      "rationale": "Advisor recommended REPROMPT; auto-approve only applies to CONFIRM.",
+      "auto_approved": false,
+      "timestamp": "2026-12-14T02:35:09.456140+00:00"
+    }
+  ],
+  "needs_human_approval": true,
+  "error": "Advisor recommended REPROMPT; auto-approve only applies to CONFIRM."
+}
