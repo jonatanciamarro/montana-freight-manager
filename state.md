@@ -62,6 +62,7 @@
 - **Veículos/Clientes**: edição e exclusão na PWA, coluna de segmento e mensagens de validação legíveis (fim do `[object Object]`), ano numérico.
 - **Cotação**: breakdown completo persistido (combustível, pedágio, reservas, custo, mínimo, recomendado, premium, margem) exibido na PWA.
 - **Qualp**: cliente `POST /rotas/v4` conforme OpenAPI oficial, com `Access-Token`, parsing de distância/duração/pedágios e degradação segura sem chave; endpoint `POST /api/routes/quote` e botão na cotação.
+- **Gerar Rota (site Qualp)**: abre a Qualp e copia origem/destino/ida-e-volta/veículo/consumo médio/combustível para a área de transferência, além de link pré-preenchido do Google Maps (o site da Qualp só aceita deep link com token criptografado da API).
 - **Entrega**: TDD RED→GREEN **70/70**, Pre-Flight verde, PWA compilada, migração aplicada, Gate 2 `CONFIRM`.
 
 ---

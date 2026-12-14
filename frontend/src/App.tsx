@@ -493,11 +493,46 @@ function QuotationScreen() {
   });
   const [result, setResult] = useState<Quotation | null>(null);
   const [route, setRoute] = useState<RouteQuote | null>(null);
+  const [routeText, setRouteText] = useState("");
   const [formError, setFormError] = useState("");
 
   function set(field: string, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
   }
+
+  function routeSummary(): string {
+    const vehicle = (vehicles.data ?? []).find((item) => item.id === form.vehicle_id);
+    const lines = [
+      `Origem: ${form.origin}`,
+      `Destino: ${form.destination}`,
+      "Ida e volta: sim",
+    ];
+    if (vehicle) {
+      const average =
+        (Number(vehicle.consumption_km_per_l_min) +
+          Number(vehicle.consumption_km_per_l_max)) /
+        2;
+      lines.push(
+        `Veiculo: ${vehicle.make} ${vehicle.model} (${vehicle.kind === "CAR" ? "carro" : "moto"})`,
+        `Consumo medio: ${average.toFixed(2)} km/L`,
+        `Combustivel: ${brl(vehicle.fuel_price_per_l)}/L`,
+      );
+    }
+    return lines.join("\n");
+  }
+
+  function generateRoute() {
+    const summary = routeSummary();
+    setRouteText(summary);
+    void navigator.clipboard?.writeText(summary).catch(() => undefined);
+    window.open("https://qualp.com.br", "_blank", "noopener");
+  }
+
+  const mapsUrl =
+    "https://www.google.com/maps/dir/?api=1" +
+    `&origin=${encodeURIComponent(form.origin)}` +
+    `&destination=${encodeURIComponent(form.destination)}` +
+    "&travelmode=driving";
 
   async function calculateRoute() {
     try {
@@ -589,13 +624,34 @@ function QuotationScreen() {
         <div className="actions" style={{ marginBottom: "0.6rem" }}>
           <button
             type="button"
+            disabled={!form.vehicle_id || !form.origin || !form.destination}
+            onClick={generateRoute}
+          >
+            Gerar Rota
+          </button>
+          <a href={mapsUrl} target="_blank" rel="noreferrer">
+            <button type="button" className="secondary">
+              Abrir no Google Maps
+            </button>
+          </a>
+          <button
+            type="button"
             className="secondary"
             disabled={!form.vehicle_id || !form.origin || !form.destination}
             onClick={() => void calculateRoute()}
           >
-            Calcular rota (Qualp)
+            Consultar API Qualp
           </button>
         </div>
+        {routeText ? (
+          <>
+            <p className="muted">
+              Dados copiados para a área de transferência. Cole na Qualp aberta e clique em
+              calcular:
+            </p>
+            <textarea readOnly rows={6} value={routeText} />
+          </>
+        ) : null}
         {route ? (
           <p className={route.source === "qualp" ? "muted" : "error"}>
             {route.source === "qualp"
