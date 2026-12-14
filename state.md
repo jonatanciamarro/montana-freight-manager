@@ -11,7 +11,7 @@
 |---|---|---|
 | **Projeto** | `sistema fretes` | Novo projeto operando sob o Corp-Pipeline (Corporate Engineer) |
 | **Versão** | `0.1.0` | Python 3.11.9 (`.venv` local) |
-| **Branch Ativa** | `n/a` | Diretório ainda não é um repositório Git |
+| **Branch Ativa** | `main` | 🟢 Commit inicial `0681cdd` (entrega da fatia P0); sem remote configurado |
 | **Ambiente Local** | `.venv` (Python 3.11.9) | `corporate-engineer` instalado em modo editável a partir do repositório-fonte, extras `dev,test,onnx` |
 | **Armazenamento Total** | 🟢 **72.1 GB Livres** | Workspace em sandbox Windows |
 | **Testes (Pytest + Hypothesis)** | 🟢 **45/45 PASS** | Suíte do MVP (unit, integração e E2E) em `tests/` |
@@ -68,3 +68,4 @@
 |---|---|---|
 | 2026-12-13 | SubQ Savant | Bootstrap do Corp-Pipeline no projeto `sistema fretes` (MCP + hooks + skills + `.venv`). |
 | 2026-12-13 | SubQ Savant | Ressincronização do framework (`.agents`/`.opencode`/modelos) e reinstalação editable; `/sysinit` revalidado (MCP 24/24, ONNX NLI, Doctor HEALTHY, quality gate PASS). |
+| 2026-12-14 | SubQ Savant | `MFM-0001`: fatia vertical P0 entregue (FastAPI + SQLite/Alembic + PWA), 45 testes PASS, Pre-Flight verde, Gate 2 aprovado, commit `0681cdd`. |
