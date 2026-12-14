@@ -14,7 +14,7 @@
 | **Branch Ativa** | `main` | 🟢 Commit inicial `0681cdd` (entrega da fatia P0); sem remote configurado |
 | **Ambiente Local** | `.venv` (Python 3.11.9) | `corporate-engineer` instalado em modo editável a partir do repositório-fonte, extras `dev,test,onnx` |
 | **Armazenamento Total** | 🟢 **72.1 GB Livres** | Workspace em sandbox Windows |
-| **Testes (Pytest + Hypothesis)** | 🟢 **92/92 PASS** | Suíte do MVP + P1 + P2 (unit, integração e E2E) em `tests/` |
+| **Testes (Pytest + Hypothesis)** | 🟢 **104/104 PASS** | Suíte do MVP + P1 + P2 + P3a (unit, integração, E2E e performance smoke) em `tests/` |
 | **Linter & Formatação (Ruff)** | 🟢 **0 Erros** | `ruff check app tests` limpo |
 | **Tipagem Estática (Mypy)** | 🟢 **0 Erros** | `mypy app` limpo (13 arquivos) |
 | **Scanner de Segredos** | 🟢 **0 Vazamentos** | Guard `pre_tool_security_guard` ativo no harness |
@@ -72,6 +72,13 @@
 - **Feedback** por OS (1–5) agregado por cliente; **relatórios** CSV/PDF autenticados via `fpdf2` (`app/reports.py`).
 - **Entrega**: TDD RED→GREEN **92/92**, Pre-Flight verde, PWA com abas Inteligência/Contratos, migração `dbdc966ab646`, Gate 2 `CONFIRM`.
 
+### Onda Concluída ✅ — P3a: Hardening, Backup e Publicação HTTPS (`MFM-0005`):
+- **Backup** (`app/backup.py`): cópia consistente via API do SQLite, 1×/dia no startup e antes de migrações (`start.bat`), retenção configurável (30), restauração documentada.
+- **Observabilidade** (`app/middleware.py`): `GET /health` público, `X-Request-ID` e log JSON por requisição.
+- **Segurança**: headers defensivos, rate limit de login (5 → 429), cookie `Secure` configurável.
+- **Deploy HTTPS**: `cloudflared 2026.12.0` instalado, `deploy/start_tunnel.bat`, `docs/DEPLOYMENT.md` (PWA instalável no celular) e `README.md` do produto.
+- **Entrega**: TDD RED→GREEN **104/104**, Pre-Flight verde, Gate 2 `CONFIRM`.
+
 ---
 
 ## 3. Próximos Passos
@@ -92,3 +99,4 @@
 | 2026-12-14 | SubQ Savant | `MFM-0002`: onda P1 (CRM/leads, frota/combustível, assistente IA), 65 testes PASS, Pre-Flight verde, Gate 2 aprovado. |
 | 2026-12-14 | SubQ Savant | `MFM-0003`: correções de UI (editar/excluir, erros legíveis), breakdown da cotação e integração Qualp; 70 testes PASS, Gate 2 aprovado. |
 | 2026-12-14 | SubQ Savant | `MFM-0004`: onda P2 (inteligência/BI, retenção, contratos recorrentes, feedback, relatórios CSV/PDF), 92 testes PASS, Pre-Flight verde, Gate 2 aprovado. |
+| 2026-12-14 | SubQ Savant | `MFM-0005`: hardening P3a (backup, health/logs, headers, rate limit, túnel HTTPS, docs), 104 testes PASS, Gate 2 aprovado. |

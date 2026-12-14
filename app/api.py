@@ -74,6 +74,7 @@ from app.core import (
     SESSION_COOKIE,
     AuthError,
     NotFoundError,
+    RateLimitError,
     Settings,
     create_session_token,
     verify_password,
@@ -144,18 +145,26 @@ def _audit(
 def login(
     payload: LoginRequest,
     response: Response,
+    request: Request,
     session: Session = Depends(get_session),
     settings: Settings = Depends(get_settings),
 ) -> SessionUser:
+    limiter = request.app.state.login_limiter
+    key = payload.username.strip().lower()
+    if limiter.is_blocked(key):
+        raise RateLimitError("Muitas tentativas de login. Tente novamente em alguns minutos.")
     user = session.scalar(select(User).where(User.username == payload.username))
     if user is None or not verify_password(payload.password, user.password_hash):
+        limiter.register_failure(key)
         raise AuthError("Credenciais invalidas")
+    limiter.reset(key)
     token = create_session_token(user.username, settings.session_secret, settings.session_ttl_hours)
     response.set_cookie(
         SESSION_COOKIE,
         token,
         httponly=True,
         samesite="lax",
+        secure=settings.cookie_secure,
         max_age=settings.session_ttl_hours * 3600,
     )
     return SessionUser(username=user.username)

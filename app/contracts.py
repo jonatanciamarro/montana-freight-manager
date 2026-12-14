@@ -649,3 +649,10 @@ class ReportInfo(FrozenDTO):
     name: str
     title: str
     formats: list[str]
+
+
+class HealthRead(FrozenDTO):
+    status: str
+    version: str
+    database: str
+    timestamp: datetime

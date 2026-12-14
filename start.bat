@@ -14,7 +14,8 @@ if not exist "%PY%" (
 rem Servidor ja rodando na porta 8000?
 powershell -NoProfile -Command "try { $c=New-Object Net.Sockets.TcpClient; $c.Connect('127.0.0.1',8000); $c.Close(); exit 0 } catch { exit 1 }"
 if errorlevel 1 (
-    echo Aplicando migracoes do banco...
+    echo Aplicando backup e migracoes do banco...
+    "%PY%" -m app.backup
     "%PY%" -m alembic upgrade head
     if errorlevel 1 (
         echo [ERRO] Falha ao aplicar migracoes.

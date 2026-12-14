@@ -7,6 +7,8 @@ import hashlib
 import hmac
 import json
 import secrets
+import threading
+import time
 from datetime import UTC, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -36,6 +38,11 @@ class Settings(BaseSettings):
     assistant_model: str = Field(default="", validation_alias="CORP_SWARM_MODEL")
     qualp_api_key: str = Field(default="", validation_alias="QUALP_API_KEY")
     qualp_base_url: str = "https://api.qualp.com.br"
+    backup_dir: str = "./data/backups"
+    backup_keep: int = 30
+    cookie_secure: bool = False
+    login_max_attempts: int = 5
+    login_window_seconds: int = 300
 
 
 def money(value: object) -> Decimal:
@@ -65,6 +72,37 @@ class NotFoundError(DomainError):
 
 class ConflictError(DomainError):
     status_code = 409
+
+
+class RateLimitError(DomainError):
+    status_code = 429
+
+
+class LoginRateLimiter:
+    """Janela deslizante em memoria (single-process) para frear brute force."""
+
+    def __init__(self, *, max_attempts: int = 5, window_seconds: int = 300) -> None:
+        self.max_attempts = max_attempts
+        self.window_seconds = window_seconds
+        self._attempts: dict[str, list[float]] = {}
+        self._lock = threading.Lock()
+
+    def _recent(self, key: str, now: float) -> list[float]:
+        cutoff = now - self.window_seconds
+        return [moment for moment in self._attempts.get(key, []) if moment > cutoff]
+
+    def is_blocked(self, key: str) -> bool:
+        with self._lock:
+            return len(self._recent(key, time.monotonic())) >= self.max_attempts
+
+    def register_failure(self, key: str) -> None:
+        with self._lock:
+            now = time.monotonic()
+            self._attempts[key] = self._recent(key, now) + [now]
+
+    def reset(self, key: str) -> None:
+        with self._lock:
+            self._attempts.pop(key, None)
 
 
 # ---------------------------------------------------------------------------

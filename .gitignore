@@ -24,3 +24,6 @@ __pycache__/
 # Build
 *.egg-info/
 build/
+
+# Deploy
+deploy/bin/
